@@ -1,0 +1,505 @@
+                                                                                                    SMF5V0A to SMF58A
+                   www.vishay.com
+                                                                                                          Vishay Semiconductors
+                                 Surface-Mount ESD Protection Diodes
+                                           eSMP® Series                          FEATURES
+                                                                                 • 200 W peak pulse power capability with a           Available
+
+                                                                                   10/1000 μs waveform, repetition rate
+                                                                                   (duty cycle): 0.01 %
+                                                                                 • Low profile package
+  1                     2
+                                                                                 • Wave and reflow solderable
+                    20278                                                        • ESD immunity acc. IEC 61000-4-2
+                                                                                   ± 30 kV contact discharge
+                                                                                   ± 30 kV air discharge
+                                          SMF (DO-219AB)                         • ESD capability according to AEC-Q101:
+                                                                                   human body model: class H3B: > 8 kV
+                                                                                 • Low incremental surge resistance, excellent clamping
+MARKING (example only)                                                             capability
+                                XXZ                                              • “Low Noise” technology - very fast response time
+                                                                                 • AEC-Q101 qualified available
+                                 YY            22623
+                                                                                 • Compatible to SOD-123W package case outline or
+Bar = cathode marking                                                              SOD-123F and SOD-123FL
+YY = type code (see table below)                                                 • Material categorization: for definitions of compliance
+XX = date code                                                                     please see www.vishay.com/doc?99912
+Z = location code (optional)
+
+LINKS TO ADDITIONAL RESOURCES
+   3D 3D
+ 3D Models     Simulation        Models
+                 Tools
+
+
+
+
+ ORDERING INFORMATION
+                     ENVIRONMENTAL AND QUALITY CODE                                          PACKAGING CODE
+ PART                                RoHS-COMPLIANT                                       3K PER             10K PER
+                                                                        REVISION                                           ORDERING CODE
+ NUMBER           AEC-Q101                   +                  TIN                       7" REEL           13" REEL
+                                                                         CODE                                                (EXAMPLE)
+ (EXAMPLE)        QUALIFIED           LEAD (Pb)-FREE          PLATED                   (8 mm TAPE),       (8 mm TAPE),
+                                      TERMINATIONS                                      MOQ = 30K          MOQ = 50K
+ SMF5V0A-                                      E                3            -              08                             SMF5V0A-E3-08
+ SMF5V0A-                   H                  E                3           _A              08                             SMF5V0A-HE3_A08
+ SMF5V0A-                                      E                3            -                                18           SMF5V0A-E3-18
+ SMF5V0A-                   H                  E                3           _A                                18           SMF5V0A-HE3_A18
+
+
+
+ PACKAGE DATA
+                                                                      MOLDING
+                                HEIGHT       LENGTH    WIDTH                             MOISTURE
+ PACKAGE         WEIGHT                                              COMPOUND                              WHISKER TEST       SOLDERING
+                                 MAX.         MAX.     MAX.                             SENSITIVITY
+ NAME             (mg)                                              FLAMMABILITY                           ACC. JESD 201      CONDITIONS
+                                 (mm)         (mm)     (mm)                               LEVEL
+                                                                       RATING
+ SMF                                                                                      MSL level 1                       Peak temperature
+                     15          1.08          3.9      1.9           UL 94 V-0                               Class 2
+ (DO-219AB)                                                                            (acc. J-STD-020)                       max. 260 °C
+
+
+
+
+Rev. 2.4, 04-Jul-2023                                         1                               Document Number: 85881
+                                For technical questions, contact: ESDprotection@vishay.com
+      THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                     ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                             SMF5V0A to SMF58A
+                 www.vishay.com
+                                                                                              Vishay Semiconductors
+
+ ABSOLUTE MAXIMUM RATINGS (Tamb = 25 °C, unless otherwise specified)
+ PARAMETER                                      TEST CONDITIONS                    SYMBOL             VALUE                  UNIT
+ Peak pulse current                          tp = 10/1000 μs waveform                IPPM see “Electrical Characteristics”    A
+                                    tp = 8/20 μs waveform acc. IEC 61000-4-5                           1000                   W
+ Peak pulse power                                                                     PPP
+                                             tp = 10/1000 μs waveform                                   200                   W
+ Peak forward surge current                 8.3 ms single half sine-wave             IFSM                50                   A
+                                 Contact discharge acc. IEC 61000-4-2; 10 pulses                        ± 30                  kV
+ ESD immunity                                                                        VESD
+                                   Air discharge acc. IEC 61000-4-2; 10 pulses                          ± 30                  kV
+                                 Mounted on epoxy glass PCB with 3 mm x 3 mm,
+ Thermal resistance                                                                  RthJA                 180                   K/W
+                                              Cu pads ( ≥ 40 μm thick)
+ Forward clamping voltage                       IF = 50A, tp = 400 μs                 VF                    2.5                   V
+ Junction temperature                                                                 TJ                    175                  °C
+ Storage temperature range                                                           Tstg               -65 to +175              °C
+ Operating temperature range                                                         Top                -65 to +175              °C
+
+
+ ELECTRICAL CHARACTERISTICS (Tamb = 25 °C, unless otherwise specified)
+                                                              MAXIMU                           MAXIMUM
+                           REVERSE                                     MAXIMUM
+                                                              MREVER                           REVERSE TYPICAL
+                          BREAKDOWN                                   PEAK PULSE
+                                              TEST  STAND-OFF    SE                            CLAMPIN     CAP.   PROTECTION
+                           VOLTAGE                                     CURRENT
+ PART        MARKING                        CURRENT VOLTAGE CURREN                                 G    at VR = 0   PATHS
+                              at IT,                                  tp = 10/1000
+ NUMBER       CODE                                                T                            VOLTAGE       V,
+                            tp = 5 ms                                       μs
+                                                              at VRWM                           at IPPM f = 1 MHz
+                        VBR MIN. VBR MAX.        IT       VRWM           IR          IPPM       VC MAX.      CD TYP.
+                                                                                                                         Nchannel
+                           (V)      (V)        (mA)        (V)         (μA)           (A)          (V)        (pF)
+ SMF5V0A        AE        6.40       7.1        10          5            5           21.7          9.2           1120        1
+ SMF6V0A        AG        6.67       7.4        10          6           26           19.4         10.3           1063        1
+ SMF6V5A        AK        7.22        8         10         6.5          20           17.9         11.2           938         1
+ SMF7V0A        AM        7.78       8.6        10          7            3           16.7          12             843        1
+ SMF7V5A        AP        8.33       9.3         1         7.5          0.1          15.5         12.9            773        1
+ SMF8V0A        AR        8.89       9.9         1          8           0.1          14.7         13.6            706        1
+ SMF8V5A        AT        9.44      10.5         1         8.5          0.1          13.9         14.4           674         1
+ SMF9V0A        AV         10       11.2         1          9           0.1          13.5         15.4            640        1
+ SMF10A         AX        11.1      12.3         1         10           0.1          11.8          17             562        1
+ SMF11A         AZ        12.2      13.5         1         11           0.1           11          18.2            509        1
+ SMF12A         BE        13.3      14.7         1         12           0.1          10.1         19.9            483        1
+ SMF13A         BG        14.4       16          1         13           0.1           9.3         21.5           423         1
+ SMF14A         BK        15.6      17.3         1         14           0.1           8.6         23.2           392         1
+ SMF15A         BM        16.7      18.5         1         15           0.1           8.2         24.4           367         1
+ SMF16A         BP        17.8      19.7         1         16           0.1           7.7          26            343         1
+ SMF17A         BR        18.9      20.9         1         17           0.1           7.2         27.6           324         1
+ SMF18A         BT         20       22.3         1         18           0.1           6.8         29.2           320         1
+ SMF20A         BV        22.2      24.6         1         20           0.1           6.2         32.4           283         1
+ SMF22A         BX        24.4       27          1         22           0.1           5.6         35.5           271         1
+ SMF24A         BZ        26.7      29.6         1         24           0.1           5.1         38.9           244         1
+ SMF26A         CE        28.9       32          1         26           0.1           4.8         42.1           230         1
+ SMF28A         CG        31.1      34.4         1         28           0.1           4.4         45.4           227         1
+ SMF30A         CK        33.3      36.9         1         30           0.1           4.1         48.4           207         1
+ SMF33A         CM        36.7      40.6         1         33           0.1           3.8         53.3           198         1
+ SMF36A         CP         40       44.3         1         36           0.1           3.4         58.1           178         1
+ SMF40A         CR        44.4      49.1         1         40           0.1           3.1         64.5           172         1
+ SMF43A         CT        47.8      52.9         1         43           0.1           2.9         69.4           165         1
+ SMF45A         CV         50       55.3         1         45           0.1           2.8         72.7           162         1
+ SMF48A         CX        53.3       59          1         48           0.1           2.6         77.4           161         1
+ SMF51A         CZ        56.7      62.7         1         51           0.1           2.4         82.4           151         1
+ SMF54A         CA         60        66          1         54           0.1          2.25          88             148        1
+ SMF58A          CC       64.4      70.8        1           58          0.1          2.1           95            144         1
+
+
+Rev. 2.4, 04-Jul-2023                                        2                               Document Number: 85881
+                               For technical questions, contact: ESDprotection@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                    ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                                                           SMF5V0A to SMF58A
+                                                  www.vishay.com
+                                                                                                                              Vishay Semiconductors
+TYPICAL CHARACTERISTICS (Tamb = 25 °C, unless otherwise specified)
+
+                                120 %
+                                                       Rise time = 0.7 ns to 1 ns              IRSM
+                                100 %                                                           (%)
+                                                                                                                                                       t1 = 10 µs
+
+
+
+
+       Discharge Current IESD
+                                                                                               100                                                     t2 = 1000 µs
+                                     80 %                                                         90
+
+                                     60 %
+                                      53 %
+                                                                                                  50
+                                     40 %
+                                      27 %
+                                     20 %
+                                                                                                  10
+                                      0%                                                                                                                     t
+                                        -10 0 10 20 30 40 50 60 70 80 90 100                                          t1
+
+                    20557                                    Time (ns)                       17415                              t2
+
+ Fig. 1 - ESD Discharge Current Wave Form acc. IEC 61000-4-2                                                               Fig. 4 - Pulse Waveform
+                         (330 Ω/150pF)
+
+
+                                                                                                         180
+                            100 %                             8 µs to 100 %                                                                    f = 1MHz
+                                                                                                         160
+
+                                     80 %                                                                140
+                                                                                                                 SMF43A
+                                                                                                         120 SMF45A
+                                                                                                                 SMF48A
+
+
+                                                                                              CD in pF
+                                     60 %                                                                100     SMF51A
+                                                                                                                 SMF54A
+       IPPM                                                           20 µs to 50 %
+                                                                                                          80
+                                                                                                                 SMF58A
+                                     40 %
+                                                                                                          60
+
+                                     20 %                                                                 40
+
+                                                                                                          20
+                                     0%                                                                    0
+                                             0         10        20         30          40                     0.01           0.1         1       10
+                         20548                              Time (µs)                              22719                             VR in V
+Fig. 2 - 8/20 μs Peak Pulse Current Wave Form acc. IEC 61000-4-5                             Fig. 5 - Typical Capacitance CD vs. Reverse Voltage VR
+
+
+
+                                       10                                                                300
+                                                                                                                                               f = 1MHz
+
+
+
+
+       PPP - Peak Pulse Power (kW)
+                                                                 Non-repetitive pulse
+                                                                 TA = 25 °C
+                                                                                                         250
+
+
+                                                                                                         200
+
+
+                                         1                                                    CD in pF   150 SMF22A
+                                                                                                                SMF24A
+                                                                                                                SMF26A
+                                                                                                         100    SMF28A
+                                                                                                                SMF30A
+                                                                                                                SMF33A
+                                                                                                                SMF36A
+                                                                                                         50     SMF40A
+
+
+                                      0.1                                                                  0
+                                             0.1 µs 1.0 µs 10 µs 100 µs 1.0 ms 10 ms                        0.01              0.1         1       10
+                        17250                            td - Pulse Width (s)                     22720                              VR in V
+                                                 Fig. 3 - Peak Pulse Power Rating            Fig. 6 - Typical Capacitance CD vs. Reverse Voltage VR
+
+
+
+
+Rev. 2.4, 04-Jul-2023                                        3                               Document Number: 85881
+                               For technical questions, contact: ESDprotection@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                    ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                                    SMF5V0A to SMF58A
+                            www.vishay.com
+                                                                                                         Vishay Semiconductors
+
+                   600                                                                   20
+                                                              f = 1MHz                                                            SMF16A
+
+                   500                                                                   18                                       SMF15A
+
+                                                                                                                                  SMF14A
+                   400                                                                   16                                       SMF13A
+
+
+       CD in pF                                                                VR in V
+                   300                                                                   14                                       SMF12A
+                       SMF11A                                                                                                     SMF11A
+                       SMF12A
+                   200 SMF13A                                                            12                                       SMF10A
+                       SMF14A
+                       SMF15A                                                                                                     SMF9V0A
+                   100 SMF
+                       SMF16A                                                            10
+                       SMF17A                                                                                                     SMF8V5A
+                       SMF18A
+                       SMF20A                                                                           TJ = Junction Temperature = 25 °C
+                     0                                                                   8
+                         0.01       0.1              1            10                         0.01        1          100            10 000
+           22721                               VR in V                             22724                       IR in μA
+     Fig. 7 - Typical Capacitance CD vs. Reverse Voltage VR                 Fig. 10 - Typical Reverse Voltage VR vs. Reverse Current IR
+
+
+
+                  1200                                                                   40                                       SMF33A
+                                                              f = 1MHz
+
+                  1000                                                                                                            SMF30A
+                                                                                         35
+                                                                                                                                  SMF28A
+                  800                                                                                                             SMF26A
+                                                                                         30
+
+       CD in pF
+                                                                                                                                   SMF24A
+
+                                                                               VR in V
+                  600
+                                                                                                                                   SMF22A
+                          SMF5V0A
+                          SMF6V0A                                                        25
+                                                                                                                                   SMF20A
+                  400     SMF6V5A
+                          SMF7V0A                                                                                                  SMF18A
+                          SMF7V5A
+                          SMF8V0A
+                           SMF8V0                                                        20
+                  200                                                                                                             SMF17A
+                          SMF8V5A
+                          SMF9V0A
+                          SMF10A                                                                        TJ = Junction Temperature = 25 °C
+                    0                                                                    15
+                        0.01             0.1              1            10                  0.01          1          100           10 000
+           22722                               VR in V                             22725                      IR in μA
+     Fig. 8 - Typical Capacitance CD vs. Reverse Voltage VR                 Fig. 11 - Typical Reverse Voltage VR vs. Reverse Current IR
+
+
+
+                    10                                                                   70
+                                                              SMF8V0A                         TJ = Junction Temperature = 25 °C    SMF58A
+
+                     9                                                                   65
+                                                              SMF7V5A                                                              SMF54A
+                                                              SMF7V0A
+                     8                                                                   60                                        SMF51A
+                                                              SMF6V5A
+                                                                                                                                   SMF48A
+
+       VR in V                                                                 VR in V
+                                                              SMF6V0A
+                     7                                                                   55
+                                                                                                                                   SMF45A
+                                                              SMF5V0A
+                                                                                                                                   SMF43A
+                     6                                                                   50
+                                                                                                                                   SMF40A
+
+                     5                                                                   45
+                                                                                                                                   SMF36A
+                                    TJ = Junction Temperature = 25 °C
+                     4                                                                   40
+                      0.01           1             100        10 000                       0.01          1          100           10 000
+           22723                               IR in μA                            22726                      IR in μA
+    Fig. 9 - Typical Reverse Voltage VR vs. Reverse Current IR              Fig. 12 - Typical Reverse Voltage VR vs. Reverse Current IR
+
+
+
+
+Rev. 2.4, 04-Jul-2023                                        4                               Document Number: 85881
+                               For technical questions, contact: ESDprotection@vishay.com
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                    ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                                                                              SMF5V0A to SMF58A
+                 www.vishay.com
+                                                                                                                                                       Vishay Semiconductors
+PACKAGE DIMENSIONS in millimeters (inches): SMF (DO-219AB)
+
+                                                               0.85 [0.033]
+                                                               0.35 [0.014]
+
+
+
+
+                                                               1.8 [0.071] min.
+
+
+                                                                                                             Detail Z
+
+
+
+                              0.25 [0.010]
+                                                                                                                                         0.1 [0.004]
+
+                                             0.1 [0.004]
+                                                                                                             enlarged
+
+
+                                                                                                                                         0 [0.000]
+
+
+
+
+                                                                                               1.2 [0.047]   0.8 [0.031]
+                                                                                                                                   5°
+
+
+                                                                                                                                                            5°
+
+
+                              1.9 [0.075]        1.7 [0.067]
+
+
+
+                                                                                                                                                          1.08 [0.043]
+                                                                 2.9 [0.114]                                                                              0.88 [0.035]
+                                                                 2.7 [0.106]
+
+
+                                                                 3.9 [0.154]
+                                                                 3.5 [0.138]
+
+
+
+
+                        foot print recommendation:
+                                                                                          Reflow soldering
+
+                                                                                1.3 [0.051]                                1.3 [0.051]
+
+
+
+
+                                                                  1.4 [0.055]
+
+
+
+
+                                                                                              2.9 [0.114]
+
+
+
+Created - Date: 15. February 2005
+Rev. 6 - Date: 24.Feb.2021
+Document no.: S8-V-3915.01-001 (4)
+22989
+
+
+
+
+Rev. 2.4, 04-Jul-2023                                           5                               Document Number: 85881
+                                  For technical questions, contact: ESDprotection@vishay.com
+        THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                       ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                 SMF5V0A to SMF58A
+                      www.vishay.com
+                                                                                    Vishay Semiconductors
+ORIENTATION IN CARRIER TAPE - SMF (DO-219AB)
+                                               Unreeling direction
+
+
+
+
+                                                                                    SMF
+
+                                cathode
+
+
+
+
+                                                         Top view
+Document no.: S8-V-3717.02-003 (4)
+Created - Date: 09. Feb. 2010
+22670
+
+
+
+
+Rev. 2.4, 04-Jul-2023                                           6                               Document Number: 85881
+                                  For technical questions, contact: ESDprotection@vishay.com
+        THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                       ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+                                                                                       Legal Disclaimer Notice
+                 www.vishay.com
+                                                                                                                             Vishay
+                                                         Disclaimer
+
+ALL PRODUCT, PRODUCT SPECIFICATIONS AND DATA ARE SUBJECT TO CHANGE WITHOUT NOTICE TO IMPROVE
+RELIABILITY, FUNCTION OR DESIGN OR OTHERWISE.
+
+Vishay Intertechnology, Inc., its affiliates, agents, and employees, and all persons acting on its or their behalf (collectively,
+“Vishay”), disclaim any and all liability for any errors, inaccuracies or incompleteness contained in any datasheet or in any other
+disclosure relating to any product.
+
+Vishay makes no warranty, representation or guarantee regarding the suitability of the products for any particular purpose or
+the continuing production of any product. To the maximum extent permitted by applicable law, Vishay disclaims (i) any and all
+liability arising out of the application or use of any product, (ii) any and all liability, including without limitation special,
+consequential or incidental damages, and (iii) any and all implied warranties, including warranties of fitness for particular
+purpose, non-infringement and merchantability.
+
+Statements regarding the suitability of products for certain types of applications are based on Vishay's knowledge of typical
+requirements that are often placed on Vishay products in generic applications. Such statements are not binding statements
+about the suitability of products for a particular application. It is the customer's responsibility to validate that a particular product
+with the properties described in the product specification is suitable for use in a particular application. Parameters provided in
+datasheets and / or specifications may vary in different applications and performance may vary over time. All operating
+parameters, including typical parameters, must be validated for each customer application by the customer's technical experts.
+Product specifications do not expand or otherwise modify Vishay's terms and conditions of purchase, including but not limited
+to the warranty expressed therein.
+
+Hyperlinks included in this datasheet may direct users to third-party websites. These links are provided as a convenience and
+for informational purposes only. Inclusion of these hyperlinks does not constitute an endorsement or an approval by Vishay of
+any of the products, services or opinions of the corporation, organization or individual associated with the third-party website.
+Vishay disclaims any and all liability and bears no responsibility for the accuracy, legality or content of the third-party website
+or for that of subsequent links.
+
+Vishay products are not designed for use in life-saving or life-sustaining applications or any application in which the failure of
+the Vishay product could result in personal injury or death unless specifically qualified in writing by Vishay. Customers using or
+selling Vishay products not expressly indicated for use in such applications do so at their own risk. Please contact authorized
+Vishay personnel to obtain written terms and conditions regarding products designed for such applications.
+
+No license, express or implied, by estoppel or otherwise, to any intellectual property rights is granted by this document or by
+any conduct of Vishay. Product names and markings noted herein may be trademarks of their respective owners.
+
+
+
+
+© 2026 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED
+
+Revision: 01-Jan-2026                                              1                                           Document Number: 91000
+
+     THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+                    ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+

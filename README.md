@@ -5,8 +5,9 @@ servo controller on a CAN bus. It plugs onto the pins of an assembled Maestro fr
 Maestro's serial commands over CAN.
 
 - **Maestros:** Mini Maestro 12, 18 and 24, and the Micro Maestro 6
-- **Power:** 5–16 V in on a WAGO lever terminal, the same range as the Maestro's own VIN.
-  It can power the servos too
+- **Power:** from the Maestro, through its control header. Connect one 5–16 V supply to the Maestro's servo power
+  input and fit its VSRV=VIN jumper (on a Micro Maestro, solder a wire)
+- **Mounting:** the socket on the Maestro's header, and two M3 holes
 - **CAN:** two 3-pin JST-XH connectors (1 GND, 2 CANL, 3 CANH, the PunderWorks CAN standard) for
   daisy-chaining, and a TERM jumper for the 120 Ω termination resistor
 - **Model selection:** the firmware needs to know how many servo channels are fitted, by detecting the

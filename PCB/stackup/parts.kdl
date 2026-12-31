@@ -5,106 +5,43 @@
 use "@stackup/passives"
 use "@stackup/types"
 
-// ── Power input, the same parts as CAN Uppity CAN Spinner's lifter board ─────────────────────
+// ── Power ────────────────────────────────────────────────────────────────────────────────────
 
-part dmp4015sk3 {
-    symbol "Transistor_FET:Q_PMOS_GDS"
-    reference Q
-    value "DMP4015SK3"
-    description "P-channel MOSFET, -40 V, 11 mΩ, TO-252"
-    datasheet "https://www.diodes.com/assets/Datasheets/DMP4015SK3.pdf"
-    manufacturer "Diodes Incorporated"
-    order mpn="DMP4015SK3-13" lcsc=C513222
-
-    pin GATE passive symbol=G
-    pin DRAIN passive symbol=D
-    pin SOURCE passive symbol=S
-    port gate pin=GATE
-    port drain pin=DRAIN
-    port source pin=SOURCE
-
-    package to252 footprint="Package_TO_SOT_SMD:TO-252-2" {
-        pad GATE 1
-        pad DRAIN 2
-        pad SOURCE 3
-    }
-}
-
-part tvs-smbj18ca {
-    symbol "Device:D_TVS"
-    reference D
-    value SMBJ18CA
-    description "Bidirectional TVS diode, 18 V standoff, 600 W, SMB"
-    datasheet "https://www.diodes.com/assets/Datasheets/ds19002.pdf"
-    manufacturer "Diodes Incorporated"
-    order mpn="SMBJ18CA-13-F" lcsc=C129585
-
-    pin A1 passive
-    pin A2 passive
-    port a pin=A1
-    port b pin=A2
-
-    package smb footprint="Diode_SMD:D_SMB" {
-        pad A1 1
-        pad A2 2
-    }
-}
-
-part zener-bzt52c12 {
+part tvs-smf18a {
     symbol "Device:D_Zener"
     reference D
-    value BZT52C12
-    description "Zener diode, 12 V, 370 mW, SOD-123"
-    datasheet "https://www.diodes.com/assets/Datasheets/ds18004.pdf"
-    manufacturer "Diodes Incorporated"
-    order mpn="BZT52C12-7-F" lcsc=C124196
+    value SMF18A
+    description "Unidirectional TVS diode, 18 V standoff, 200 W, SMF (DO-219AB)"
+    datasheet "https://www.vishay.com/docs/85881/smf5v0atosmf58a.pdf"
+    manufacturer Vishay
+    order mpn="SMF18A-E3-08" lcsc=C1973614
 
     pin K passive
     pin A passive
-    port a pin=A
     port k pin=K
+    port a pin=A
 
-    package sod123 footprint="Diode_SMD:D_SOD-123" {
+    package smf footprint="Diode_SMD:D_SMF" {
         pad K 1
         pad A 2
     }
 }
 
-part cap-100u-35v {
-    symbol "Device:C_Polarized"
-    reference C
-    value "100µF"
-    description "Aluminium electrolytic capacitor, 100 µF, 35 V, 6.3 x 7.7 mm SMD"
-    datasheet "https://industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/ABA0000C1181.pdf"
-    manufacturer Panasonic
-    order mpn="EEE-FK1V101XP" lcsc=C178560
-
-    pin 1 passive
-    pin 2 passive
-    port a pin=1
-    port b pin=2
-
-    package smd footprint="Capacitor_SMD:CP_Elec_6.3x7.7" {
-        pad 1 1
-        pad 2 2
-    }
-}
-
-part ss14 {
+part mbr0540 {
     symbol "Device:D_Schottky"
     reference D
-    value SS14
-    description "Schottky diode, 40 V, 1 A, SMA"
-    datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
-    manufacturer "MDD (Microdiode Semiconductor)"
-    order mpn=SS14 lcsc=C2480
+    value MBR0540
+    description "Schottky diode, 40 V, 0.5 A, SOD-123"
+    datasheet "https://www.onsemi.com/download/data-sheet/pdf/mbr0540t1-d.pdf"
+    manufacturer onsemi
+    order mpn="MBR0540T1G" lcsc=C21353
 
     pin K passive
     pin A passive
     port a pin=A
     port b pin=K
 
-    package sma footprint="Diode_SMD:D_SMA" {
+    package sod123 footprint="Diode_SMD:D_SOD-123" {
         pad K 1
         pad A 2
     }
@@ -116,25 +53,6 @@ part ss14 {
 // minimum and 0.075 Ω maximum after a trip (MF-LSMF.pdf p. 2; hold against temperature on p. 3).
 // The recommended pads are 2.0 x 5.3 mm with a 4.6 mm gap; KiCad's 2920 land is 1.9 x 5.45 mm with a
 // 4.85 mm gap. The whole MF-LSMF series shares it, so a different rating is only a BOM change.
-part ptc-mf-lsmf300-24x {
-    symbol "Device:Polyfuse"
-    reference F
-    value "3A 24V PTC"
-    description "PTC resettable fuse, 24 V, 40 A max fault, 3 A hold, 5.2 A trip, 2920"
-    datasheet "https://www.bourns.com/docs/product-datasheets/mf-lsmf.pdf"
-    manufacturer "Bourns"
-    order mpn="MF-LSMF300/24X-2" lcsc=C719172
-
-    pin 1 passive
-    pin 2 passive
-    port a pin=1
-    port b pin=2
-
-    package "2920" footprint="Fuse:Fuse_2920_7451Metric" {
-        pad 1 1
-        pad 2 2
-    }
-}
 
 // TI TPS70950: 5 V, 150 mA LDO. VIN 2.7-30 V recommended, 32 V absolute maximum; output ±1 %;
 // 2.2 µF or more at OUT. EN has an internal pull-up and may float, and must stay under 6.5 V, so
@@ -326,6 +244,26 @@ part ptc-mf-nsmf020x {
     datasheet "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
     manufacturer "Bourns"
     order mpn="MF-NSMF020X-2" lcsc=C210358 mouser="652-MF-NSMF020X-2" digikey="MF-NSMF020X-2CT-ND"
+
+    pin 1 passive
+    pin 2 passive
+    port a pin=1
+    port b pin=2
+
+    package smd-1206 footprint="MaestroCAN:Bourns_MF-NSMF_1206_Style2" {
+        pad 1 1
+        pad 2 2
+    }
+}
+
+part ptc-mf-nsmf035-30x {
+    symbol "Device:Polyfuse"
+    reference F
+    value "MF-NSMF035/30X-2"
+    description "PTC resettable fuse, 30 V, 60 A max fault, 0.35 A hold, 1206"
+    datasheet "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
+    manufacturer "Bourns"
+    order mpn="MF-NSMF035/30X-2" lcsc=C23423776
 
     pin 1 passive
     pin 2 passive

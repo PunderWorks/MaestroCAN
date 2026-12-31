@@ -1,11 +1,11 @@
 // MaestroCAN electrical design: a CAN bus shield that plugs onto a Pololu Maestro servo controller.
 //
-// WAGO input, the path to the Maestro and the board's own supplies; an STM32C092 with a TCAN334G on two
+// Power from the Maestro's VIN pin and the board's own supplies; an STM32C092 with a TCAN334G on two
 // JST-XH CAN connectors; and the Maestro's five signal pins; and a USB-C port with a CH340X for flashing.
 // Requirements, open questions, decisions and the DC numbers are in ../README.md.
 use "@stackup/passives"
 use "@stackup/connector/header"
-use "@stackup/connector/terminal-block"
+use "@stackup/mechanical"
 use "@stackup/connector/jumper"
 use "@stackup/connector/usb-c"
 use "@stackup/discrete/diode/usblc6"
@@ -17,12 +17,12 @@ use "@stackup/discrete/bjt/mmbt3904"
 use "@stackup/clock/crystal"
 use "./parts.kdl"
 
-// Purchasing: one part number per value (stock checked 2026-12-30).
-mpn "CC0603KRX7R9BB104" manufacturer="YAGEO" kind=capacitor value="100nF" rated_voltage="50V" {
-    catalog lcsc="C14663"
+// Purchasing: one part number per value, 0402 where the value allows, to keep the board small (stock checked 2026-12-30).
+mpn "CL05B104KB54PNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="100nF" rated_voltage="50V" {
+    catalog lcsc="C307331"
 }
-mpn "CL10A105KB8NNNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="1µF" rated_voltage="50V" {
-    catalog lcsc="C15849"
+mpn "CL05A105KA5NQNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="1µF" rated_voltage="25V" {
+    catalog lcsc="C52923"
 }
 mpn "CC0805KKX7R9BB225" manufacturer="YAGEO" kind=capacitor value="2.2µF" rated_voltage="50V" {
     catalog lcsc="C125847"
@@ -39,43 +39,43 @@ mpn "SRN4018-100M" manufacturer="Bourns" kind=inductor value="10µH" {
 mpn "TPS560430X3FDBVR" manufacturer="Texas Instruments" value="TPS560430X3F" {
     catalog lcsc="C2071721"
 }
-mpn "0603WAF1003T5E" manufacturer="UNI-ROYAL" kind=resistor value="100kΩ" {
-    catalog lcsc="C25803"
+mpn "0402WGF1003TCE" manufacturer="UNI-ROYAL" kind=resistor value="100kΩ" {
+    catalog lcsc="C25741"
 }
-mpn "0603WAF1002T5E" manufacturer="UNI-ROYAL" kind=resistor value="10kΩ" {
-    catalog lcsc="C25804"
+mpn "0402WGF1002TCE" manufacturer="UNI-ROYAL" kind=resistor value="10kΩ" {
+    catalog lcsc="C25744"
 }
-mpn "0603WAF4701T5E" manufacturer="UNI-ROYAL" kind=resistor value="4.7kΩ" {
-    catalog lcsc="C23162"
+mpn "0402WGF4701TCE" manufacturer="UNI-ROYAL" kind=resistor value="4.7kΩ" {
+    catalog lcsc="C25900"
 }
-mpn "0603WAF5101T5E" manufacturer="UNI-ROYAL" kind=resistor value="5.1kΩ" {
-    catalog lcsc="C23186"
+mpn "0402WGF5101TCE" manufacturer="UNI-ROYAL" kind=resistor value="5.1kΩ" {
+    catalog lcsc="C25905"
 }
-mpn "0603WAF5602T5E" manufacturer="UNI-ROYAL" kind=resistor value="56kΩ" {
-    catalog lcsc="C23206"
+mpn "0402WGF5602TCE" manufacturer="UNI-ROYAL" kind=resistor value="56kΩ" {
+    catalog lcsc="C25796"
 }
 mpn "0805W8F1200T5E" manufacturer="UNI-ROYAL" kind=resistor value="120Ω" {
     catalog lcsc="C17437"
 }
 // C0G/NP0 ±5 %: the crystal's load capacitors need a stable dielectric, not X7R.
-mpn "CL10C100JB8NNNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="10pF" rated_voltage="50V" {
-    catalog lcsc="C1634"
+mpn "CL05C100JB5NNNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="10pF" rated_voltage="50V" {
+    catalog lcsc="C32949"
 }
 
 // Don't rename the design: Stackup derives every footprint's UUID from this name, so a rename makes
 // the KiCad sync delete and re-place every part.
 design maestrocan {
-    stock { packages imperial="0603" }
+    stock { packages imperial="0402" }
 
     match placement {
         when kind=capacitor
         when value="100nF"
-        set mpn="CC0603KRX7R9BB104"
+        set mpn="CL05B104KB54PNC"
     }
     match placement {
         when kind=capacitor
         when value="1µF"
-        set mpn="CL10A105KB8NNNC"
+        set mpn="CL05A105KA5NQNC"
     }
     match placement {
         when kind=capacitor
@@ -104,27 +104,27 @@ design maestrocan {
     match placement {
         when kind=resistor
         when value="100kΩ"
-        set mpn="0603WAF1003T5E"
+        set mpn="0402WGF1003TCE"
     }
     match placement {
         when kind=resistor
         when value="10kΩ"
-        set mpn="0603WAF1002T5E"
+        set mpn="0402WGF1002TCE"
     }
     match placement {
         when kind=resistor
         when value="4.7kΩ"
-        set mpn="0603WAF4701T5E"
+        set mpn="0402WGF4701TCE"
     }
     match placement {
         when kind=resistor
         when value="5.1kΩ"
-        set mpn="0603WAF5101T5E"
+        set mpn="0402WGF5101TCE"
     }
     match placement {
         when kind=resistor
         when value="56kΩ"
-        set mpn="0603WAF5602T5E"
+        set mpn="0402WGF5602TCE"
     }
     match placement {
         when kind=resistor
@@ -134,46 +134,31 @@ design maestrocan {
     match placement {
         when kind=capacitor
         when value="10pF"
-        set mpn="CL10C100JB8NNNC"
+        set mpn="CL05C100JB5NNNC"
     }
 
-    // ── Input and reverse polarity ───────────────────────────────────────────────────────
-    // 5-16 V, the Maestro's own VIN range. The front end is the lifter board's: a bidirectional TVS on the
-    // input side, then a high-side P-MOSFET with its drain to the input and its gate pulled to GND.
-    // Reversed, its body diode blocks and nothing past it sees the input. It costs under 50 mV at the
-    // fuse's 3 A, where a Schottky would push a 5 V supply below the Maestro's 5 V minimum.
-    // The zener limits VGS in a surge. scripts/spice/power_input.py checks it.
-    place wago-2601-1102 J_PWR hand=#true value="WAGO 2601-1102" digikey="2946-2601-1102-ND" lcsc=C7509568 \
-        note="5-16 V in: 1 = V+, 2 = GND"
-    place tvs-smbj18ca D_IN note="surge clamp: 18 V standoff, 29.2 V clamp"
-    place dmp4015sk3 Q_REV note="reverse polarity; give the drain tab copper"
-    place zener-bzt52c12 D_REV note="VGS clamp"
-    place resistor R_REV value="100kΩ" note="Q_REV gate to GND"
-    place cap-100u-35v C_BULK note="servo load steps; damps hot-plug ringing"
-    circuit J_PWR.1 D_IN.a Q_REV.drain name="VIN_RAW"
-    circuit Q_REV.source D_REV.k C_BULK.a F_MAESTRO.a D_VSYS.a name="VIN_PROT"
-    circuit Q_REV.gate D_REV.a R_REV.a name="REV_GATE"
-    set J_PWR.1 net.voltage min="5V" max="16V"
-    set Q_REV.source net.voltage min="4.9V" max="16V"
-
-    // ── Power to the Maestro and its servos ──────────────────────────────────────────────
-    // With the Maestro's VSRV=VIN jumper fitted, the servos' current goes this way too, through one VIN
-    // and one GND contact. The fuse holds 3 A and trips at 5.2 A, slightly over the socket's
-    // 4.7 A per contact: accepted, see ../README.md. This board's own supply is taken before the
-    // fuse, so CAN stays up when it trips.
-    place ptc-mf-lsmf300-24x F_MAESTRO note="limits the current through the Maestro's header"
+    // ── Power from the Maestro ───────────────────────────────────────────────────────────
+    // 5-16 V from the Maestro's VIN pin: there is no power connector here. The builder's supply goes to the
+    // Maestro's servo power input, and its VSRV=VIN jumper passes it to VIN (a soldered wire on a Micro).
+    // The fuse limits what a fault on this board can pull through the header.
     // The socket is on the back of the board, facing down onto the Maestro. Pin 1 is GND, nearest the
     // USB end. Pins 3-7 (RX, TX, RST, ERR, TXIN) are joined in the Maestro section.
     place conn-1x7 J_MAESTRO footprint="Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical" \
         manufacturer="Samtec" mpn="SSW-107-01-T-S" lcsc=C6236298 hand=#true value="MAESTRO" \
         note="1 GND, 2 VIN, 3 RX, 4 TX, 5 RST, 6 ERR, 7 TXIN (6 and 7 are empty on a Micro)"
-    circuit F_MAESTRO.b J_MAESTRO.2 name="MAESTRO_VIN"
-    set J_MAESTRO.2 net.voltage min="4.6V" max="16V"
+    place ptc-mf-nsmf035-30x F_VIN note="0.35 A hold, 0.75 A trip"
+    circuit J_MAESTRO.2 F_VIN.a name="MAESTRO_VIN"
+    circuit F_VIN.b D_VSYS.a name="VIN_FUSED"
+    set J_MAESTRO.2 net.voltage min="5V" max="16V"
 
     // ── This board's 3.3 V ───────────────────────────────────────────────────────────────
-    // D_VSYS lets the USB port power the board on the bench without feeding the Maestro.
-    // At 5 V in, VSYS is at least 4.4 V, over the buck's 4.0 V worst-case start-up threshold.
-    place ss14 D_VSYS note="VIN_PROT to VSYS"
+    // D_VSYS keeps USB power off the Maestro, and blocks a reversed supply from everything past it. That
+    // is the only reverse polarity protection: the Maestro sees the supply first and has none known.
+    // D_TVS clamps surges. scripts/spice/power_input.py checks this section.
+    place mbr0540 D_VSYS note="Maestro VIN to VSYS; also blocks a reversed supply"
+    place tvs-smf18a D_TVS note="surge clamp: 18 V standoff, 29.2 V clamp"
+    circuit V3V3.in.rail D_TVS.k
+    // No bulk capacitor: USB allows about 10 µF at plug-in, and hot-plug ringing stays under 22 V without one.
     place tps560430x3f-buck V3V3
     circuit D_VSYS.b V3V3.in.rail name="VSYS"
     set V3V3.in.rail net.voltage min="4V" max="16V"
@@ -181,13 +166,15 @@ design maestrocan {
 
     // ── 5 V for the Maestro's RX ─────────────────────────────────────────────────────────
     // The Maestro wants more than 4 V on RX, and no more than 5 V. This rail feeds only that pull-up. It
-    // comes after the fuse, so it is off whenever the Maestro is.
+    // runs from VSYS, so D_VSYS protects it from a reversed supply too.
     place tps70950 U_5V
     nc U_5V.EN note="floating is allowed: internal pull-up enables it (TPS709 p. 3)"
     nc U_5V.NC note="no internal connection"
-    place bypass C_5V_IN node=U_5V.IN rail=U_5V.in value="1µF" note="50 V, because the input can surge to 29 V"
-    place bypass C_5V_OUT node=U_5V.OUT rail=U_5V.out value="4.7µF" note="2.2 µF or more for stability"
-    circuit J_MAESTRO.2 U_5V.in.rail
+    place bypass C_5V_IN node=U_5V.IN rail=U_5V.in value="2.2µF" footprint="Capacitor_SMD:C_0805_2012Metric" \
+        note="50 V, because the input can surge to 29 V; the 1 µF part here is only rated 25 V"
+    place bypass C_5V_OUT node=U_5V.OUT rail=U_5V.out value="4.7µF" \
+        footprint="Capacitor_SMD:C_0603_1608Metric" note="2.2 µF or more for stability"
+    circuit V3V3.in.rail U_5V.in.rail
     set U_5V.out.rail net.name "+5V_REF"
     add U_5V.out.rail net.draw "2mA"   // R_MRX with RX low: 5.1 V / 4.7 kΩ = 1.1 mA
 
@@ -221,8 +208,8 @@ design maestrocan {
     circuit can_xcvr.RXD mcu.PA11 name="CAN_RX"
 
     // PunderWorks CAN standard: 1 CAN_GND, 2 CANL, 3 CANH. CAN_GND runs straight from one connector to
-    // the other and reaches this board's GND only through F_CAN_GND, so if the WAGO's ground comes
-    // loose the servos' return current trips it instead of running through a CAN cable.
+    // the other and reaches this board's GND only through F_CAN_GND, so if the power supply's ground
+    // comes loose the servos' return current trips it instead of running through a CAN cable.
     place jst-xh-3 J_CAN1 hand=#true note="CAN in: 1 CAN_GND, 2 CANL, 3 CANH"
     place jst-xh-3 J_CAN2 hand=#true note="CAN out (daisy chain): 1 CAN_GND, 2 CANL, 3 CANH"
     circuit can_xcvr.CANH J_CAN1.3 J_CAN2.3 name="CANH"
@@ -297,9 +284,9 @@ design maestrocan {
     circuit J_USB.CC1 R_CC1 V3V3.out.gnd
     circuit J_USB.CC2 R_CC2 V3V3.out.gnd
     nc J_USB.SBU1 J_USB.SBU2 note="not used by USB 2.0"
-    place ss14 D_USB note="VBUS to VSYS; keeps the WAGO's voltage out of the USB port"
+    place mbr0540 D_USB note="VBUS to VSYS; keeps the Maestro's supply out of the USB port"
     circuit J_USB.VBUS D_USB V3V3.in.rail name="VBUS"
-    // With 16 V on the WAGO, D_USB's reverse leakage would otherwise charge the open USB port.
+    // With 16 V on the Maestro, D_USB's reverse leakage would otherwise charge the open USB port.
     place resistor R_VBUS value="4.7kΩ" note="drains D_USB's leakage"
     circuit J_USB.VBUS R_VBUS V3V3.out.gnd
 
@@ -338,8 +325,13 @@ design maestrocan {
     nc mcu.PA13 note="SWDIO, not brought out: USB is the only programming path"
     nc mcu.PA5 mcu.PA6 mcu.PA7 mcu.PA8 note="spare; firmware leaves them in the reset (analog) state"
 
+    // ── Mounting ─────────────────────────────────────────────────────────────────────────
+    // M3 legs hold up the side away from the Maestro. The other side rests on the socket.
+    place mounting-hole H1 package=m3 footprint="MountingHole:MountingHole_3.2mm_M3"
+    place mounting-hole H2 package=m3 footprint="MountingHole:MountingHole_3.2mm_M3"
+
     // ── Ground ───────────────────────────────────────────────────────────────────────────
-    circuit V3V3.in.gnd J_PWR.2 D_IN.b R_REV.b C_BULK.b J_MAESTRO.1 U_5V.in.gnd U_5V.out.gnd \
+    circuit V3V3.in.gnd J_MAESTRO.1 D_TVS.a U_5V.in.gnd U_5V.out.gnd \
         F_CAN_GND.2 Q_RST.SOURCE Q_TXIN.SOURCE \
         J_USB.GND J_USB.SHIELD D_ESD.GND U_USB3V3.in.gnd name="GND"
 }
