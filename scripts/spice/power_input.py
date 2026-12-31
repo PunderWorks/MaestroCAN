@@ -19,13 +19,13 @@ VDS_MAX, VGS_MAX = 40, 25         # DMP4015SK3.pdf p. 2, absolute maximums
 RAIL_MAX = 30                     # lowest recommended maximum past Q_REV: TPS709.pdf p. 4
 BUCK_START, BUCK_STOP = 4.0, 3.65  # TPS560430.pdf p. 5, UVLO worst case
 MAESTRO_MIN = 5.0                 # Pololu 0J40, 1.b
-FUSE = ("0.045", "0.15")          # MF-LSMF.pdf p. 1: Rmin, R1max
+FUSE = ("0.015", "0.075")         # MF-LSMF.pdf p. 2: Rmin, R1max
 OWN_LOAD = 0.12                   # this board's supply current at VSYS, A, rounded up
 
-HOLD, TRIP = 1.85, 3.7            # MF-LSMF.pdf p. 1, at 23 °C
+HOLD, TRIP = 3.0, 5.2             # MF-LSMF.pdf p. 2, at 23 °C
 
 
-def netlist(source, load="Rl m 0 1k", rfuse="0.045", wire_l="1n", wire_r="1m", bulk=True, ic=0, stop="10m",
+def netlist(source, load="Rl m 0 1k", rfuse="0.015", wire_l="1n", wire_r="1m", bulk=True, ic=0, stop="10m",
             step="10u"):
     cbulk = f"Cb p cb 80u IC={ic}\nRcb cb 0 0.34" if bulk else ""
     return f"""* MaestroCAN power input
@@ -95,7 +95,7 @@ def main():
                        corners(vin=("29.2",)), nodes, hotplug)
 
     # Servos starting, through short and long supply leads: this board must keep running through the sag, up to the
-    # fuse's trip current. 8 A is what a stalled group can pull until the fuse trips (2.5 s at most): on 5 V the
+    # fuse's trip current. 8 A is what a stalled group can pull until the fuse trips (15 s at most): on 5 V the
     # board may reset, a known limit in PCB/README.md, so that case is shown but doesn't fail.
     def step(tr, c):
         low = min(b for a, b in zip(tr.time, tr["v"]) if a > 2e-3)
@@ -103,7 +103,7 @@ def main():
         note = " (known limit: may reset)" if known and low <= BUCK_STOP else ""
         return low > BUCK_STOP or known, f"VSYS dips to {low:.2f} V, limit {BUCK_STOP} V{note}"
     rows += run_matrix(sim, "servo step",
-                       lambda vin, amps, lead: netlist(f"Vin s 0 {vin}", f"Il m 0 PWL(0 0 2m 0 2.01m {amps})", "0.15", "1u", lead,
+                       lambda vin, amps, lead: netlist(f"Vin s 0 {vin}", f"Il m 0 PWL(0 0 2m 0 2.01m {amps})", FUSE[1], "1u", lead,
                                                  bulk, ic=float(vin), stop="30m"),
                        corners(vin=("5", "6"), amps=(str(HOLD), str(TRIP), "8"), lead=("1m", "30m", "100m")), nodes, step)
     return report(rows)

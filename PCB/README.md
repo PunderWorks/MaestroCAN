@@ -89,7 +89,7 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
 | Input | J_PWR (WAGO 2601-1102), D_IN (SMBJ18CA) | 5–16 V. The TVS stands off 18 V and clamps at 29.2 V. |
 | Reverse polarity | Q_REV (DMP4015SK3), D_REV (12 V zener), R_REV | High-side P-MOSFET, as on CAN Uppity CAN Spinner's lifter board. |
 | Bulk | C_BULK (100 µF, 35 V) | Servo load steps and hot-plug ringing. |
-| Maestro and servo feed | F_MAESTRO (Bourns MF-LSMF185/33X-2), J_MAESTRO (Samtec SSW-107-01-T-S) | Resettable fuse, then the VIN pin of the 7-pin socket. |
+| Maestro and servo feed | F_MAESTRO (Bourns MF-LSMF300/24X-2), J_MAESTRO (Samtec SSW-107-01-T-S) | Resettable fuse, then the VIN pin of the 7-pin socket. |
 | 3.3 V | D_VSYS (SS14), V3V3 (TPS560430X3F, 600 mA buck) | Taken before the fuse, so CAN stays up when it trips. |
 | 5 V reference | U_5V (TPS70950) | Only for the pull-up on the Maestro's RX. After the fuse, so it is off whenever the Maestro is. |
 
@@ -100,24 +100,24 @@ Voltages are at the WAGO terminal, with worst-case parts. The simulated rows are
 
 | Check | Result | Limit (source) |
 |---|---|---|
-| Q_REV drop at 1.85 A, 5 V in | 24 mV simulated, 28 mV from 15 mΩ | |
+| Q_REV drop at 3 A, 5 V in | 38 mV simulated, 45 mV from 15 mΩ | |
 | Q_REV gate at 5 V in | VGS −5 V | on: −2.5 V worst-case threshold, 15 mΩ at −4.5 V (DMP4015SK3 p. 2) |
 | Maestro VIN, 5.0 V in, idle | 4.99 V | 5 V minimum (Pololu guide 1.b) |
-| Maestro VIN, 5.0 V in, 1.85 A | 4.70–4.89 V | **below 5 V** |
-| Maestro VIN, 5.4 V in, 1.85 A | 5.10–5.29 V | 5 V minimum |
+| Maestro VIN, 5.0 V in, 3 A | 4.73–4.91 V | **below 5 V** |
+| Maestro VIN, 5.4 V in, 3 A | 5.14–5.32 V | 5 V minimum |
 | VSYS, 5.0 V in | 4.4 V from the SS14's 0.55 V maximum | 4.0 V worst-case start (TPS560430 p. 5) |
 | Input reversed, −16 V, even straight after running | board stays above −0.01 V, VDS 18.5 V | 40 V (DMP4015SK3 p. 2) |
-| Hot-plug at 16 V, 0.2–3 µH of leads | 19.3 V peak | 30 V (TPS709 p. 4) |
+| Hot-plug at 16 V, 0.2–3 µH of leads | 20.3 V peak | 30 V (TPS709 p. 4) |
 | 29.2 V surge | VGS 12.6 V; rails 29.2 V | 25 V; 30 V |
-| Servo step to 3.7 A, 5 V in, 100 mΩ of leads | VSYS dips to 4.16 V | 3.65 V worst-case shutdown (TPS560430 p. 5) |
-| Servo step to 8 A, 5 V in, 100 mΩ of leads | VSYS dips to 3.64 V | **may reset the board**; 4.65 V with 6 V in |
+| Servo step to 5.2 A, 5 V in, 100 mΩ of leads | VSYS dips to 3.91 V | 3.65 V worst-case shutdown (TPS560430 p. 5) |
+| Servo step to 8 A, 5 V in, 100 mΩ of leads | VSYS dips to 3.65 V | **may reset the board**; 4.65 V with 6 V in |
 
-F_MAESTRO's hold current falls with temperature (MF-LSMF p. 3): 1.85 A at 23 °C, 1.39 A at 50 °C, 1.22 A
-at 60 °C. It trips at 3.7 A at 23 °C, and within 2.5 s at 8 A, so short servo peaks pass.
+F_MAESTRO's hold current falls with temperature (MF-LSMF p. 3): 3.0 A at 23 °C, 2.25 A at 50 °C, 2.15 A
+at 60 °C. It trips at 5.2 A at 23 °C, and within 15 s at 8 A, so servo peaks pass.
 
 ### Limits for builders
 
-- **Servos through the shield: about 1.8 A continuous** at room temperature, less in a hot dome. Short peaks can
+- **Servos through the shield: about 3 A continuous** at room temperature, about 2.2 A in a hot dome. Short peaks can
   go higher. Bigger loads are powered at the Maestro, with its VSRV=VIN jumper removed.
 - **Use 5.4 V or more when the shield feeds servos.** At exactly 5 V the fuse and wiring pull the Maestro
   under its minimum.
@@ -137,8 +137,9 @@ at 60 °C. It trips at 3.7 A at 23 °C, and within 2.5 s at 8 A, so short servo 
 1. Current-limited 5 V, no Maestro: +3V3 = 3.25–3.35 V, +5V_REF about 4.9 V, idle current noted.
 2. Reverse the input at 16 V: no current, nothing past Q_REV powered.
 3. 16 V hot-plugged: scope VIN_PROT, peak under 30 V.
-4. Load MAESTRO_VIN at 1.85 A for 30 minutes: no trip. Note the fuse's and socket's temperature.
-5. Load it at 5 A: the fuse trips, +3V3 stays up, and it recovers once the load is removed.
+4. Load MAESTRO_VIN at 3 A for 30 minutes: no trip. Then 4.7 A for as long as it holds. Measure the temperature of
+   the socket, the Maestro's VIN pin and its VSRV=VIN jumper.
+5. Load it at 8 A: the fuse trips within 15 s, +3V3 stays up, and it recovers once the load is removed.
 6. With a Maestro and servos on 5 V and 6 V: neither board resets when all the servos start together.
 
 ## Starting points from the other boards
@@ -167,9 +168,12 @@ Not decisions yet. These are already worked out, so consider them first.
   Amidala already supports a Maestro behind a bridge. Settings that the Maestro only takes over USB stay on USB.
 - **All seven control pins connected (2026-12-30).** RX and TX carry the commands. RST lets the firmware
   restart the Maestro, ERR reports errors without polling, and TXIN helps tell a Mini from a Micro.
-- **Resettable fuse on the Maestro feed (2026-12-30).** MF-LSMF185/33X-2 trips at 3.7 A, below the socket's
-  4.7 A per contact, and was in stock at Mouser, DigiKey, LCSC and JLCPCB. The 3 A version, MF-LSMF300/24X-2, has the same
-  land pattern but trips at 5.2 A, above the socket's rating. Second source: Littelfuse 2920L185DR.
+- **Resettable fuse on the Maestro feed: 3 A hold (2026-12-30).** MF-LSMF300/24X-2, chosen over the 1.85 A
+  MF-LSMF185/33X-2 so that servo spikes don't trip it. Its lower resistance also loses less voltage. Accepted
+  risk: it trips at 5.2 A, so a steady 4.7–5.2 A would run the socket slightly over its rating, and the ratings of the
+  Maestro's own pins and jumper aren't known. The bench checklist measures both. It is rated 24 V, enough for a 16 V supply; only a
+  surge arriving while it is tripped could exceed that. Both parts share a land pattern, so changing back is a BOM
+  change. In stock at Mouser, DigiKey, LCSC and JLCPCB.
 - **MOSFET, not a diode, for reverse polarity (2026-12-30).** A Schottky would drop up to 0.55 V and starve the Maestro on
   a 5 V supply. The parts are the lifter board's.
 - **Buck for 3.3 V (2026-12-30).** From 16 V a linear regulator would turn about 13 V × 0.1 A into over a watt of
