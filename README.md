@@ -20,7 +20,7 @@ Maestro's serial commands over CAN.
   sequences find it by that name
 
 Status: the V1.0 board is designed and ready to order (35.4 x 42.1 mm, four layers). No boards made yet.
-The firmware is started: it joins the CAN bus, but doesn't control the Maestro yet. Gerbers, drills, BOM and placement are in [`PCB/production/`](PCB/production/). The requirements, open questions and
+The firmware carries the Maestro's serial commands and updates itself over CAN, but hasn't run on a board. The web installer isn't written yet. Gerbers, drills, BOM and placement are in [`PCB/production/`](PCB/production/). The requirements, open questions and
 design decisions are in [PCB/README.md](PCB/README.md).
 
 ## Repository layout

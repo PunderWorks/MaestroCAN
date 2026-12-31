@@ -4,7 +4,6 @@
 #include <Arduino.h>
 #include <string.h>
 
-
 namespace mcan {
 
 bool Stm32Flash::erasePage(uint32_t page) {

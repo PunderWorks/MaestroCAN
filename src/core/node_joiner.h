@@ -29,7 +29,12 @@ namespace mcan {
 
 class NodeJoiner {
 public:
-  // The wait before each try: 0 to kMaxWaitMs, plus kRetryWaitMs when there
+  // The first wait of a board that has an ID is 0 to kKnownWaitMs. It is short
+  // because Amidala's node asks a returning board who it is three times, a
+  // second apart, and may not notice a restart shorter than 3 s: with the
+  // 1.5 s of listening, the board must answer before the third.
+  static constexpr uint32_t kKnownWaitMs = 400;
+  // The wait before other tries: 0 to kMaxWaitMs, plus kRetryWaitMs when there
   // is nothing better to try than the ID that just failed.
   static constexpr uint32_t kMaxWaitMs = 1000;
   static constexpr uint32_t kRetryWaitMs = 5000;
@@ -42,8 +47,10 @@ public:
   NodeJoiner(punder_can::Node &node, punder_can::CanBus &bus) : fNode(node), fBus(bus) {}
 
   // `savedId` is the ID from the last run, `fixedId` the builder's; 0 for
-  // none. Sets the node's vendor status to the board's mark.
-  void begin(uint32_t chipHash, uint8_t savedId, uint8_t fixedId, uint32_t nowMs);
+  // none. Sets the node's vendor status to the board's mark. With `returning`
+  // a board that has an ID skips the first wait: the bootloader, which takes
+  // over from an application that was on the bus with that ID just now.
+  void begin(uint32_t chipHash, uint8_t savedId, uint8_t fixedId, uint32_t nowMs, bool returning = false);
 
   // Every received frame, before Node::onFrame().
   void onFrame(const CanardCANFrame &frame);

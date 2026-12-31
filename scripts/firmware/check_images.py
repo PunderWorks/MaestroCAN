@@ -3,8 +3,8 @@
 
 Updates over CAN match an image on the node name in its app descriptor, so a
 build with the wrong one could go onto the wrong board. This reads the
-descriptor out of every built image and checks the node name, the version
-(src/version.h) and the size.
+descriptor out of every application and checks the node name, the version
+(src/version.h) and the size, and checks the name in every bootloader.
 
     python3 scripts/firmware/check_images.py          # after `pio run`
 """
@@ -26,7 +26,8 @@ NAMES = {
 }
 MAGIC = b"PWAppDsc"
 OFFSET = 0xC0  # kAppDescriptorOffset, src/core/memory_map.h
-MAX_SIZE = 0x1F000  # kAppMaxSize, src/core/memory_map.h
+MAX_SIZE = 0x17000  # kAppSize, src/core/memory_map.h
+BOOTLOADER_SIZE = 0x8000
 LAYOUT = struct.Struct("<8s8BI12x48s")
 
 
@@ -48,6 +49,20 @@ def problems(image, name, version):
     return found
 
 
+def bootloader_problems(image, name):
+    """What's wrong with a bootloader for `name`. It has no descriptor (it must
+    not pass for an application), so this looks for the name itself."""
+    found = []
+    if len(image) > BOOTLOADER_SIZE:
+        found.append("%d bytes, over the %d that fit" % (len(image), BOOTLOADER_SIZE))
+    if MAGIC in image:
+        found.append("has an app descriptor")
+    names = [n for n in NAMES.values() if n.encode() in image]
+    if names != [name]:
+        found.append("built for %s, not %s" % (", ".join(names) or "no Maestro", name))
+    return found
+
+
 def read_version(text):
     return tuple(int(re.search(r"#define FIRMWARE_%s (\d+)" % part, text).group(1))
                  for part in ("MAJOR", "MINOR", "PATCH"))
@@ -57,7 +72,9 @@ def main():
     with open(os.path.join(ROOT, "src", "version.h")) as f:
         version = read_version(f.read())
     bad = False
-    for env, name in NAMES.items():
+    builds = [(env, name, False) for env, name in NAMES.items()]
+    builds += [("boot-" + env, name, True) for env, name in NAMES.items()]
+    for env, name, boot in builds:
         path = os.path.join(ROOT, ".pio", "build", env, "firmware.bin")
         try:
             with open(path, "rb") as f:
@@ -65,7 +82,7 @@ def main():
         except OSError as e:
             found, image = [str(e)], b""
         else:
-            found = problems(image, name, version)
+            found = bootloader_problems(image, name) if boot else problems(image, name, version)
         bad = bad or bool(found)
         print("%s: %s" % (env, "; ".join(found) or "ok, %s, %d bytes" % (name, len(image))))
     return 1 if bad else 0

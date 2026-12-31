@@ -273,6 +273,30 @@ void test_one_board_too_many_stays_off_until_an_id_is_free() {
   TEST_ASSERT_EQUAL_UINT8(108, extra.joiner.id());
 }
 
+void test_a_board_with_an_id_is_back_within_two_seconds() {
+  // Slower, and Amidala may never ask it again who it is (node_joiner.h).
+  for (uint32_t seed = 1; seed <= 100; seed++) {
+    Bus bus;
+    Board &b = bus.add(hashOf(seed), 110);
+    bus.run(1950);
+    TEST_ASSERT_TRUE(b.online());
+  }
+}
+
+void test_returning_for_an_update_skips_the_wait_only_with_an_id() {
+  Bus bus;
+  Board &b = bus.add(1, 110);
+  b.on = true;
+  b.joiner.begin(b.hash, 110, 0, 0, true);
+  b.joiner.tick(0);
+  TEST_ASSERT_EQUAL_UINT8(110, b.node.nodeId());
+  Board &fresh = bus.add(2);
+  fresh.on = true;
+  fresh.joiner.begin(fresh.hash, 0, 0, 0, true);
+  fresh.joiner.tick(0);
+  TEST_ASSERT_EQUAL_UINT8(0, fresh.node.nodeId());
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_a_new_board_joins_with_an_id_from_its_chip);
@@ -289,5 +313,7 @@ int main() {
   RUN_TEST(test_a_fixed_id_in_use_waits_for_it_and_never_moves);
   RUN_TEST(test_a_full_block_of_boards_powered_on_together_all_get_their_own_id);
   RUN_TEST(test_one_board_too_many_stays_off_until_an_id_is_free);
+  RUN_TEST(test_returning_for_an_update_skips_the_wait_only_with_an_id);
+  RUN_TEST(test_a_board_with_an_id_is_back_within_two_seconds);
   return UNITY_END();
 }

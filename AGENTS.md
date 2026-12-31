@@ -72,7 +72,7 @@ don't move those pages or change their formats without handling the old ones.
 **Build verification**
 - Verify the real firmware build locally (`pio run`) before pushing. Fix a broken build before
   opening or merging a PR.
-- `pio run` builds all four versions. Then run `python3 scripts/firmware/check_images.py`.
+- `pio run` builds the application and CAN bootloader for all four sizes. Then run `python3 scripts/firmware/check_images.py`.
 
 ## Releases
 
