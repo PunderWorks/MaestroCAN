@@ -13,13 +13,15 @@ rather than assume.
 
 ## Repository layout
 
-- `PCB/` — hardware. `PCB/stackup/` holds the Stackup design (empty so far). `PCB/datasheets/` holds
+- `PCB/` — hardware. `PCB/stackup/` holds the Stackup design (only the power section so far). `PCB/datasheets/` holds
   the manufacturer datasheets (fetched with the `pcb-design` skill's `datasheet.py`), and the KiCad
   project (`MaestroCAN.*`) will sit beside them.
 - `ci/` — the Cargo-locked Stackup CLI (`ci/stackup/`), the PCB sync check (`check_pcb_sync.py`) and
   the KiCad installer for GitHub runners (`install_kicad.sh`). `.github/workflows/ci.yml` runs the
   Stackup check now, and starts running the sync check once `PCB/MaestroCAN.kicad_pcb` exists. Add
   every new job to `CI Result`, the one required check.
+- `scripts/spice/` — circuit simulations, run by CI. Rerun them after changing a value they copy from
+  `board.kdl`.
 - `src/`, `test/`, `platformio.ini` — firmware (PlatformIO, C++). Not started yet.
 - `manifest.kdl` — pins the Stackup parts library by commit.
 

@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pcb: ${{ github.event_name != 'pull_request' || steps.filter.outputs.pcb == 'true' }}
+      spice: ${{ github.event_name != 'pull_request' || steps.filter.outputs.spice == 'true' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -26,6 +27,10 @@ jobs:
               - 'PCB/**'
               - 'ci/**'
               - 'manifest.kdl'
+              - '.github/workflows/ci.yml'
+            spice:
+              - 'scripts/spice/**'
+              - 'PCB/stackup/**'
               - '.github/workflows/ci.yml'
 
   # ── Stackup hardware design ───────────────────────────────────────────────
@@ -124,6 +129,27 @@ jobs:
             --stackup ci/stackup/target/debug/maestrocan-stackup-check \
             --plugin-dir stackup-tool/kicad-plugin
 
+  # ── Circuit simulations ───────────────────────────────────────────────────
+  # The ngspice checks in scripts/spice. They need only Ubuntu's ngspice library, not KiCad.
+  spice:
+    name: Circuit Simulations
+    needs: changes
+    if: needs.changes.outputs.spice == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install ngspice library
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libngspice0
+
+      - name: Run simulations
+        working-directory: scripts/spice
+        run: |
+          python3 ngspice_harness.py --selftest
+          python3 power_input.py
+
   # ── Single required check ─────────────────────────────────────────────────
   # The one status check to require on main. Jobs above may be skipped when a
   # PR doesn't touch their area; this job always runs and fails if any job
@@ -132,7 +158,7 @@ jobs:
   ci-result:
     name: CI Result
     if: always()
-    needs: [changes, stackup]
+    needs: [changes, stackup, spice]
     runs-on: ubuntu-latest
 
     steps:

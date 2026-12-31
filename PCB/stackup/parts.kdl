@@ -4,3 +4,175 @@
 
 use "@stackup/passives"
 use "@stackup/types"
+
+// ── Power input, the same parts as CAN Uppity CAN Spinner's lifter board ─────────────────────
+
+part dmp4015sk3 {
+    symbol "Transistor_FET:Q_PMOS_GDS"
+    reference Q
+    value "DMP4015SK3"
+    description "P-channel MOSFET, -40 V, 11 mΩ, TO-252"
+    datasheet "https://www.diodes.com/assets/Datasheets/DMP4015SK3.pdf"
+    manufacturer "Diodes Incorporated"
+    order mpn="DMP4015SK3-13" lcsc=C513222
+
+    pin GATE passive symbol=G
+    pin DRAIN passive symbol=D
+    pin SOURCE passive symbol=S
+    port gate pin=GATE
+    port drain pin=DRAIN
+    port source pin=SOURCE
+
+    package to252 footprint="Package_TO_SOT_SMD:TO-252-2" {
+        pad GATE 1
+        pad DRAIN 2
+        pad SOURCE 3
+    }
+}
+
+part tvs-smbj18ca {
+    symbol "Device:D_TVS"
+    reference D
+    value SMBJ18CA
+    description "Bidirectional TVS diode, 18 V standoff, 600 W, SMB"
+    datasheet "https://www.diodes.com/assets/Datasheets/ds19002.pdf"
+    manufacturer "Diodes Incorporated"
+    order mpn="SMBJ18CA-13-F" lcsc=C129585
+
+    pin A1 passive
+    pin A2 passive
+    port a pin=A1
+    port b pin=A2
+
+    package smb footprint="Diode_SMD:D_SMB" {
+        pad A1 1
+        pad A2 2
+    }
+}
+
+part zener-bzt52c12 {
+    symbol "Device:D_Zener"
+    reference D
+    value BZT52C12
+    description "Zener diode, 12 V, 370 mW, SOD-123"
+    datasheet "https://www.diodes.com/assets/Datasheets/ds18004.pdf"
+    manufacturer "Diodes Incorporated"
+    order mpn="BZT52C12-7-F" lcsc=C124196
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port k pin=K
+
+    package sod123 footprint="Diode_SMD:D_SOD-123" {
+        pad K 1
+        pad A 2
+    }
+}
+
+part cap-100u-35v {
+    symbol "Device:C_Polarized"
+    reference C
+    value "100µF"
+    description "Aluminium electrolytic capacitor, 100 µF, 35 V, 6.3 x 7.7 mm SMD"
+    datasheet "https://industrial.panasonic.com/cdbs/www-data/pdf/RDE0000/ABA0000C1181.pdf"
+    manufacturer Panasonic
+    order mpn="EEE-FK1V101XP" lcsc=C178560
+
+    pin 1 passive
+    pin 2 passive
+    port a pin=1
+    port b pin=2
+
+    package smd footprint="Capacitor_SMD:CP_Elec_6.3x7.7" {
+        pad 1 1
+        pad 2 2
+    }
+}
+
+part ss14 {
+    symbol "Device:D_Schottky"
+    reference D
+    value SS14
+    description "Schottky diode, 40 V, 1 A, SMA"
+    datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
+    manufacturer "MDD (Microdiode Semiconductor)"
+    order mpn=SS14 lcsc=C2480
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port b pin=K
+
+    package sma footprint="Diode_SMD:D_SMA" {
+        pad K 1
+        pad A 2
+    }
+}
+
+// ── This board's own ─────────────────────────────────────────────────────────────────────────
+
+// Bourns MF-LSMF185/33X-2: 33 V, 40 A maximum fault, hold 1.85 A and trip 3.7 A at 23 °C, 0.045 Ω
+// minimum and 0.15 Ω maximum after a trip (MF-LSMF.pdf p. 1; hold against temperature on p. 3).
+// The recommended pads are 2.0 x 5.3 mm with a 4.6 mm gap; KiCad's 2920 land is 1.9 x 5.45 mm with a
+// 4.85 mm gap. Second source: Littelfuse 2920L185DR.
+part ptc-mf-lsmf185-33x {
+    symbol "Device:Polyfuse"
+    reference F
+    value "1.85A 33V PTC"
+    description "PTC resettable fuse, 33 V, 40 A max fault, 1.85 A hold, 3.7 A trip, 2920"
+    datasheet "https://www.bourns.com/docs/product-datasheets/mf-lsmf.pdf"
+    manufacturer "Bourns"
+    order mpn="MF-LSMF185/33X-2" lcsc=C780180
+
+    pin 1 passive
+    pin 2 passive
+    port a pin=1
+    port b pin=2
+
+    package "2920" footprint="Fuse:Fuse_2920_7451Metric" {
+        pad 1 1
+        pad 2 2
+    }
+}
+
+// TI TPS70950: 5 V, 150 mA LDO. VIN 2.7-30 V recommended, 32 V absolute maximum; output ±1 %;
+// 2.2 µF or more at OUT. EN has an internal pull-up and may float, and must stay under 6.5 V, so
+// it can't be tied to VIN here (TPS709.pdf p. 3-5). DBV pinout, not the TPS709A or B.
+part tps70950 {
+    symbol "Connector_Generic:Conn_01x05"
+    reference U
+    value "TPS70950"
+    description "150 mA LDO, 5 V fixed, 30 V input, SOT-23-5"
+    datasheet "https://www.ti.com/lit/ds/symlink/tps709.pdf"
+    manufacturer "Texas Instruments"
+    order mpn="TPS70950DBVR" lcsc=C96028
+
+    pin IN power_in
+    pin GND power_in
+    pin EN passive
+    pin NC passive
+    pin OUT power_out
+
+    package sot23-5 footprint="Package_TO_SOT_SMD:SOT-23-5" {
+        pad IN 1
+        pad GND 2
+        pad EN 3
+        pad NC 4
+        pad OUT 5
+    }
+
+    port in type=power {
+        require net.voltage min="2.7V" max="30V"
+        add net.draw "out.draw + 350µA"
+        line rail pin=IN
+        line gnd pin=GND
+    }
+
+    port out type=power {
+        set net.voltage "5V" tolerance="1%"
+        assert "draw <= 150mA" message="the TPS70950 is rated for 150 mA; its loads draw {draw}"
+        line rail pin=OUT
+        line gnd pin=GND
+    }
+}

@@ -12,7 +12,7 @@ Maestro's serial commands over CAN.
 - **Model selection:** the firmware needs to know how many servo channels are fitted, by detecting the
   Maestro, by a setting, or both
 
-Status: requirements stage. No circuit, board or firmware yet. The requirements, open questions and
+Status: circuit in progress. The power input is designed and simulated. No board or firmware yet. The requirements, open questions and
 design decisions are in [PCB/README.md](PCB/README.md).
 
 ## Repository layout

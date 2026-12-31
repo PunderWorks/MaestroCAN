@@ -1,4 +1,22 @@
 {
+  "BZT52": {
+    "fetched": "2026-12-30",
+    "file": "BZT52.pdf",
+    "sha256": "0fbd7d137524820f0160594065cbceb8c6b3188757c328416d08fceb7418202f",
+    "url": "https://www.diodes.com/assets/Datasheets/ds18004.pdf"
+  },
+  "DMP4015SK3": {
+    "fetched": "2026-12-30",
+    "file": "DMP4015SK3.pdf",
+    "sha256": "f496c08b44c5239f1590c98add08c6bfdb129249c56497d1424cb747a9325914",
+    "url": "https://www.diodes.com/assets/Datasheets/DMP4015SK3.pdf"
+  },
+  "MF-LSMF": {
+    "fetched": "2026-12-30",
+    "file": "MF-LSMF.pdf",
+    "sha256": "686aff9f0aed9632e2a167f37cbe9736df0580e83d48f6e2981e595dd0f55ce4",
+    "url": "https://www.bourns.com/docs/product-datasheets/mf-lsmf.pdf"
+  },
   "Maestro-Micro6-dimensions": {
     "fetched": "2026-12-30",
     "file": "Maestro-Micro6-dimensions.pdf",
@@ -22,5 +40,42 @@
     "file": "Maestro-Mini24-dimensions.pdf",
     "sha256": "5182bfd968d50d45a94d29eaeacbc89999764772cc303d0049f21a40a9897a91",
     "url": "https://www.pololu.com/file/0J1175/mini-maestro-24-channel-usb-servo-controller-dimensions.pdf"
+  },
+  "SMBJ18CA": {
+    "fetched": "2026-12-30",
+    "file": "SMBJ18CA.pdf",
+    "sha256": "752945fa3acaf46947c4f9ffdca98027af4ffb4845c5250713f0b608a547d97f",
+    "url": "https://www.diodes.com/assets/Datasheets/ds19002.pdf"
+  },
+  "SRN4018": {
+    "fetched": "2026-12-30",
+    "file": "SRN4018.pdf",
+    "sha256": "8cffe3853192642919e7ffb5e6b09039e2daab067ca60c0084657ef103b7e3b5",
+    "url": "https://www.bourns.com/docs/product-datasheets/SRN4018.pdf"
+  },
+  "SS14": {
+    "fetched": "2026-11-05",
+    "file": "SS14.pdf",
+    "note": "downloaded by hand in a browser (site blocks automated fetches)",
+    "sha256": "1c2e8ca38c0a1afef95e4e329afc215094264244d161999f40765f5ef79d5720",
+    "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
+  },
+  "SSW": {
+    "fetched": "2026-12-30",
+    "file": "SSW.pdf",
+    "sha256": "6d89f5c186a49e0f52f37d7bf7b5095081aff8f98e5ba18a85b0811caaf6f509",
+    "url": "https://suddendocs.samtec.com/catalog_english/ssw_th.pdf"
+  },
+  "TPS560430": {
+    "fetched": "2026-12-30",
+    "file": "TPS560430.pdf",
+    "sha256": "3c5e30aa5ce3422f804d4415232b5840db3f0f2cb527b9b7b847973e4fb1986b",
+    "url": "https://www.ti.com/lit/ds/symlink/tps560430.pdf"
+  },
+  "TPS709": {
+    "fetched": "2026-12-30",
+    "file": "TPS709.pdf",
+    "sha256": "79ca23bb0ca882fe1b126f13b7e416ff3e200b0108520e01554da85c473a3d67",
+    "url": "https://www.ti.com/lit/ds/symlink/tps709.pdf"
   }
 }

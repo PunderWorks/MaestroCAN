@@ -1,7 +1,7 @@
 # MaestroCAN hardware
 
 The electrical design is Stackup KDL in [`stackup/`](stackup/) (`board.kdl`, plus local parts in
-`parts.kdl`), still empty. The KiCad project (`MaestroCAN.*`) will be laid out from it.
+`parts.kdl`). Only the power section is designed so far. The KiCad project (`MaestroCAN.*`) will be laid out from it.
 Manufacturer datasheets and Pololu's dimension drawings are in [`datasheets/`](datasheets/), with their source URLs in `datasheets/manifest.json`.
 
 ```sh
@@ -67,18 +67,10 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
 
 ## Open questions
 
-1. **Power input circuit.** DroidCANBridge's can't be copied: its AP2112K regulator is rated for 6.0 V
-   (6.5 V absolute maximum), and this input reaches 16 V. A series Schottky diode for reverse protection
-   is also a problem if it feeds the Maestro, because a 5 V supply would then arrive below the Maestro's
-   5 V minimum. The Maestro's own 5 V output has too little spare current to count on.
-2. **Servo current limit.** All of it passes one VIN pin, one GND pin and the Maestro's VSRV=VIN jumper.
-   Pins of this kind are typically rated about 3 A. Confirm it from the chosen socket's datasheet, then decide
-   whether the board needs a fuse to enforce it. The input voltage reaches the servos directly,
-   so it has to suit them, and it must not sag below the Maestro's 5 V.
-3. **Outline and support.** Extending outward from the header edge clears every model. Reaching inward near the
+1. **Outline and support.** Extending outward from the header edge clears every model. Reaching inward near the
    USB end as well would let a standoff in the Minis' shared mounting hole take the load of the levers and cables. The Micro
    would need its own hole in the shield, or only the socket.
-4. **Finding the model.** The guide documents no serial command that reports the model or channel
+2. **Finding the model.** The guide documents no serial command that reports the model or channel
    count. Candidates, all to be tried on real boards:
    - *Mini or Micro:* on a Mini, TXIN is passed through to TX, so a pulse on TXIN should appear on TX.
      A Micro has no TXIN.
@@ -87,8 +79,67 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
      flags also clears them, which would hide a real error.
    - *Setting:* a solder jumper, a small switch, or a value stored over CAN. Worth having as an
      override whichever detection works.
-5. **CAN identity.** This board's node IDs, and any new message types, are assigned in PunderCAN.
+3. **CAN identity.** This board's node IDs, and any new message types, are assigned in PunderCAN.
    DroidCANBridge's bridges use 70–99.
+
+## Power input
+
+| Block | Parts | Notes |
+|---|---|---|
+| Input | J_PWR (WAGO 2601-1102), D_IN (SMBJ18CA) | 5–16 V. The TVS stands off 18 V and clamps at 29.2 V. |
+| Reverse polarity | Q_REV (DMP4015SK3), D_REV (12 V zener), R_REV | High-side P-MOSFET, as on CAN Uppity CAN Spinner's lifter board. |
+| Bulk | C_BULK (100 µF, 35 V) | Servo load steps and hot-plug ringing. |
+| Maestro and servo feed | F_MAESTRO (Bourns MF-LSMF185/33X-2), J_MAESTRO (Samtec SSW-107-01-T-S) | Resettable fuse, then the VIN pin of the 7-pin socket. |
+| 3.3 V | D_VSYS (SS14), V3V3 (TPS560430X3F, 600 mA buck) | Taken before the fuse, so CAN stays up when it trips. |
+| 5 V reference | U_5V (TPS70950) | Only for the pull-up on the Maestro's RX. After the fuse, so it is off whenever the Maestro is. |
+
+### Numbers
+
+Voltages are at the WAGO terminal, with worst-case parts. The simulated rows are from
+`scripts/spice/power_input.py`, which uses generic models.
+
+| Check | Result | Limit (source) |
+|---|---|---|
+| Q_REV drop at 1.85 A, 5 V in | 24 mV simulated, 28 mV from 15 mΩ | |
+| Q_REV gate at 5 V in | VGS −5 V | on: −2.5 V worst-case threshold, 15 mΩ at −4.5 V (DMP4015SK3 p. 2) |
+| Maestro VIN, 5.0 V in, idle | 4.99 V | 5 V minimum (Pololu guide 1.b) |
+| Maestro VIN, 5.0 V in, 1.85 A | 4.70–4.89 V | **below 5 V** |
+| Maestro VIN, 5.4 V in, 1.85 A | 5.10–5.29 V | 5 V minimum |
+| VSYS, 5.0 V in | 4.4 V from the SS14's 0.55 V maximum | 4.0 V worst-case start (TPS560430 p. 5) |
+| Input reversed, −16 V, even straight after running | board stays above −0.01 V, VDS 18.5 V | 40 V (DMP4015SK3 p. 2) |
+| Hot-plug at 16 V, 0.2–3 µH of leads | 19.3 V peak | 30 V (TPS709 p. 4) |
+| 29.2 V surge | VGS 12.6 V; rails 29.2 V | 25 V; 30 V |
+| Servo step to 3.7 A, 5 V in, 100 mΩ of leads | VSYS dips to 4.16 V | 3.65 V worst-case shutdown (TPS560430 p. 5) |
+| Servo step to 8 A, 5 V in, 100 mΩ of leads | VSYS dips to 3.64 V | **may reset the board**; 4.65 V with 6 V in |
+
+F_MAESTRO's hold current falls with temperature (MF-LSMF p. 3): 1.85 A at 23 °C, 1.39 A at 50 °C, 1.22 A
+at 60 °C. It trips at 3.7 A at 23 °C, and within 2.5 s at 8 A, so short servo peaks pass.
+
+### Limits for builders
+
+- **Servos through the shield: about 1.8 A continuous** at room temperature, less in a hot dome. Short peaks can
+  go higher. Bigger loads are powered at the Maestro, with its VSRV=VIN jumper removed.
+- **Use 5.4 V or more when the shield feeds servos.** At exactly 5 V the fuse and wiring pull the Maestro
+  under its minimum.
+- **The input voltage goes straight to the servos.** Don't use a supply above their rating.
+- **Fuse the supply lead.** F_MAESTRO can interrupt at most 40 A, and a large battery can exceed that into a
+  short. The WAGO is rated 10 A.
+
+### Not verified
+
+- The current rating of the Maestro's own pins and VSRV=VIN jumper. Pololu doesn't publish it.
+- What the Maestro's VIN survives above 16 V. In a surge it can see the TVS's 29.2 V clamp
+  voltage.
+- C_BULK's datasheet: Panasonic's site timed out. Its ratings are from the lifter board's part.
+
+### Bench checklist
+
+1. Current-limited 5 V, no Maestro: +3V3 = 3.25–3.35 V, +5V_REF about 4.9 V, idle current noted.
+2. Reverse the input at 16 V: no current, nothing past Q_REV powered.
+3. 16 V hot-plugged: scope VIN_PROT, peak under 30 V.
+4. Load MAESTRO_VIN at 1.85 A for 30 minutes: no trip. Note the fuse's and socket's temperature.
+5. Load it at 5 A: the fuse trips, +3V3 stays up, and it recovers once the load is removed.
+6. With a Maestro and servos on 5 V and 6 V: neither board resets when all the servos start together.
 
 ## Starting points from the other boards
 
@@ -99,7 +150,7 @@ Not decisions yet. These are already worked out, so consider them first.
 - **CAN clock:** DroidCANBridge V1.1's 20 MHz crystal. The chip's internal oscillator can drift too far
   for CAN in a warm dome.
 - **Serial levels:** DroidCANBridge's open-drain TX with a pull-up to 5 V, and its BSS138 on RX. Here the
-  pull-up needs a 5 V rail that stays at or below 5 V, not the raw input.
+  pull-up goes to +5V_REF, not the raw input.
 
 ## Decisions
 
@@ -116,3 +167,11 @@ Not decisions yet. These are already worked out, so consider them first.
   Amidala already supports a Maestro behind a bridge. Settings that the Maestro only takes over USB stay on USB.
 - **All seven control pins connected (2026-12-30).** RX and TX carry the commands. RST lets the firmware
   restart the Maestro, ERR reports errors without polling, and TXIN helps tell a Mini from a Micro.
+- **Resettable fuse on the Maestro feed (2026-12-30).** MF-LSMF185/33X-2 trips at 3.7 A, below the socket's
+  4.7 A per contact, and was in stock at Mouser, DigiKey, LCSC and JLCPCB. The 3 A version, MF-LSMF300/24X-2, has the same
+  land pattern but trips at 5.2 A, above the socket's rating. Second source: Littelfuse 2920L185DR.
+- **MOSFET, not a diode, for reverse polarity (2026-12-30).** A Schottky would drop up to 0.55 V and starve the Maestro on
+  a 5 V supply. The parts are the lifter board's.
+- **Buck for 3.3 V (2026-12-30).** From 16 V a linear regulator would turn about 13 V × 0.1 A into over a watt of
+  heat. TPS560430X3F is in the Stackup library and in stock at all four distributors, though thin at Mouser (328) and
+  DigiKey (146). AP63203WU-7 was the first choice, and was out of stock everywhere.
