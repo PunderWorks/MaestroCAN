@@ -1,15 +1,19 @@
 // MaestroCAN electrical design: a CAN bus shield that plugs onto a Pololu Maestro servo controller.
 //
 // WAGO input, the path to the Maestro and the board's own supplies; an STM32C092 with a TCAN334G on two
-// JST-XH CAN connectors; and the Maestro's five signal pins. The programming port isn't designed yet.
+// JST-XH CAN connectors; and the Maestro's five signal pins; and a USB-C port with a CH340X for flashing.
 // Requirements, open questions, decisions and the DC numbers are in ../README.md.
 use "@stackup/passives"
 use "@stackup/connector/header"
 use "@stackup/connector/terminal-block"
 use "@stackup/connector/jumper"
+use "@stackup/connector/usb-c"
+use "@stackup/discrete/diode/usblc6"
+use "@stackup/power/ldo/ap2112k"
 use "@stackup/power/buck/tps560430"
 use "@stackup/bus/can/tcan334g"
 use "@stackup/discrete/fet/bss138"
+use "@stackup/discrete/bjt/mmbt3904"
 use "@stackup/clock/crystal"
 use "./parts.kdl"
 
@@ -43,6 +47,9 @@ mpn "0603WAF1002T5E" manufacturer="UNI-ROYAL" kind=resistor value="10kΩ" {
 }
 mpn "0603WAF4701T5E" manufacturer="UNI-ROYAL" kind=resistor value="4.7kΩ" {
     catalog lcsc="C23162"
+}
+mpn "0603WAF5101T5E" manufacturer="UNI-ROYAL" kind=resistor value="5.1kΩ" {
+    catalog lcsc="C23186"
 }
 mpn "0603WAF5602T5E" manufacturer="UNI-ROYAL" kind=resistor value="56kΩ" {
     catalog lcsc="C23206"
@@ -111,6 +118,11 @@ design maestrocan {
     }
     match placement {
         when kind=resistor
+        when value="5.1kΩ"
+        set mpn="0603WAF5101T5E"
+    }
+    match placement {
+        when kind=resistor
         when value="56kΩ"
         set mpn="0603WAF5602T5E"
     }
@@ -159,7 +171,7 @@ design maestrocan {
     set J_MAESTRO.2 net.voltage min="4.6V" max="16V"
 
     // ── This board's 3.3 V ───────────────────────────────────────────────────────────────
-    // D_VSYS lets the programming header power the board on the bench without feeding the Maestro.
+    // D_VSYS lets the USB port power the board on the bench without feeding the Maestro.
     // At 5 V in, VSYS is at least 4.4 V, over the buck's 4.0 V worst-case start-up threshold.
     place ss14 D_VSYS note="VIN_PROT to VSYS"
     place tps560430x3f-buck V3V3
@@ -272,12 +284,62 @@ design maestrocan {
     set J_MAESTRO.6 net.name "MAESTRO_ERR"
     set mcu.PA4 net.name "ERR_SENSE"
 
+    // ── USB programming port ─────────────────────────────────────────────────────────────
+    // USB-C to a CH340X on the ROM bootloader's USART2 (PA2, PA3). USB also powers the board on the
+    // bench, but never the Maestro: D_VSYS blocks it. scripts/spice/usb_boot.py checks this section.
+    //
+    // The CH340X has no pin-compatible second source. The CP2102N is the fallback, and needs a
+    // relayout: it comes only in 20, 24 and 28-pin QFNs. See ../README.md.
+    place usb-c-receptacle J_USB package=usb4105
+    place usblc6 D_ESD package=sot23-6 lcsc=C7519
+    place resistor R_CC1 value="5.1kΩ" note="asks the USB-C source for 5 V"
+    place resistor R_CC2 value="5.1kΩ" note="asks the USB-C source for 5 V"
+    circuit J_USB.CC1 R_CC1 V3V3.out.gnd
+    circuit J_USB.CC2 R_CC2 V3V3.out.gnd
+    nc J_USB.SBU1 J_USB.SBU2 note="not used by USB 2.0"
+    place ss14 D_USB note="VBUS to VSYS; keeps the WAGO's voltage out of the USB port"
+    circuit J_USB.VBUS D_USB V3V3.in.rail name="VBUS"
+    // With 16 V on the WAGO, D_USB's reverse leakage would otherwise charge the open USB port.
+    place resistor R_VBUS value="4.7kΩ" note="drains D_USB's leakage"
+    circuit J_USB.VBUS R_VBUS V3V3.out.gnd
+
+    // The CH340X runs from USB alone, on its own 3.3 V. Unplugging USB always switches it off, so it can
+    // never be left holding the MCU in reset. It also puts no more than 3.3 V on an unpowered MCU pin.
+    place ap2112k3v3 U_USB3V3 footprint="Package_TO_SOT_SMD:SOT-23-5" lcsc=C51118
+    circuit J_USB.VBUS U_USB3V3.in.rail
+    set U_USB3V3.out.rail net.name "+3V3_USB"
+    place ch340x U_USB vcc=U_USB3V3.out
+    circuit J_USB.D+ D_ESD.IO1 U_USB.UD+ name="USB_D+"
+    circuit J_USB.D- D_ESD.IO2 U_USB.UD- name="USB_D-"
+    circuit J_USB.VBUS D_ESD.VBUS
+    circuit U_USB.TXD mcu.PA3 name="USB_TXD"
+    circuit mcu.PA2 U_USB.RXD name="USB_RXD"
+
+    // Automatic reset, driven by the computer's RTS and DTR (both active low at the CH340X):
+    //   RTS only: Q_NRST pulls NRST low.    DTR only: Q_BOOT drives BOOT0 high.
+    //   both or neither: nothing, so opening a serial console doesn't hold the MCU in reset.
+    // To enter the bootloader: RTS only, then DTR only. The 2.2 µF on NRST keeps it low until BOOT0 is up,
+    // even when the computer changes the two lines 5 ms apart. Q_NRST is an NPN with a large base resistor
+    // because a MOSFET would conduct backwards when RTS is released and end the reset too early.
+    // R_DTR between pins 5 and 6 makes pin 6 a push-pull DTR# (CH340.pdf §5.3, option 2).
+    place resistor R_DTR value="4.7kΩ" note="selects DTR# on pin 6; must go to pin 5, not GND"
+    circuit U_USB.CTS R_DTR U_USB.TNOW
+    set U_USB.CTS net.name "DTR_MODE"
+    place mmbt3904 Q_NRST manufacturer=onsemi mpn=MMBT3904LT1G lcsc=C81464
+    place resistor R_NRST value="100kΩ" note="Q_NRST base; keep it large, see above"
+    place bss84 Q_BOOT
+    circuit U_USB.TNOW Q_BOOT.GATE name="USB_DTR_N"
+    circuit U_USB.TNOW R_NRST Q_NRST.BASE
+    circuit U_USB.RTS Q_NRST.EMITTER Q_BOOT.SOURCE name="USB_RTS_N"
+    circuit Q_NRST.COLLECTOR mcu.NRST name="NRST"
+    circuit Q_BOOT.DRAIN mcu.PA14
+
     // ── Unused MCU pins ──────────────────────────────────────────────────────────────────
-    nc mcu.PA2 mcu.PA3 note="kept for the programming port (the ROM bootloader's USART2), not designed yet"
-    nc mcu.PA13 note="SWDIO, kept for the programming port, not designed yet"
+    nc mcu.PA13 note="SWDIO, not brought out: USB is the only programming path"
     nc mcu.PA5 mcu.PA6 mcu.PA7 mcu.PA8 note="spare; firmware leaves them in the reset (analog) state"
 
     // ── Ground ───────────────────────────────────────────────────────────────────────────
     circuit V3V3.in.gnd J_PWR.2 D_IN.b R_REV.b C_BULK.b J_MAESTRO.1 U_5V.in.gnd U_5V.out.gnd \
-        F_CAN_GND.2 Q_RST.SOURCE Q_TXIN.SOURCE name="GND"
+        F_CAN_GND.2 Q_RST.SOURCE Q_TXIN.SOURCE \
+        J_USB.GND J_USB.SHIELD D_ESD.GND U_USB3V3.in.gnd name="GND"
 }

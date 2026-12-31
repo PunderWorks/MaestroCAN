@@ -1,7 +1,7 @@
 # MaestroCAN hardware
 
 The electrical design is Stackup KDL in [`stackup/`](stackup/) (`board.kdl`, plus local parts in
-`parts.kdl`). Everything is designed except the programming port. The KiCad project (`MaestroCAN.*`) will be laid out from it.
+`parts.kdl`). The whole circuit is designed; the board isn't laid out yet. The KiCad project (`MaestroCAN.*`) will be laid out from it.
 Manufacturer datasheets and Pololu's dimension drawings are in [`datasheets/`](datasheets/), with their source URLs in `datasheets/manifest.json`.
 
 ```sh
@@ -20,7 +20,7 @@ stackup check PCB/stackup/board.kdl --locked     # check the design
 | Control | Everything the Maestro does over serial must work over CAN, on every channel. The firmware passes the serial commands through, as a specialized DroidCANBridge. |
 | CAN | PunderWorks CAN standard: two 3-pin JST-XH connectors (`1 CAN_GND, 2 CANL, 3 CANH`) for daisy-chaining, and a TERM jumper for the 120 Ω termination. |
 | MCU | STM32C092FBP6 (TSSOP-20, 128 KB flash): DroidCANBridge's chip with half the flash. |
-| Programming | Open, see question 4. DroidCANBridge uses a 6-pin FTDI header with DTR auto-reset and a boot button. |
+| Programming | USB-C, through a CH340X to the ROM serial bootloader, with automatic reset and no buttons. |
 | Assembly | SMD parts assembled by PCBWay. Through-hole connectors are soldered by hand, as on DroidCANBridge. |
 
 ## The Maestro family
@@ -81,9 +81,6 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
      override whichever detection works.
 3. **CAN identity.** This board's node IDs, and any new message types, are assigned in PunderCAN.
    DroidCANBridge's bridges use 70–99.
-4. **Programming port.** A USB-C connector with a USB-to-serial chip would replace the FTDI adapter and still use the ROM
-   serial bootloader on PA2 and PA3. The alternative is DroidCANBridge's FTDI header. PA2, PA3 and PA13 are kept free for it. NRST and BOOT0
-   have no button or reset circuit until this is settled.
 
 ## Power input
 
@@ -162,16 +159,16 @@ at 60 °C. It trips at 5.2 A at 23 °C, and within 15 s at 8 A, so servo peaks p
 |---|---|---|---|
 | 1 | PB7 | Maestro TX in (USART1 RX) | Input or open-drain: safe |
 | 2, 3 | PC14, PC15 | Crystal | |
-| 6 | NRST | 100 nF filter | |
+| 6 | NRST | Reset from the USB port, 2.2 µF | |
 | 7 | PA0 | RST switch | Untouched; pull-down keeps the Maestro running |
 | 8 | PA1 | TXIN switch | Untouched; pull-down keeps it off |
-| 9, 10 | PA2, PA3 | Kept for programming | The bootloader's USART2 |
+| 9, 10 | PA2, PA3 | USB serial (USART2 TX, RX) | The bootloader's USART2 |
 | 11 | PA4 | ERR | Input with pull-down: safe |
 | 12–15 | PA5, PA6, PA7, PA8 | Spare | The bootloader drives PA6 |
 | 16 | PA11 | CAN RX | Untouched, because the bootloader never sees 0x7F on PA12 |
 | 17 | PA12 | CAN TX | Input with pull-up: bus idle |
-| 18 | PA13 | Kept for programming (SWDIO) | |
-| 19 | PA14 | BOOT0, 10 kΩ to GND | |
+| 18 | PA13 | Unused (SWDIO, not brought out) | |
+| 19 | PA14 | BOOT0, 10 kΩ to GND, driven high from the USB port | |
 | 20 | PB6 | Maestro RX out (USART1 TX), **open-drain** | Open-drain: line idles high |
 
 Bootloader states are from ST's [AN2606](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf)
@@ -221,7 +218,58 @@ doesn't have this problem. Below 14 V, reconnecting the ground is enough.
 7. Reset the MCU, and enter the bootloader: the Maestro keeps running through both.
 8. Measure the crystal frequency error over CAN against another node, cold and warm.
 
+## USB programming port
+
+| Block | Parts | Notes |
+|---|---|---|
+| Connector | J_USB (GCT USB4105-GF-A), D_ESD (USBLC6-2SC6), R_CC1, R_CC2 | USB-C, USB 2.0. |
+| USB to serial | U_USB (CH340X), R_DTR | To the ROM bootloader's USART2. R_DTR turns pin 6 into DTR. |
+| Its supply | U_USB3V3 (AP2112K-3.3) | The CH340X is on only when USB is plugged in. |
+| Automatic reset | Q_NRST (MMBT3904), R_NRST, Q_BOOT (BSS84), 2.2 µF on NRST | See below. No reset or boot buttons. |
+| Bench power | D_USB (SS14), R_VBUS | USB powers the shield, not the Maestro or servos. |
+
+| Computer sets | Effect |
+|---|---|
+| RTS only | MCU held in reset |
+| DTR only | BOOT0 high |
+| Both, or neither | Nothing: the firmware runs |
+
+**To enter the bootloader:** RTS only for at least 40 ms, then DTR only, then wait 250 ms. **To restart:** RTS only for 40 ms, then neither.
+DroidCANBridge's web installer pulses DTR alone, so it needs this sequence added for MaestroCAN.
+
+### Numbers
+
+Simulated rows are worst case from `scripts/spice/usb_boot.py`, with generic models.
+
+| Check | Result | Limit (source) |
+|---|---|---|
+| BOOT0 while NRST rises, RTS and DTR changing up to 5 ms apart | 2.66 V simulated | 2.31 V high (DS14720, 0.7 × VDD) |
+| Console open with both lines set, or USB unplugged | NRST 3.3 V, BOOT0 0 V simulated | firmware runs |
+| VSYS before the 3.3 V supply starts, 4.4 V USB port | 4.38 V simulated | 4.0 V worst-case start (TPS560430 p. 5) |
+| VSYS running, 4.4 V USB port, 0.5 Ω cable | 4.03 V simulated | 3.65 V worst-case shutdown |
+| CH340X supply | 3.25–3.35 V | 3.1–3.6 V (CH340 §6.3) |
+| Voltage on an open USB port, 16 V on the WAGO | 1.4 V from 0.3 mA into R_VBUS | SS14 leakage at 25 °C and 40 V. Much higher when hot (10 mA at 100 °C); D_ESD then clamps it. |
+
+The CH340X is rated for −20 to 70 °C. It is only on while USB is plugged in.
+
+The 2.2 µF on NRST also delays every start by up to about 0.2 s.
+
+### Bench checklist
+
+1. Plug in USB alone: +3V3 and +3V3_USB come up, MAESTRO_VIN stays at 0 V.
+2. Flash a blank board, then flash it again: the second time tests the automatic reset. Scope NRST and BOOT0. Try macOS, Windows and Linux.
+3. Open and close a serial console: the firmware keeps running, or at worst restarts once.
+4. Plug and unplug USB with the WAGO powered: the MCU never stays in reset or ends up in the bootloader.
+5. WAGO at 16 V, USB unplugged, board warm: VBUS stays under 5 V.
+6. Unplug USB halfway through flashing: the board can be flashed again.
+
 ## Decisions
+
+- **USB-C with a CH340X, not an FTDI header (2026-12-30).** No adapter needed, for about $1.50 in main parts. PCBWay must be able to order
+  it from LCSC, the only one of the four distributors that stocks it (62,140).
+- **CP2102N as the fallback, not a drop-in (2026-12-30).** Its pins don't match: the CH340X is a 10-pin MSOP, and the CP2102N comes in 20,
+  24 and 28-pin QFNs. If the CH340X can't be bought, the port needs a relayout. Mouser, DigiKey and LCSC all stock
+  the CP2102N. The CH340E fits the same pads but has no DTR, so it must not be substituted: automatic reset would stop working.
 
 - **MCU: STM32C092FBP6 (2026-12-30).** DroidCANBridge's chip with 128 KB of flash instead of 256 KB, so its firmware,
   bootloader and pin plan carry over. DroidCANBridge's app is about 40 KB and its bootloader 27 KB. Mouser had 2,743 and DigiKey

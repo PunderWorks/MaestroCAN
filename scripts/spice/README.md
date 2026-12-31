@@ -8,6 +8,7 @@ the `pcb-design` skill so these run without it. Each script exits 1 if a check f
 | `ngspice_harness.py --selftest` | The simulator works |
 | `power_input.py` | Power input: reversed supply, voltage drops, hot-plug, surge, and servo load steps |
 | `maestro_serial.py` | The Maestro's signal pins: serial levels at 200 kbit/s, RST and TXIN, and one board powered without the other |
+| `usb_boot.py` | The USB port: automatic reset into the bootloader, consoles, and starting from a weak USB port |
 
 The component values in each script are copies. Change them together with `PCB/stackup/board.kdl`.
 Results are in [PCB/README.md](../../PCB/README.md), under each section; what each one leaves out is in the
