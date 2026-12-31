@@ -1,0 +1,982 @@
+                                                                                                                                                                                         *R
+                                                                             AUTOMOTIVE                                                                                                    oH
+                                                                             GR ADE                                                                                                HA      SC
+                                                                             (Select Models)                                                                                         LO & OMP
+                                                                                                                                                                                       GE
+                                                                                                                                                                                          N F LIAN
+                                                                   MF-LSMF SERIES                                                                                                            RE
+                                                                                                                                                                                                E*
+                                                                                                                                                                                                   *
+                                                                                                                                                                                                     T
+
+
+                                                                   Multifuse® PPTC Resettable Fuses
+
+   Features                                                       Applications                                                            Sustainability
+    n Standard 2920 footprint                                       n E-mobility                                                              n Small size reduces material use
+    n Swift Time-to-Trip (TTT) for safeguarding                     n Battery Management Systems (BMS)                                        n Eco-logistics-friendly packing
+      against overcurrent events                                    n Autonomous Mobile Robots (AMRs)                                         n Energy-saving low power design
+    n Excellent solderability with ENIG terminal                    n Data centers                                                            n ISO 14001, low impact energy
+    n Symmetric designs and low profile                             n Industrial drone and UAV platforms                                      n Responsibly sourced and produced
+    n High power rating and high voltage                            n Smart homes
+    n Agency recognition:                                           n USB and PoE
+    n TÜV certifications cover IEC 62319-1,
+      IEC 60738-1, and IEC 60730-1:2013,
+      encompassing clause 15, clause 17, and
+      Annex J.
+    n RoHS compliant* and halogen free**
+
+
+        Product Overview
+    The Bourns® MF‑LSMF Series PTC Resettable Fuses provide compact 2920‑size                           AEC‑Q200 compliance (select models) and wide operating temperature
+    overcurrent protection with fast trip performance, high voltage capability, and                     support make the MF‑LSMF Series ideal for e‑mobility, battery management
+    long‑term reliability. Their low‑profile, symmetric design saves board space,                       systems, robotics, industrial equipment, and smart‑device applications.
+    while ENIG terminals ensure excellent solderability and robust assembly.
+
+
+        Electrical Characteristics
+                                                                                                                                       Tripped
+                                                                                                                  Max. Time                                   Agency
+                                                               Ihold         Itrip        Resistance                                   Power
+                                                                                                                   to Trip                                  Recognition
+                                      Vmax         Imax                                                                              Dissipation
+                                                                                                                                                                                   AEC-Q200
+               Model
+                                                                                            at 23 °C                                   at 23 °C                                    Compliant
+                                                                   at 23 °C                                         at 23 °C                              cUL           TÜV
+                                                                                             Ohms                                       Watts
+                                     Volts        Amps                Amps              Rmin       R1max1      Amps Seconds              Typ.        E174545 R50256634
+        MF-LSMF030X                    60           40         0.30          0.6          0.9          4.8      1.5         3             1.5              3             3                3
+NEW! MF-LSMF035/72X                    72           20         0.35          0.7          0.3          2.6      2.5         5             1.5              3             3                3
+        MF-LSMF050X                    60           40         0.50          1.0          0.2          1.5      2.5         4             1.5              3             3                3
+NEW! MF-LSMF050/72X                    72           20         0.50          1.0          0.2          1.5      2.5         5             1.5              3             3                3
+        MF-LSMF075X                    30           40         0.75          1.5         0.15          1.0      8.0        0.3            1.5              3             3                3
+        MF-LSMF075/60X                 60           40         0.75          1.5         0.15          1.0      8.0        0.3            1.5              3             3                3
+NEW! MF-LSMF075/72X                    72           20         0.75          1.5         0.15          1.0      8.0        0.3            1.5              3             3                3
+        MF-LSMF110X                    33           40         1.10          2.2         0.07          0.41     8.0        0.5            1.5              3             3                3
+        MF-LSMF110/60X                 60           40         1.10          2.2         0.07          0.41     8.0        0.5            2.0              3             3                3
+        MF-LSMF125X                    15           40         1.25          2.5         0.05          0.25     8.0         2             1.5              3             3                3
+        MF-LSMF125/33X                 33           40         1.25          2.5        0.055          0.25     8.0         2             1.5              3             3                3
+        MF-LSMF150X                    15           40         1.50          3.0        0.050          0.23     8.0         2             1.5              3             3                3
+        MF-LSMF150/33X                 33           40         1.50          3.0        0.050          0.23     8.0         2             1.5              3             3                3
+        MF-LSMF185X                    15           40         1.85          3.7        0.045          0.15     8.0        2.5            1.5              3             3                3
+        MF-LSMF185/24X                 24           40         1.85          3.7        0.045          0.15     8.0        2.5            1.5              3             3                3
+        MF-LSMF185/33X                 33           40         1.85          3.7        0.045          0.15     8.0        2.5            1.5              3             3                3
+    1
+     R1max: measured one hour post reflow.                                                                                                                                 Continued on page 2
+
+
+
+
+                                                                                                         Specifications are subject to change without notice.
+    * RoHS Directive 2015/863, Mar 31, 2015 and Annex.                                                   Users should verify actual device performance in their specific applications.
+    ** Bourns considers a product to be “halogen free” if (a) the Bromine (Br) content is 900 ppm or     The products described herein and this document are subject to specific legal
+       less; (b) the Chlorine (Cl) content is 900 ppm or less; and (c) the total Bromine (Br) and        disclaimers as set forth on the last page of this document, and at www.bourns.com/
+       Chlorine (Cl) content is 1500 ppm or less.                                                        docs/legal/disclaimer.pdf.
+
+
+
+
+                            www.bourns.com
+                                                                                                                                   PRODUCT    TECHNICAL   INVENTORY   SAMPLES   FOLLOW        CONTACT
+                                                                                                                                   SELECTOR    LIBRARY
+                                                                                                                                                                                                      *R
+                                                                                 AUTOMOTIVE                                                                                                             oH
+                                                                              GR ADE                                                                                                            HA      SC
+                                                                                                                                                                                                  LO & OMP
+                                                                                                                                                                                                    GE
+                                                                                                                                                                                                       N F LIAN
+                                                                  MF-LSMF SERIES                                                                                                                          RE
+                                                                                                                                                                                                             E*
+                                                                                                                                                                                                                *
+                                                                                                                                                                                                                  T
+
+
+                                                                  Multifuse® PPTC Resettable Fuses
+
+     Electrical Characteristics (Continued)
+                                                                                                                                                 Tripped
+                                                                                                                        Max. Time                                            Agency
+                                                               Ihold             Itrip      Resistance                                            Power
+                                                                                                                         to Trip                                           Recognition
+                                      Vmax         Imax                                                                                        Dissipation
+                                                                                                                                                                                                  AEC-Q200
+                 Model
+                                                                                             at 23 °C                                            at 23 °C                                         Compliant
+                                                                      at 23 °C                                            at 23 °C                                   cUL             TÜV
+                                                                                              Ohms                                                Watts
+                                       Volts       Amps                Amps              Rmin      R1max1          Amps        Seconds             Typ.           E174545        R50256634
+         MF-LSMF200X                    15          40          2.0              4.0     0.035      0.125          8.0               5             1.5               3               3                     3
+         MF-LSMF200/24X                 24          40          2.0              4.0     0.035      0.125          8.0               5             1.5               3               3                     3
+NEW! MF-LSMF200/33X                     33          40          2.0              4.0     0.025      0.120          8.0               5             1.5               3               3                     3
+         MF-LSMF260X                    24          40          2.6              5.2     0.020      0.075          8.0               5             1.5               3               3                     3
+         MF-LSMF260/6X                   6          40          2.6              5.0     0.020      0.075          8.0           10                1.5               3               3
+         MF-LSMF260/16X                 16          40          2.6              5.2     0.020      0.075          8.0               5             1.5               3               3                     3
+NEW! MF-LSMF260/33X                     33          40          2.6              5.2     0.017      0.075          8.0           15                1.5               3               3                     3
+         MF-LSMF300X                     6          40          3.0              5.0     0.015      0.048          8.0           15                1.5               3               3
+         MF-LSMF300/16X                 16          40          3.0              5.0     0.015      0.048          8.0           15                1.5               3               3                     3
+         MF-LSMF300/24X                 24          40          3.0              5.2     0.015      0.075          8.0           15                1.5               3               3                     3
+         MF-LSMF330X                     6          40          3.3              5.5     0.010      0.055          8.0           15                2.0               3               3
+      MF-LSMF330/12X                    12          40          3.3              5.5     0.010      0.055          8.0           15                2.0               3               3
+      MF-LSMF330/16X                    16          40          3.3              5.5     0.010      0.055          8.0           15                2.0               3               3                     3
+      MF-LSMF330/24X                    24          40          3.3              5.5     0.010      0.055          8.0           15                2.0               3               3                     3
+      MF-LSMF400/16X                    16          40          4.0              8.0     0.005      0.040          20                4             1.5               3               3                     3
+NEW! MF-LSMF450/16X                     16          40          4.5              9.0     0.005      0.035          20                5             1.5               3               3                     3
+      MF-LSMF500/16X                    16          40          5.0           10.0       0.005      0.025          20                5             1.5               3               3                     3
+NEW! MF-LSMF550/16X                     16          40          5.5           11.0       0.005      0.023          25                5             2.0               3               3                     3
+      MF-LSMF600/12X                    12          50          6.0           12.0       0.004      0.020          30                2             2.0               3               3
+NEW! MF-LSMF600/16X                     16          40          6.0           12.0       0.004      0.020          30                2             2.2               3               3                     3
+NEW! MF-LSMF700/12X                     12          50          7.0           14.0       0.002      0.018          35                2             2.0               3               3
+     1
+      R1max: measured one hour post reflow.
+
+
+     Environmental Characteristics                                                                                                        How to Order
+                         Item                                   Condition                               Criteria                                                           MF - LSMF 185 / 33 X - 2
+     Operating Temperature                       -40 °C to +85 °C                                                                        Multifuse® Product
+                                                                                                                                         Designator
+     Recommended Storage                         +40 °C max. / 70 % R.H. max.
+                                                                                                                                         Series
+                                                                                            ±5 % typical                                     LSMF = 2920 Surface Mount
+     Passive Aging                               +85 °C, 1000 hours                         resistance change                                Component
+                                                                                            ±5 % typical                                 Hold Current (Ihold) Indicator
+     Humidity Aging                              +85 °C, 85 % R.H. 1000 hours               resistance change                               030-700 (0.3 Amps - 7.0 Amps)
+                                                                                            ±10 % typical                                Voltage Options
+     Thermal Shock                               -40 °C to +85 °C, 20 times                 resistance change                                 6 = 6 Voltage Rated    30 = 30 Voltage Rated
+                                                                                            No change                                        12 = 12 Voltage Rated   33 = 33 Voltage Rated
+     Solvent Resistance                          MIL-STD-202, Method 215                                                                     15 = 15 Voltage Rated   60 = 60 Voltage Rated
+                                                                                            (marking still legible)
+                                                                                                                                             16 = 16 Voltage Rated   72 = 72 Voltage Rated
+                                                 MIL-STD-883C, Method 2007.1                No change                                        24 = 24 Voltage Rated
+     Vibration                                   Condition A                                (Rmin < R < R1max)
+                                                                                                                                         Multifuse® Design Specific Code
+     Moisture Sensitivity Level (MSL)            See Note                                                                                       X = Multifuse® freeXpansion™ Design
+     ESD Classiﬁcation                           Class 6 (per AEC-Q200-2, HBM)                                                           Packaging
+                                                                                                                                            -2 = Tape and Reel Packaged per EIA-481
+
+
+
+    Specifications are subject to change without notice.                                                 The products described herein and this document are subject to specific legal disclaimers
+    Users should verify actual device performance in their specific applications.                        as set forth on the last page of this document, and at www.bourns.com/docs/legal/
+                                                                                                         disclaimer.pdf.
+
+
+
+
+                                www.bourns.com
+                                                                                                                                           PRODUCT    TECHNICAL   INVENTORY     SAMPLES      FOLLOW        CONTACT
+                                                                                                                                           SELECTOR    LIBRARY
+                                                                                                                                                                                         *R
+                                                                        AUTOMOTIVE                                                                                                         oH
+                                                                        GR ADE                                                                                                     HA      SC
+                                                                                                                                                                                     LO & OMP
+                                                                                                                                                                                       GE
+                                                                                                                                                                                          N F LIAN
+                                                              MF-LSMF SERIES                                                                                                                 RE
+                                                                                                                                                                                                E*
+                                                                                                                                                                                                   *
+                                                                                                                                                                                                     T
+
+
+                                                              Multifuse® PPTC Resettable Fuses
+
+ Test Procedures and Requirements
+                           Item                                                        Test Conditions                                                 Accept/Reject Criteria
+ Visual/Mechanical                                          Verify dimensions and materials                                          Per MF physical description
+ Resistance                                                 In still air @ 23 °C                                                     Rmin ≤ R ≤ Rmax
+ Time to Trip                                               At specified current, Vmax, 23 °C, still air                             T ≤ max. time to trip (seconds)
+ Hold Current                                               30 min. at Ihold, still air                                              No trip
+ Trip Cycle Life                                            Vmax, Imax, 100 cycles                                                   No arcing or burning
+ Trip Endurance                                             Vmax, 48 hours                                                           No arcing or burning
+ Solderability                                              245 °C ± 5 °C, 5 seconds                                                 95 % min. coverage
+
+
+ Thermal Derating Chart - Ihold (Amps)
+                                                                                                 Ambient Operating Temperature
+                Model
+                                           -40 ˚C           -20 ˚C              0 ˚C         23 ˚C          40 ˚C           50 ˚C              60 ˚C              70 ˚C              85 ˚C
+ MF-LSMF030X                                0.44             0.40               0.35         0.30            0.25             0.23             0.20               0.17                  0.10
+ MF-LSMF035/72X                             0.51             0.47               0.41         0.35            0.29             0.27             0.23               0.20                  0.12
+ MF-LSMF050X                                0.73             0.67               0.59         0.50            0.42             0.38             0.33               0.29                  0.23
+ MF-LSMF050/72X                             0.73             0.67               0.59         0.50            0.42             0.38             0.33               0.29                  0.23
+ MF-LSMF075X                                1.10             1.01               0.89         0.75            0.63             0.56             0.50               0.44                  0.34
+ MF-LSMF075/60X                             1.10             1.01               0.89         0.75            0.63             0.56             0.50               0.44                  0.30
+ MF-LSMF075/72X                             1.10             1.01               0.89         0.75            0.63             0.56             0.50               0.44                  0.30
+ MF-LSMF110X                                1.61             1.47               1.30         1.10            0.92             0.83             0.73               0.64                  0.50
+ MF-LSMF110/60X                             1.61             1.47               1.30         1.10            0.92             0.83             0.73               0.64                  0.50
+ MF-LSMF125X                                1.83             1.68               1.48         1.25            1.05             0.94             0.83               0.73                  0.56
+ MF-LSMF125/33X                             1.83             1.68               1.48         1.25            1.05             0.94             0.83               0.73                  0.56
+ MF-LSMF150X                                2.19             2.01               1.77         1.50            1.26             1.13             0.99               0.87                  0.68
+ MF-LSMF150/33X                             2.19             2.01               1.77         1.50            1.26             1.13             0.99               0.87                  0.68
+ MF-LSMF185X                                2.70             2.48               2.18         1.85            1.55             1.39             1.22               1.07                  0.83
+ MF-LSMF185/24X                             2.80             2.47               2.17         1.85            1.54             1.39             1.22               1.07                  0.85
+ MF-LSMF185/33X                             2.80             2.47               2.17         1.85            1.54             1.39             1.22               1.07                  0.85
+ MF-LSMF200X                                2.92             2.68               2.36         2.00            1.68             1.50             1.32               1.16                  0.90
+ MF-LSMF200/24X                             2.92             2.68               2.36         2.00            1.68             1.50             1.32               1.16                  0.90
+ MF-LSMF200/33X                             2.92             2.68               2.36         2.00            1.68             1.50             1.32               1.16                  0.90
+ MF-LSMF260X                                3.75             3.35               3.00         2.60            2.35             2.15             2.05               1.80                  1.30
+ MF-LSMF260/6X                              3.80             3.48               3.07         2.60            2.18             1.95             1.72               1.51                  1.17
+ MF-LSMF260/16X                             3.75             3.35               3.00         2.60            2.35             2.15             2.05               1.80                  1.30
+ MF-LSMF260/33X                             3.80             3.48               3.07         2.60            2.18             1.95             1.72               1.51                  1.17
+ MF-LSMF300X                                4.53             4.02               3.51         3.00            2.52             2.26             1.99               1.75                  1.34
+ MF-LSMF300/16X                             4.38             4.02               3.54         3.00            2.52             2.25             1.98               1.74                  1.35
+ MF-LSMF300/24X                             4.00             3.55               3.20         3.00            2.50             2.25             2.15               1.85                  1.50
+ MF-LSMF330X                                4.82             4.42               3.89         3.30            2.77             2.48             2.18               1.91                  1.49
+ MF-LSMF330/12X                             4.82             4.42               3.89         3.30            2.77             2.48             2.18               1.91                  1.49
+ MF-LSMF330/16X                             4.82             4.42               3.89         3.30            2.77             2.48             2.18               1.91                  1.49
+ MF-LSMF330/24X                             4.82             4.42               3.89         3.30            2.77             2.48             2.18               1.91                  1.49
+ MF-LSMF400/16X                             5.84             5.36               4.72         4.00            3.36             3.00             2.64               2.32                  1.80
+ MF-LSMF450/16X                             6.57             6.03               5.31         4.50            3.78             3.38             2.97               2.61                  2.03
+ MF-LSMF500/16X                             7.30             6.70               5.90         5.00            4.20             3.75             3.30               2.90                  2.25
+ MF-LSMF550/16X                             8.03             7.37               6.49         5.50            4.62             4.13             3.63               3.19                  2.48
+ MF-LSMF600/12X                             8.76             8.04               7.08         6.00            5.04             4.50             3.96               3.48                  2.70
+ MF-LSMF600/16X                             8.76             8.04               7.08         6.00            5.04             4.50             3.96               3.48                  2.70
+ MF-LSMF700/12X                            10.22             9.38               8.26         7.00            5.88             5.25             4.62               4.06                  3.15
+
+
+Specifications are subject to change without notice.                                              The products described herein and this document are subject to specific legal disclaimers
+Users should verify actual device performance in their specific applications.                     as set forth on the last page of this document, and at www.bourns.com/docs/legal/
+                                                                                                  disclaimer.pdf.
+
+
+
+
+                        www.bourns.com
+                                                                                                                            PRODUCT     TECHNICAL   INVENTORY     SAMPLES       FOLLOW        CONTACT
+                                                                                                                            SELECTOR     LIBRARY
+                                                                                                                                                                                           *R
+                                                                        AUTOMOTIVE                                                                                                           oH
+                                                                        GR ADE                                                                                                        HA      SC
+                                                                                                                                                                                        LO & OMP
+                                                                                                                                                                                          GE
+                                                                                                                                                                                             N F LIAN
+                                                              MF-LSMF SERIES                                                                                                                    RE
+                                                                                                                                                                                                   E*
+                                                                                                                                                                                                      *
+                                                                                                                                                                                                        T
+
+
+                                                              Multifuse® PPTC Resettable Fuses
+
+ Product Dimensions
+                                                        A                              B                             C                             D                              E
+                  Model
+                                               Min.           Max.              Min.        Max.             Min.         Max.              Min.         Max.           Min.               Max.
+                                               6.73           7.98           4.80            5.44           0.75           1.25
+MF-LSMF030X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.049)
+                                               6.73           7.98           4.80            5.44           0.75           1.25
+MF-LSMF035/72X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.049)
+                                               6.73           7.98           4.80            5.44           0.75           1.25
+MF-LSMF050X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.049)
+                                               6.73           7.98           4.80            5.44           0.75           1.25
+MF-LSMF050X/72X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.049)
+                                               6.73           7.98           4.80            5.44           0.35           0.85
+MF-LSMF075X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.014)        (0.033)
+                                               6.73           7.98           4.80            5.44           0.75           1.70
+MF-LSMF075/60X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.067)
+                                               6.73           7.98           4.80            5.44           0.75           1.70
+MF-LSMF075/72X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.067)
+                                               6.73           7.98           4.80            5.44           0.35           0.85
+MF-LSMF110X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.014)        (0.033)
+                                               6.73           7.98           4.80            5.44           0.75           1.70
+MF-LSMF110/60X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.067)
+                                               6.73           7.98           4.80            5.44           0.35           0.85
+MF-LSMF125X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.014)        (0.033)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF125/33X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.35           0.85
+MF-LSMF150X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.014)        (0.033)
+                                               6.73           7.98           4.80            5.44           0.75           1.60          0.30            2.50           0.25                2.00
+MF-LSMF150/33X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)       (0.012)         (0.098)        (.010)              (.079)
+                                               6.73           7.98           4.80            5.44           0.35           0.85
+MF-LSMF185X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.014)        (0.033)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF185/24X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF185/33X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF200X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF200/24X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF200/33X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF260X
+                                              (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.35           0.85
+MF-LSMF260/6X
+                                             (0.265)        (0.314)        (0.189)         (0.214)        (0.014)        (0.033)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF260/16X
+                                             (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.75           1.60
+MF-LSMF260/33X
+                                             (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.063)
+                                               6.73           7.98           4.80            5.44           0.35           0.85
+MF-LSMF300X
+                                             (0.265)        (0.314)        (0.189)         (0.214)        (0.014)        (0.033)
+                                               6.73           7.98           4.80            5.44           0.75           1.25
+MF-LSMF300/16X
+                                             (0.265)        (0.314)        (0.189)         (0.214)        (0.030)        (0.049)
+                                                                                                                                                                         Continued on page 5
+
+Specifications are subject to change without notice.                                                  The products described herein and this document are subject to specific legal
+Users should verify actual device performance in their specific applications.                         disclaimers as set forth on the last page of this document, and at www.bourns.com/
+                                                                                                      docs/legal/disclaimer.pdf.
+
+
+
+
+                          www.bourns.com
+                                                                                                                                 PRODUCT    TECHNICAL   INVENTORY   SAMPLES     FOLLOW          CONTACT
+                                                                                                                                 SELECTOR    LIBRARY
+                                                                                                                                                                                                                                   *R
+                                                                                                   AUTOMOTIVE                                                                                                                        oH
+                                                                                                   GR ADE                                                                                                                     HA      SC
+                                                                                                                                                                                                                                LO & OMP
+                                                                                                                                                                                                                                  GE
+                                                                                                                                                                                                                                     N F LIAN
+                                                                                          MF-LSMF SERIES                                                                                                                                RE
+                                                                                                                                                                                                                                           E*
+                                                                                                                                                                                                                                              *
+                                                                                                                                                                                                                                                T
+
+
+                                                                                          Multifuse® PPTC Resettable Fuses
+
+ Product Dimensions (Continued)
+                                                                                    A                            B                              C                                  D                                      E
+                  Model
+                                                                         Min.            Max.           Min.          Max.            Min.                Max.              Min.         Max.                   Min.               Max.
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+MF-LSMF300/24X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.35              0.85
+MF-LSMF330X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.014)           (0.033)
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+MF-LSMF330/12X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+MF-LSMF330/16X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+MF-LSMF330/24X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+MF-LSMF400/16X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)             0.30            2.50                0.25                   2.00
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60             (0.012)         (0.098)             (.010)                 (.079)
+MF-LSMF450/16X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+MF-LSMF500/16X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+MF-LSMF550/16X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+ MF-LSMF600/12X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.75              1.60
+ MF-LSMF600/16X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.063)
+                                                                          6.73            7.98           4.80          5.44          0.75              2.00
+ MF-LSMF700/12X
+                                                                        (0.265)         (0.314)        (0.189)       (0.214)       (0.030)           (0.079)
+                                                                                                                                                                                                                                           MM
+    Top View
+         Top View                                Bottom View View
+                                                      Bottom                  Side Side
+                                                                                   View View                                                                     Recommended Pad Pad
+                                                                                                                                                                     RecommendedLayout
+                                                                                                                                                                                     Layout                DIMENSIONS:
+                                                                                                         Terminal material:                                                                                                             (INCHES)
+                                                        A       A                        C     C         	Electroless nickel under
+                                                                                                           immersion gold (ENIG)
+9 9
+                                                                                                                                                                                                  5.3 ± 0.10
+                                                                                                                                                                                                         5.3 ± 0.10
+                                                                          B     B                                                                                                               (.209 ±(.209
+                                                                                                                                                                                                         .004)± .004)
+
+              X X
+                                                                                                                                            2.0 ± 2.0
+                                                                                                                                                  0.05± 0.05                              4.6 ± 4.6
+                                                                                                                                                                                                0.10± 0.10
+                  D                     D                   E       E                                                                     (.079 ±(.079
+                                                                                                                                                   .002)± .002)                         (.181 ±(.181
+                                                                                                                                                                                                 .004)± .004)
+
+
+ Typical Time to Trip at 23 °C
+                                                 100                                2
+                                                                                         3
+                                                                                1              4   5
+
+
+
+
+                      Time to Trip (Seconds)
+                                                  10                                                                                                               1   MF-LSMF030X
+                                                                                                                                                                   2   MF-LSMF035/72X
+                                                   1                                                                                                               3   MF-LSMF050X, MF-LSMF050/72X
+                                                                                                                                                                   4   MF-LSMF075/60X, MF-LSMF075/72X
+                                                  0.1                                                                                                              5   MF-LSMF110/60X
+
+
+                                                 0.01
+
+
+                                                0.001
+                                                    0.1                                  1                           10                             100
+
+                                                                                             Fault Current (Amps)
+
+Specifications are subject to change without notice.                                                                           The products described herein and this document are subject to specific legal disclaimers
+Users should verify actual device performance in their specific applications.                                                  as set forth on the last page of this document, and at www.bourns.com/docs/legal/
+                                                                                                                               disclaimer.pdf.
+
+
+
+
+                                               www.bourns.com
+                                                                                                                                                                 PRODUCT    TECHNICAL   INVENTORY      SAMPLES          FOLLOW          CONTACT
+                                                                                                                                                                 SELECTOR    LIBRARY
+                                                                                                                                                                                                    *R
+                                                                                                      AUTOMOTIVE                                                                                      oH
+                                                                                                  GR ADE                                                                                      HA      SC
+                                                                                                                                                                                                LO & OMP
+                                                                                                                                                                                                  GE
+                                                                                                                                                                                                     N F LIAN
+                                                                                  MF-LSMF SERIES                                                                                                        RE
+                                                                                                                                                                                                           E*
+                                                                                                                                                                                                              *
+                                                                                                                                                                                                                T
+
+
+                                                                                  Multifuse® PPTC Resettable Fuses
+
+ Typical Time to Trip at 23 °C (Continued)
+                                               100                    C   D
+                                                          A                               F       G
+                                                              B                   E
+
+
+
+
+                     Time to Trip (Seconds)
+                                                10                                                                                                A     MF-LSMF075X
+                                                                                                                                                  B     MF-LSMF110X
+                                                 1                                                                                                C     MF-LSMF125X
+                                                                                                                                                  D     MF-LSMF150X
+                                                0.1                                                                                               E     MF-LSMF185X
+                                                                                                                                                  F     MF-LSMF260/6X
+                                               0.01                                                                                               G     MF-LSMF330X
+
+
+                                              0.001
+                                                      1                                                   10                          100
+
+                                                                                          Fault Current (Amps)
+
+                                               100                                            N           U                                        J MF-LSMF125/33X
+                                                                  J       K L                         T P   W
+                                                                                      M                                                            K MF-LSMF150/33X
+
+
+
+
+                     Time to Trip (Seconds)
+                                                10                                                                                                 L MF-LSMF200X, MF-LSMF200/24X,
+                                                                                                                                                     MF-LSMF200/33X
+                                                 1                                                                                                 M MF-LSMF260X, MF-LSMF260/16X,
+                                                                                                                         V                           MF-LSMF260/33X
+                                                                                                                         Q
+                                                0.1                                                                                                N MF-LSMF300/16X
+                                                                                                                         O                         O MF-LSMF400/16X
+                                               0.01                                                                                                T MF-LSMF450/16X
+                                                                                                                                                   P MF-LSMF500/16X
+                                              0.001                                                                                                U MF-LSMF550/16X
+                                                      1                                                   10                          100          Q MF-LSMF600/12X
+                                                                                                                                                   V MF-LSMF600/16X
+                                                                                          Fault Current (Amps)                                     W MF-LSMF700/12X
+
+
+                                               100
+                                                                                              R
+                                                                                      I
+                                                                              H                       S
+
+
+
+
+                     Time to Trip (Seconds)
+                                                10                                                                                                H     MF-LSMF185/24X, MF-LSMF185/33X
+                                                                                                                                                  I     MF-LSMF300/24X
+                                                 1                                                                                                R     MF-LSMF300X
+                                                                                                                                                  S     MF-LSMF330/12X, MF-LSMF330/16X,
+                                                0.1                                                                                                     MF-LSMF330/24X
+
+
+                                               0.01
+
+                                                                                                                                                 The Time to Trip curves represent
+                                              0.001
+                                                                                                                                                 typical performance of a device in a
+                                                      1                                                   10                          100
+                                                                                                                                                 simulated application environment.
+                                                                                                                                                 Actual performance in specific customer
+                                                                                          Fault Current (Amps)
+                                                                                                                                                 applications may differ from these values
+                                                                                                                                                 due to the influence of other variables.
+
+
+
+
+Specifications are subject to change without notice.                                                               The products described herein and this document are subject to specific legal disclaimers
+Users should verify actual device performance in their specific applications.                                      as set forth on the last page of this document, and at www.bourns.com/docs/legal/
+                                                                                                                   disclaimer.pdf.
+
+
+
+
+                                     www.bourns.com
+                                                                                                                                             PRODUCT     TECHNICAL   INVENTORY   SAMPLES   FOLLOW        CONTACT
+                                                                                                                                             SELECTOR     LIBRARY
+                                                                                                                                                                                     *R
+                                                                           AUTOMOTIVE                                                                                                  oH
+                                                                           GR ADE                                                                                               HA      SC
+                                                                                                                                                                                  LO & OMP
+                                                                                                                                                                                    GE
+                                                                                                                                                                                       N F LIAN
+                                                                 MF-LSMF SERIES                                                                                                           RE
+                                                                                                                                                                                             E*
+                                                                                                                                                                                                *
+                                                                                                                                                                                                  T
+
+
+                                                                 Multifuse® PPTC Resettable Fuses
+
+ Typical Part Marking
+Represents total content. Layout may vary.
+                                                          PART IDENTIFICATION EXAMPLES:
+                                                          MF-LSMF030X       =3    MF-LSMF110X           =6    MF-LSMF200/33X      =A       MF-LSMF330/16X     =O
+                                                          MF-LSMF035/72X = 2      MF-LSMF110/60X        =6    MF-LSMF260X         =E       MF-LSMF330/24X     =O
+                                                          MF-LSMF050X       =4    MF-LSMF125X           =7    MF-LSMF260/6X       =P       MF-LSMF400/16X     =K
+                                    E                     MF-LSMF050/72X = 4
+                                                          MF-LSMF075X       =5
+                                                                                  MF-LSMF125/33X
+                                                                                  MF-LSMF150X
+                                                                                                        =L
+                                                                                                        =M
+                                                                                                              MF-LSMF260/16X
+                                                                                                              MF-LSMF260/33X
+                                                                                                                                  =E
+                                                                                                                                  =E
+                                                                                                                                           MF-LSMF450/16X
+                                                                                                                                           MF-LSMF500/16X
+                                                                                                                                                              =C
+                                                                                                                                                              =S
+                                                          MF-LSMF075X /60X = 5    MF-LSMF150/33X        =8    MF-LSMF300X         =F       MF-LSMF550/16X     =D
+                                                          MF-LSMF075X /72X = 5    MF-LSMF185X           =N    MF-LSMF300/16X      =H       MF-LSMF600/12X     =T
+                                                   X                              MF-LSMF185/24X        =9    MF-LSMF300/24X      =J       MF-LSMF600/16X     =Y
+                                                          BI-WEEKLY DATE CODE:    MF-LSMF185/33X        =9    MF-LSMF330X         =X       MF-LSMF700/12X     =U
+                                                          WEEKS 47-48 = X         MF-LSMF200X           =A    MF-LSMF330/12X      =O
+                                                                                  MF-LSMF200/24X        =A
+
+
+
+ Solder Reflow Recommendations
+
+                                                                                tp                                       Notes:
+                         TP                                                                                              • MF-LSMF models are intended for reflow soldering
+                                                                                                   CRITICAL ZONE
+                                                                RAMP-UP                                                    (including but not limited to heating plate, hot air, IR,
+                                                                                                   T L TO TP
+                                                                                                                           nitrogen, and vapor phase).
+                         TL                                                                                              • Wave soldering is permissible only if the device is on the
+                                                                                      tL                                   top of the PCB, opposite the heat source.
+                     TS MAX.                                                                                             • Hand soldering is not recommended for these devices.
+
+
+
+
+       Temperature
+                                                                                                     RAMP-DOWN           • All temperatures refer to the topside of the device,
+                                                                                                                           measured on the device body surface.
+
+                     TS MIN.
+                                                                                                                         • If reﬂow temperatures exceed the recommended proﬁle,
+                                              ts                                                                           devices may not meet the published speciﬁcations.
+                                           PREHEAT                                                                       • Compatible with Pb and Pb-free solder reﬂow proﬁles.
+                                                                                                                         • Excess solder may cause a short circuit.
+                         25                                                                                              • Please refer to the Multifuse® Polymer PTC Resettable
+                                                                                                                           Fuse Soldering Recommendations document for more
+                                              t 25 °C TO PEAK
+                                                                                                                           details.
+
+                                                                 Time
+
+
+                                                                          Profile Feature                               Pb-Free Assembly
+                                              Average Ramp-Up Rate (Tsmax to Tp)                                    3 °C / second max.
+                                               PREHEAT:
+                                                    Temperature Min. (Tsmin)                               150 °C
+                                                    Temperature Max. (Tsmax)                               200 °C
+                                                    Time (Tsmin to Tsmax) (ts)                             60~180 seconds
+                                                                                                                     Inspect solder joint to determine if solder joint is
+                       Process                                                                        Time
+                                                       Materials                 Temperature                         acceptable (i.e. exhibits wetting of joint’s surface).
+                      Description              TIME MAINTAINED ABOVE:                                Interval
+                                                                                                                     Use the following criteria (ref. acceptability of printed
+     1. Apply solder paste to                       Temperature
+                                           • Sn 96.5 / Ag           (T0.5
+                                                             3.0 / Cu  L)      Room temperature            217 °C board assemblies, IPC-A-610):
+        test board (8 - 10 mil thick)        AlloyTime
+                                                     water(tL)
+                                                           soluble or no                                   60~150 seconds
+                                             clean solder paste                                                      A) Acceptable (see Figure 1)
+                                               Peak   Temperature
+                                              (see note 1)             (T p )                              260 °C
+                                                                                                                         (1) The solder connection wetting angle (solder to
+                                           • single
+                                               Timesided    epoxy
+                                                      within 5      glass
+                                                                °C of   Actual Peak Temperature (tp)       20~40 seconds component and solder to PCB termination)
+                                             (G10) (UL approved)                                                             does not exceed 90 °.
+                                           • PCRamp-Down
+                                                  board approx. Rate
+                                                                  4x4x.06 in.                              6 °C / second max.
+                                                                                                                         (2) Solder balls that do not violate minimum
+     2. Place test units onto board        6 Time     25 °C to Peak Temperature
+                                             units/board                                                   8 minutes max. electrical clearances and are attached
+     3. Ramp up                            Convection oven                      (see note 2)           2.5 °C ± 0.5 °/sec.             (soldered) to a metal surface.
+     4. Preheat (TS)                                                            150 °C to 190 °C       90 ± 30 sec.            B) Unacceptable (see Figure 2)
+     5. Time above liquidus (TL)                                                220 °C                 60-90 sec.                  (1) Solder connection wetting angle exceeding
+                                                                                                                                       90 °.
+     6. Peak temperature (TP)                                                                         250 °C +0 °/-5 °
+                                                                                                      10-20 sec. within          (2) Incomplete reflow of solder paste.
+Specifications are subject to change without notice.                                               The5 °C of peak
+                                                                                                      products                   (3)this
+                                                                                                               described herein and  Dewetting.
+                                                                                                                                         document are subject to specific legal disclaimers
+Users should verify actual device performance in their specific applications.                      as set forth on the last page of this document, and at www.bourns.com/docs/legal/
+     7. Ramp down                                                               Room temperaturedisclaimer.pdf.
+                                                                                                    3 °C ± 0.5 °C/sec.         If unacceptable, determine cause and correct prior to
+                                                                                (see note 2)                                   next run.
+     8. Cleaning water clean profile       High pressure deionized              72 °F to 160 °F        As required             NOTES:
+                                           water 65 PSI max.                    (22 °C to 71 °C)
+                                                                                                                               1. Water soluble solder paste only above 100K.
+                               www.bourns.com                                                                                  2. ReferTECHNICAL
+                                                                                                                                         to ref. temperature profile. Temperature at
+                                                                                                                             PRODUCT               INVENTORY SAMPLES    FOLLOW CONTACT
+                                                                                                                                   lead/pad
+                                                                                                                             SELECTOR        junction with “K” type thermocouple.
+                                                                                                                                        LIBRARY
+                                                                                                                                                                   *R
+                                                                AUTOMOTIVE                                                                                           oH
+                                                                GR ADE                                                                                       HA      SC
+                                                                                                                                                               LO & OMP
+                                                                                                                                                                 GE
+                                                                                                                                                                    N F LIAN
+                                                      MF-LSMF SERIES                                                                                                   RE
+                                                                                                                                                                          E*
+                                                                                                                                                                             *
+                                                                                                                                                                               T
+
+
+                                                      Multifuse® PPTC Resettable Fuses
+
+    Tape and Reel Specifications
+                                                                      MF-LSMF030X, MF-LSMF035/72X, MF-LSMF050X, MF-LSMF050/72X, MF-LSMF075/60X, MF-LSMF075/72X,
+                            MF-LSMF075X, MF-LSMF110/X,               MF-LSMF110/60X, MF-LSMF125/33X, MF-LSMF150/33X, MF-LSMF185/24X, MF-LSMF185/33X, MF-LSMF200X,
+                             MF-LSMF125X, MF-LSMF150X,               MF-LSMF200/24X, MF-LSMF200/33X, MF-LSMF260X, MF-LSMF260/16X, MF-LSMF260/33X, MF-LSMF300/16X,
+Tape Dimensions             MF-LSMF185X, MF-LSMF260/6X,             MF-LSMF300/24X, MF-LSMF330/12X, MF-LSMF330/16X, MF-LSMF330/24X, MF-LSMF400/16X, MF-LSMF450/16X,
+per EIA 481                 MF-LSMF300X & MF-LSMF330X                      MF-LSMF500/16X, MF-LSMF550/16X, MF-LSMF600/12X, MF-LSMF600/16X & MF-LSMF700/12X
+                                     16.0 ± 0.30                                                               16.0 ± 0.30
+W
+                                  (0.630 ± 0.012)                                                           (0.630 ± 0.012)
+                                     4.0 ± 0.10                                                                4.0 ± 0.10
+P0
+                                  (0.157 ± 0.004)                                                           (0.157 ± 0.004)
+                                      40 ± 0.20                                                                 40 ± 0.20
+10 P0
+                                  (1.575 ± 0.008)                                                           (1.575 ± 0.008)
+                                     8.0 ± 0.10                                                                8.0 ± 0.10
+P1
+                                  (0.315 ± 0.004)                                                           (0.315 ± 0.004)
+                                     2.0 ± 0.10                                                                2.0 ± 0.10
+P2
+                                  (0.079 ± 0.004)                                                           (0.079 ± 0.004)
+                                     5.74 ± 0.10                                                               5.70 ± 0.10
+A0
+                                  (0.226 ± 0.004)                                                           (0.224 ± 0.004)
+                                     8.02 ± 0.10                                                               8.10 ± 0.10
+B0
+                                  (0.316 ± 0.004)                                                           (0.319 ± 0.004)
+                                         12.1                                                                      12.1
+B1 max.
+                                       (0.476)                                                                   (0.476)
+                                    1.5 +0.10/-0                                                              1.5 +0.10/-0
+D0
+                                 (0.059 +0.004/-0)                                                         (0.059 +0.004/-0)
+                                     7.5 ± 0.10                                                                7.5 ± 0.10
+F
+                                  (0.295 ± 0.004)                                                           (0.295 ± 0.004)
+                                     1.75 ± 0.10                                                               1.75 ± 0.10
+E1
+                                  (0.069 ± 0.004)                                                           (0.069 ± 0.004)
+                                        14.25                                                                     14.25
+E2 min.
+                                       (0.561)                                                                   (0.561)
+                                         0.6                                                                       0.6
+T max.
+                                       (0.024)                                                                   (0.024)
+                                         0.1                                                                       0.1
+T1 max
+                                       (0.004)                                                                   (0.004)
+                                     0.91 ± 0.10                                                               1.70 ± 0.10
+K0
+                                  (0.036 ± 0.004)                                                           (0.067 ± 0.004)
+                                         390                                                                       390
+Leader min.
+                                       (15.35)                                                                   (15.35)
+                                         160                                                                       160
+Trailer min.
+                                        (6.30)                                                                    (6.30)
+Reel Dimensions
+                                        331                                                                      331
+A max.
+                                      (13.03)                                                                  (13.03)
+                                         50                                                                       50
+N min.
+                                       (1.97)                                                                   (1.97)
+                                    16.4 +2.0/-0                                                             16.4 +2.0/-0
+W1
+                                 (0.646 + 0.079/-0)                                                       (0.646 + 0.079/-0)
+                                        22.4                                                                     22.4
+W2 max.
+                                      (0.882)                                                                  (0.882)
+
+                                                                                                                                                                      MM
+                                                           P0                                                                                    DIMENSIONS:
+                                                                                                                                                                   (INCHES)
+                  T               D0                  P2                                 E1
+                                                                                                                                         W2(MEASURED
+                                                                                                                                           AT HUB)
+                  COVER
+                   TAPE
+
+                                                                                     F
+                                                                                                  A                                       N(HUB DIA.)
+                                                                                         E2 W
+          B1
+
+
+                                                                                B0
+
+                                                 P1                                                                                      W1(MEASURED
+          K0                                                                                                                               AT HUB)
+                  T1                      A0
+
+
+
+
+                       www.bourns.com
+                                                                                                             PRODUCT    TECHNICAL   INVENTORY   SAMPLES   FOLLOW        CONTACT
+                                                                                                             SELECTOR    LIBRARY
+                                                                                                                                                                              *R
+                                                                        AUTOMOTIVE                                                                                              oH
+                                                                        GR ADE                                                                                          HA      SC
+                                                                                                                                                                          LO & OMP
+                                                                                                                                                                            GE
+                                                                                                                                                                               N F LIAN
+                                                              MF-LSMF SERIES                                                                                                      RE
+                                                                                                                                                                                     E*
+                                                                                                                                                                                        *
+                                                                                                                                                                                          T
+
+
+                                                              Multifuse® PPTC Resettable Fuses
+
+ Packaging Quantity
+                                             Model                                                      Unit Quantity (pcs.)                                  Unit
+ MF-LSMF030X                   MF-LSMF185/33X                 MF-LSMF330/16X
+ MF-LSMF035/72X                MF-LSMF200X                    MF-LSMF330/24X
+ MF-LSMF050X                   MF-LSMF200/33X                 MF-LSMF400/16X
+ MF-LSMF050/72X                MF-LSMF200/24X                 MF-LSMF450/16X
+ MF-LSMF075/60X                MF-LSMF260X                    MF-LSMF500/16X
+                                                                                                              4000                                            Reel
+ MF-LSMF075/72X                MF-LSMF260/16X                 MF-LSMF550/16X
+ MF-LSMF110/60X                MF-LSMF260/33X                 MF-LSMF600/12X
+ MF-LSMF125/33X                MF-LSMF300/16X                 MF-LSMF600/16X
+ MF-LSMF150/33X                MF-LSMF300/24X                 MF-LSMF700/12X
+ MF-LSMF185/24X                MF-LSMF330/12X
+
+ MF-LSMF075X                   MF-LSMF150X                    MF-LSMF300X
+ MF-LSMF110X                   MF-LSMF185X                    MF-LSMF330X                                     6000                                            Reel
+ MF-LSMF125X                   MF-LSMF260/6X
+
+
+
+ Contact Information
+                       www.bourns.com                                                Phone                                                           Email
+ Asia-Pacific                                                    +886-2 2562-4117                                         asiacus@bourns.com
+ Europe                                                          +36 88 885 877                                           eurocus@bourns.com
+ Mexico                                                          +52 614 478 0400                                         mexicus@bourns.com
+ The Americas                                                    +1-951 781-5500                                          americus@bourns.com
+
+
+
+
+MF-LSMF SERIES, REV. S, 09/26                                                                The products described herein and this document are subject to specific legal disclaimers
+Specifications are subject to change without notice.                                         as set forth on the last page of this document, and at www.bourns.com/docs/legal/
+Users should verify actual device performance in their specific applications.                disclaimer.pdf.
+
+
+
+
+                        www.bourns.com
+                                                                                                                        PRODUCT    TECHNICAL   INVENTORY   SAMPLES   FOLLOW        CONTACT
+                                                                                                                        SELECTOR    LIBRARY
+                                                  Application Notice
+
+•   Users are responsible for independent and adequate evaluation               •   Exposure to lubricants, silicon-based oils, solvents, gels,
+    of Bourns® Multifuse® Polymer PTC devices in the user’s                         electrolytes, acids, and other related or similar materials may
+    application, including the PPTC device characteristics stated in                adversely affect the performance of polymer PTC devices.
+    the applicable data sheet.
+                                                                                •   Aggressive solvents may adversely affect the performance of
+•   Polymer PTC devices must not be allowed to operate beyond                       polymer PTC devices. Conformal coating, encapsulating, potting,
+    their stated maximum ratings. Operation in excess of such                       molding, and sealing materials may contain aggressive solvents
+    maximum ratings could result in damage to the PTC device                        including but not limited to xylene and toluene, which are known
+    and possibly lead to electrical arcing and/or fire. Circuits with               to cause adverse effects on the performance of polymer PTCs.
+    inductance may generate a voltage above the rated voltage of                    Such aggressive solvents must be thoroughly cured or baked to
+    the polymer PTC device and should be thoroughly evaluated                       ensure their complete removal from polymer PTCs to minimize
+    within the user’s application during the PTC selection and                      the possible adverse effect on the device.
+    qualification process.
+                                                                                •   Recommended storage conditions should be followed at all
+•   Polymer PTC devices are intended to protect against adverse                     times. Such conditions can be found on the applicable data sheet
+    effects of temporary overcurrent or overtemperature conditions                  and on the Multifuse® Polymer PTC Moisture/Reflow Sensitivity
+    up to rated limits and are not intended to serve as protective                  Classification (MSL) note: https://www.bourns.com/docs/RoHS-
+    devices where overcurrent or overvoltage conditions are                         MSL/msl_mf.pdf
+    expected to be repetitive or prolonged.
+
+•   In normal operation, polymer PTC devices experience thermal
+    expansion under fault conditions. Thus, a polymer PTC device
+    must be protected against mechanical stress, and must be given
+    adequate clearance within the user’s application to accommodate
+    such thermal expansion. Rigid potting materials or fixed housings
+    or coverings that do not provide adequate clearance should be
+    thoroughly examined and tested by the user, as they may result in
+    the malfunction of polymer PTC devices if the thermal expansion
+    is inhibited.
+
+
+
+
+                                                                                                                                              MFAN 12/18
+
+
+
+         CALIFORNIA WARNING: Can expose you to lead, a carcinogen and reproductive toxicant.
+          See www.P65Warnings.ca.gov
+
+
+
+                   www.bourns.com
+                                                        Legal Disclaimer Notice
+
+This legal disclaimer applies to purchasers and users of Bourns® products manufactured by or on behalf of Bourns, Inc. and its affiliates (collectively, “Bourns”).
+
+Unless otherwise expressly indicated in writing, Bourns® products and data sheets relating thereto are subject to change without notice. Users should check for
+and obtain the latest relevant information and verify that such information is current and complete before placing orders for Bourns® products.
+
+The characteristics and parameters of a Bourns® product set forth in its data sheet are based on laboratory conditions, and statements regarding the suitability
+of products for certain “typical” applications are based on Bourns’ knowledge of typical requirements in generic applications. Bourns assumes that “typical”
+applications include failsafe/backup features to address critical risks to users and are designed to allow rework of Bourns® product to avoid scrap of a device solely
+due to malfunctioning Bourns® product. The characteristics and parameters of a Bourns® product in a user application may vary from the data sheet characteristics
+and parameters due to (i) the combination of the Bourns® product with other components in the user’s application, or (ii) the environment of the user application
+itself. The characteristics and parameters of a Bourns® product also can and do vary in different applications and actual performance may vary over time. Thus,
+users should always verify the actual performance of the Bourns® product in their specific devices and applications and make their own independent judgments
+regarding the suitability of Bourns® product and the amount of additional test margin to design into their device or application to compensate for differences
+between laboratory and real-world conditions.
+
+Unless Bourns has explicitly designated an individual Bourns® product as meeting the requirements of a particular industry standard (e.g., IATF 16949) or a
+particular qualification (e.g., UL listed or recognized), Bourns is not responsible for any failure of an individual Bourns® product to meet the requirements of such
+industry standard or particular qualification even if such industry standard or qualification is a “state of art”. Users of Bourns® products are responsible for ensuring
+compliance with safety-related requirements and standards applicable to their devices or applications.
+
+Bourns® products are not recommended, authorized or intended for use in applications where failure or malfunction may result in personal injury, death, or severe
+property or environmental damage, such as without limitation nuclear, life-critical medical and certain automotive and aviation applications. Except as set forth in
+the bullet points below or unless expressly and specifically approved in writing on a case-by-case basis by an authorized Bourns’ representative, use of any Bourns®
+products in such unauthorized high-risk applications is at the user’s sole risk.
+
+     • Bourns considers implantable/invasive devices and devices/procedures designed as life-supporting or life-sustaining by the U.S. Food and Drug
+       Administration or equivalent organizations outside of the United States as “life-critical” medical applications. Bourns expressly identifies those Bourns®
+       standard products that are suitable for use in typical medical applications that are not life-critical in its publication entitled “Bourns Medical Grade
+       Component Guide.”
+
+     • Bourns expressly identifies those Bourns® standard products that are suitable for use in typical automotive applications associated with any Automotive
+       Safety Integrity Level (ASIL) in its publication entitled “Bourns Automotive Grade Component Guide.” Bourns’ designation of Bourns® product as compliant
+       with the AEC-Q standard does not by itself mean that Bourns has approved such product for use in an automotive application.
+
+     • Bourns expressly identifies Bourns® standard products that are suitable for use in the typical aviation applications/systems requiring System Design
+       Assurance Level (RTCA DO-254 DAL) of C, D or E in its publication entitled “Bourns Civilian Aerospace/Aviation Grade Component Guide.” Bourns does not
+       test its products for compliance with United States Federal Aviation Administration standards or any other generally equivalent governmental
+       organization standard applicable to products designed or manufactured for use in aviation applications. Use of Bourns® standard components in aviation
+       applications associated with RTCA DO-254 DAL A or B without proper approval noted above shall be at the user’s sole risk.
+
+     • Bourns will review and authorize on a case-by-case basis the use of Bourns® standard products which are at least AEC-Q compliant in space-related civil
+       applications (rockets, satellites) with a negotiated cross-waiver and indemnity agreement.
+
+The use and level of testing applicable to Bourns® custom products shall be negotiated on a case-by-case basis by Bourns and the user for which such Bourns®
+custom products are specially designed. Absent a written agreement between Bourns and the user regarding the use and level of such testing, the above
+provisions applicable to Bourns® standard products shall also apply to such Bourns® custom products.
+
+Use of Bourns® products or Bourns’ technology in military/defense applications must be reviewed with Bourns for compliance with applicable export control laws
+and embargoes. Users shall not sell, transfer, export or re-export (which includes transfers within a country) any Bourns® products or technology or technical data
+for use in activities which involve the design, development, production, use or stockpiling of nuclear, chemical or biological weapons or missiles, nor shall they
+use Bourns® products or technology or technical data in any facility which engages in activities relating to such devices. Further, Bourns® products and Bourns’
+technology and technical data may not under any circumstance be exported or re-exported to countries subject to international sanctions or embargoes. Bourns®
+products and technology may not, without prior authorization from Bourns and/or the Government of a country where such product/technology is designed
+and/or manufactured, be resold, transferred, or re-exported (including within the same country) to any party not eligible to receive commodities, software, and
+technical data originating in such country.
+
+To the maximum extent permitted by applicable law, Bourns disclaims (i) any and all liability for special, punitive, consequential, incidental or indirect damages or
+lost revenues or lost profits, and (ii) any and all implied warranties (those not based on parameters specified in Bourns’ data sheets and/or specifications), including
+implied warranties of fitness for a particular purpose, non-infringement and merchantability.
+
+For your convenience, copies of this Legal Disclaimer Notice with German, Spanish, Japanese, Traditional Chinese and Simplified Chinese bilingual versions are available at:
+Web Page: https://www.bourns.com/legal/disclaimers-terms-and-policies
+PDF: https://www.bourns.com/docs/Legal/disclaimer.pdf
+                                                                                                                                                              K2540 08/26R
+
+
+
+         CALIFORNIA WARNING: Can expose you to lead, a carcinogen and reproductive toxicant.
+          See www.P65Warnings.ca.gov
+
+
+
+                     www.bourns.com
+
