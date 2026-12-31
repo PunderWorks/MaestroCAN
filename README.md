@@ -15,8 +15,9 @@ Maestro's serial commands over CAN.
 - **Mounting:** the socket on the Maestro's header, and two M3 holes
 - **CAN:** two 3-pin JST-XH connectors (1 GND, 2 CANL, 3 CANH, the PunderWorks CAN standard) for
   daisy-chaining, and a TERM jumper for the 120 Ω termination resistor
-- **Model selection:** the firmware needs to know how many servo channels are fitted, by detecting the
-  Maestro, by a setting, or both
+- **Firmware:** one build for each Maestro size (Micro 6, Mini 12, 18 and 24). Install the one that matches yours
+- **Several Maestros:** each board picks its own node ID on the bus and keeps it. Name each one with a label, and
+  sequences find it by that name
 
 Status: the V1.0 board is designed and ready to order (35.4 x 42.1 mm, four layers). No boards made and no
 firmware yet. Gerbers, drills, BOM and placement are in [`PCB/production/`](PCB/production/). The requirements, open questions and
