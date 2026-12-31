@@ -1,8 +1,8 @@
 # Firmware
 
 Firmware for the MaestroCAN shield (PlatformIO, C++). It joins the CAN bus with a node ID of its own, passes
-serial bytes between a host such as Amidala and the Maestro, and takes updates over CAN. The web installer isn't
-written yet. It has not run on a real board, because none have been made.
+serial bytes between a host such as Amidala and the Maestro, and takes updates over CAN. The
+[web installer](../README.md#installing-the-firmware) puts it on a board over USB. It has not run on a real board, because none have been made.
 
 ## Builds
 

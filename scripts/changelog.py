@@ -43,8 +43,8 @@ NOTHING_RELEASED = "0.0.0"
 
 RELEASE_FOOTER = (
     "Prebuilt binaries for this release are attached automatically by CI shortly "
-    "after this release is published. If they're not showing up below yet, give "
-    "it a few minutes."
+    "after this release is published, and the web installer moves to it. If "
+    "they're not showing up below yet, give it a few minutes."
 )
 
 
