@@ -48,7 +48,8 @@ static_assert(watchdogTimeoutMs(kWatchdogSetting, kLsiHz) == kWatchdogTimeoutMs,
 constexpr uint32_t kWatchdogWarningMs = 60000;
 
 // uavcan.protocol.NodeStatus health: ERROR (2) off the bus; WARNING (1) when
-// the settings page is damaged or within kWatchdogWarningMs of a watchdog reset; OK (0).
-uint8_t boardHealth(bool offBus, bool settingsUsable, bool watchdogReset, uint32_t uptimeMs);
+// the settings page is damaged, the Maestro is off or has an error, or within
+// kWatchdogWarningMs of a watchdog reset; OK (0).
+uint8_t boardHealth(bool offBus, bool settingsUsable, bool maestroOk, bool watchdogReset, uint32_t uptimeMs);
 
 }  // namespace mcan

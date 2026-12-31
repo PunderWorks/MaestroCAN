@@ -3,9 +3,9 @@
 
 namespace mcan {
 
-uint8_t boardHealth(bool offBus, bool settingsUsable, bool watchdogReset, uint32_t uptimeMs) {
+uint8_t boardHealth(bool offBus, bool settingsUsable, bool maestroOk, bool watchdogReset, uint32_t uptimeMs) {
   if (offBus) return 2;
-  if (!settingsUsable || (watchdogReset && uptimeMs < kWatchdogWarningMs)) return 1;
+  if (!settingsUsable || !maestroOk || (watchdogReset && uptimeMs < kWatchdogWarningMs)) return 1;
   return 0;
 }
 

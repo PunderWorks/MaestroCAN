@@ -41,7 +41,15 @@ class CheckImagesTest(unittest.TestCase):
         self.assertEqual(self.check(image() + image()), ["2 app descriptors, not 1"])
 
     def test_too_big(self):
-        self.assertEqual(len(self.check(image(size=0x1F001))), 1)
+        self.assertEqual(len(self.check(image(size=0x17001))), 1)
+
+    def test_bootloader(self):
+        good = b"\0" * 100 + NAME.encode() + b"\0"
+        self.assertEqual(check_images.bootloader_problems(good, NAME), [])
+        self.assertEqual(len(check_images.bootloader_problems(good, NAME[:-2] + "24")), 1)
+        self.assertEqual(len(check_images.bootloader_problems(bytes(100), NAME)), 1)
+        self.assertEqual(check_images.bootloader_problems(good + b"PWAppDsc", NAME), ["has an app descriptor"])
+        self.assertEqual(len(check_images.bootloader_problems(good.ljust(0x8001, b"x"), NAME)), 1)
 
     def test_every_build_has_its_own_name(self):
         self.assertEqual(len(set(check_images.NAMES.values())), 4)

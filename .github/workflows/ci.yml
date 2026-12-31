@@ -162,8 +162,8 @@ jobs:
 
   # ── Firmware ──────────────────────────────────────────────────────────────
   # Native unit tests of the hardware-agnostic core (src/core) with a line
-  # coverage floor, then the real STM32C092 builds, one for each Maestro size.
-  # src/hw and main.cpp are covered only by the build: keep them thin.
+  # coverage floor, then the real STM32C092 builds: an application and a CAN
+  # bootloader for each Maestro size. src/hw and both main.cpp are covered only by the build: keep them thin.
   firmware:
     name: Firmware Tests + Build
     needs: changes
@@ -206,17 +206,28 @@ jobs:
       - name: Firmware script tests
         run: python3 -m unittest discover -s scripts/firmware -p 'test_*.py'
 
+      # The application (stamped after the build) and the CAN bootloader for each
+      # Maestro size.
       - name: Build the four versions
         run: pio run
 
       - name: Check each image is labelled for its Maestro
         run: python3 scripts/firmware/check_images.py
 
+      # Bootloader and application in one image, for a first install over USB.
+      - name: Merge the full images
+        run: |
+          for m in micro6 mini12 mini18 mini24; do
+            python3 scripts/firmware/merge_image.py .pio/build/boot-$m/firmware.bin \
+              .pio/build/$m/firmware.bin -o .pio/build/maestrocan-$m-full.bin
+          done
+
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
           name: maestrocan-firmware
           path: |
+            .pio/build/maestrocan-*-full.bin
             .pio/build/*/firmware.bin
             .pio/build/*/firmware.elf
           retention-days: 30

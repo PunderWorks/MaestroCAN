@@ -1,6 +1,6 @@
 /* Copied from DroidCANBridge's boards/stm32c092xc.ld, which comes from STM32duino 3.0.0
  * variants/STM32C0xx/C092RBT_C092RC(I-T)/ldscript.ld: the generic C092F variant ships none.
- * 30 KB RAM; the flash size comes from maestrocan.json (upload.maximum_size), which keeps the
+ * 30 KB RAM; the flash size and offset come from platformio.ini, which keeps the
  * last two 2 KB pages free (src/core/memory_map.h). Changed from ST's: .app_descriptor follows
  * the vector table (kAppDescriptorOffset). */
 /*

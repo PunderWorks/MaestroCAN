@@ -15,11 +15,13 @@
 #include "core/chip_id.h"
 #include "core/frame_ring.h"
 #include "core/health.h"
+#include "core/maestro_lines.h"
 #include "core/maestro_model.h"
 #include "core/memory_map.h"
 #include "core/node_id_log.h"
 #include "core/settings.h"
 #include "core/status_line.h"
+#include "core/uart_config.h"
 
 using namespace mcan;
 using State = punder_can::ControllerStatus::State;
@@ -267,6 +269,11 @@ static StatusSnapshot snapshot() {
   s.conflicts = 1;
   s.busState = "ok";
   s.canClock = "hse";
+  s.maestro = "ok";
+  s.baud = 9600;
+  s.host = 10;
+  s.toMaestro = 600;
+  s.fromMaestro = 20;
   s.settings = "default";
   return s;
 }
@@ -276,7 +283,7 @@ void test_status_line() {
   formatStatus(line, sizeof(line), snapshot());
   TEST_ASSERT_EQUAL_STRING(
       "up 42s | Mini Maestro 24 \"maestro24-7F3A\" | node 107 online, conflicts 1 | bus ok clk hse dropped 0 | "
-      "settings default",
+      "maestro ok 9600 baud, host 10, sent 600 received 20 lost 0 | settings default",
       line);
 }
 
@@ -423,14 +430,14 @@ void test_ring_wraps_its_8_bit_indices() {
 // ---- Health and watchdog ----
 
 void test_health_is_error_off_the_bus() {
-  TEST_ASSERT_EQUAL_UINT8(2, boardHealth(true, true, false, 0));
-  TEST_ASSERT_EQUAL_UINT8(2, boardHealth(true, false, true, 0));
+  TEST_ASSERT_EQUAL_UINT8(2, boardHealth(true, true, true, false, 0));
+  TEST_ASSERT_EQUAL_UINT8(2, boardHealth(true, false, true, true, 0));
 }
 
 void test_health_warns_for_a_minute_after_a_watchdog_reset() {
-  TEST_ASSERT_EQUAL_UINT8(1, boardHealth(false, true, true, 0));
-  TEST_ASSERT_EQUAL_UINT8(1, boardHealth(false, true, true, kWatchdogWarningMs - 1));
-  TEST_ASSERT_EQUAL_UINT8(0, boardHealth(false, true, true, kWatchdogWarningMs));
+  TEST_ASSERT_EQUAL_UINT8(1, boardHealth(false, true, true, true, 0));
+  TEST_ASSERT_EQUAL_UINT8(1, boardHealth(false, true, true, true, kWatchdogWarningMs - 1));
+  TEST_ASSERT_EQUAL_UINT8(0, boardHealth(false, true, true, true, kWatchdogWarningMs));
 }
 
 void test_watchdog_setting_fits_the_counter() {
@@ -456,9 +463,94 @@ void test_watchdog_setting_fits_the_counter() {
   }
 }
 
+void test_health_warns_when_the_maestro_is_off_or_has_an_error() {
+  TEST_ASSERT_EQUAL_UINT8(1, boardHealth(false, true, false, false, 0));
+  TEST_ASSERT_EQUAL_UINT8(2, boardHealth(true, true, false, false, 0));
+}
+
+// ---- The Maestro's lines ----
+
+// Samples every 1 ms from `now` for `ms`; returns the time after.
+static uint32_t samples(MaestroMonitor &m, bool err, bool tx, uint32_t now, uint32_t ms) {
+  for (uint32_t i = 0; i < ms; i++) m.sample(err, tx, now++);
+  return now;
+}
+
+void test_maestro_is_off_once_its_line_stays_low() {
+  MaestroMonitor m;
+  uint32_t t = samples(m, false, true, 0xFFFFFFC0, 200);  // across the clock's wrap
+  TEST_ASSERT_TRUE(m.ok());
+  t = samples(m, false, false, t, 90);
+  TEST_ASSERT_FALSE(m.off());
+  t = samples(m, true, false, t, 60);
+  TEST_ASSERT_TRUE(m.off());
+  TEST_ASSERT_FALSE(m.error());  // a Maestro that is off has no error
+  TEST_ASSERT_FALSE(m.ok());
+  TEST_ASSERT_EQUAL_STRING("off", m.name());
+  samples(m, false, true, t, 60);
+  TEST_ASSERT_TRUE(m.ok());
+}
+
+void test_a_busy_line_is_not_a_maestro_that_is_off() {
+  // Zeros at 1200 baud: 7.5 ms low, 0.8 ms high.
+  MaestroMonitor m;
+  uint32_t t = 0;
+  for (int i = 0; i < 100; i++) {
+    t = samples(m, false, false, t, 8);
+    t = samples(m, false, true, t, 1);
+    TEST_ASSERT_TRUE(m.ok());
+  }
+  // A few low samples far apart prove nothing.
+  MaestroMonitor slow;
+  for (int i = 0; i < 20; i++) slow.sample(false, false, i * 20);
+  TEST_ASSERT_FALSE(slow.off());
+}
+
+void test_maestro_error_needs_a_steady_line() {
+  MaestroMonitor m;
+  uint32_t t = samples(m, false, true, 0, 100);
+  t = samples(m, true, true, t, 20);
+  t = samples(m, false, true, t, 20);
+  TEST_ASSERT_FALSE(m.error());
+  t = samples(m, true, true, t, 60);
+  TEST_ASSERT_TRUE(m.error());
+  TEST_ASSERT_EQUAL_STRING("error", m.name());
+  samples(m, false, true, t, 60);
+  TEST_ASSERT_EQUAL_STRING("ok", m.name());
+}
+
+void test_baud_rates_the_maestro_takes() {
+  TEST_ASSERT_FALSE(baudOk(1199));
+  TEST_ASSERT_TRUE(baudOk(1200));
+  TEST_ASSERT_TRUE(baudOk(200000));
+  TEST_ASSERT_FALSE(baudOk(200001));
+}
+
+void test_uart_formats() {
+  TEST_ASSERT_EQUAL_STRING("8N1", formatName(0));
+  TEST_ASSERT_EQUAL_STRING("8E1", formatName(1));
+  TEST_ASSERT_EQUAL_STRING("8O1", formatName(2));
+  TEST_ASSERT_EQUAL_STRING("8N2", formatName(3));
+  TEST_ASSERT_EQUAL_STRING("?", formatName(4));
+  TEST_ASSERT_FALSE(formatOk(4));
+}
+
+struct NoUart : UartDriver {
+  int opens = 0;
+  void open(uint32_t, uint8_t) override { opens++; }
+};
+
+void test_uart_refuses_bad_starting_settings() {
+  NoUart d;
+  UartConfig c(d);
+  TEST_ASSERT_FALSE(c.begin(300, 0));
+  TEST_ASSERT_FALSE(c.begin(9600, 9));
+  TEST_ASSERT_EQUAL(0, d.opens);
+}
+
 void test_health_warns_on_unusable_settings() {
-  TEST_ASSERT_EQUAL_UINT8(1, boardHealth(false, false, false, 0));
-  TEST_ASSERT_EQUAL_UINT8(0, boardHealth(false, true, false, 0));
+  TEST_ASSERT_EQUAL_UINT8(1, boardHealth(false, false, true, false, 0));
+  TEST_ASSERT_EQUAL_UINT8(0, boardHealth(false, true, true, false, 0));
 }
 
 int main() {
@@ -496,6 +588,13 @@ int main() {
   RUN_TEST(test_health_is_error_off_the_bus);
   RUN_TEST(test_health_warns_for_a_minute_after_a_watchdog_reset);
   RUN_TEST(test_watchdog_setting_fits_the_counter);
+  RUN_TEST(test_health_warns_when_the_maestro_is_off_or_has_an_error);
+  RUN_TEST(test_maestro_is_off_once_its_line_stays_low);
+  RUN_TEST(test_a_busy_line_is_not_a_maestro_that_is_off);
+  RUN_TEST(test_maestro_error_needs_a_steady_line);
+  RUN_TEST(test_baud_rates_the_maestro_takes);
+  RUN_TEST(test_uart_formats);
+  RUN_TEST(test_uart_refuses_bad_starting_settings);
   RUN_TEST(test_health_warns_on_unusable_settings);
   return UNITY_END();
 }

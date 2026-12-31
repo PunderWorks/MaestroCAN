@@ -18,6 +18,12 @@ struct StatusSnapshot {
   const char *busState = "";
   const char *canClock = "";
   uint32_t rxDropped = 0;
+  const char *maestro = "";  // MaestroMonitor::name()
+  uint32_t baud = 0;
+  uint8_t host = 0;  // 0: none
+  uint32_t toMaestro = 0;
+  uint32_t fromMaestro = 0;
+  uint32_t lost = 0;  // bytes or messages that didn't get through, either way
   const char *settings = "";
   bool watchdogReset = false;
 };

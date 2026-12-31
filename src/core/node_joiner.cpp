@@ -25,21 +25,22 @@ uint16_t markOf(const CanardCANFrame &f) { return (uint16_t)(f.data[5] | (f.data
 
 }  // namespace
 
-void NodeJoiner::begin(uint32_t chipHash, uint8_t savedId, uint8_t fixedId, uint32_t nowMs) {
+void NodeJoiner::begin(uint32_t chipHash, uint8_t savedId, uint8_t fixedId, uint32_t nowMs, bool returning) {
   fRandom = chipHash ? chipHash : 1;
   fMark = boardMark(chipHash);
   fNode.setVendorStatus(fMark);
   fFixed = isMaestro(fixedId);
-  uint32_t extraMs = 0;
+  bool known = true;
   if (fFixed) {
     fId = fixedId;
   } else if (isMaestro(savedId)) {
     fId = savedId;
   } else {
     fId = (uint8_t)(kMaestroMin + chipHash % kBlock);
-    extraMs = kNewBoardWaitMs;
+    known = false;
   }
-  wait(extraMs, nowMs);
+  wait(kNewBoardWaitMs, nowMs);
+  if (known) fWaitMs = returning ? 0 : random(kKnownWaitMs + 1);
 }
 
 void NodeJoiner::onFrame(const CanardCANFrame &f) {
