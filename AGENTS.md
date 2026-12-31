@@ -15,10 +15,10 @@ rather than assume.
 
 - `PCB/` — hardware. `PCB/stackup/` holds the Stackup design. `PCB/datasheets/` holds
   the manufacturer datasheets (fetched with the `pcb-design` skill's `datasheet.py`), and the KiCad
-  project (`MaestroCAN.*`) will sit beside them.
+  project (`MaestroCAN.*`) sits beside them.
 - `ci/` — the Cargo-locked Stackup CLI (`ci/stackup/`), the PCB sync check (`check_pcb_sync.py`) and
-  the KiCad installer for GitHub runners (`install_kicad.sh`). `.github/workflows/ci.yml` runs the
-  Stackup check now, and starts running the sync check once `PCB/MaestroCAN.kicad_pcb` exists. Add
+  the KiCad installer for GitHub runners (`install_kicad.sh`). `.github/workflows/ci.yml` runs both
+  checks. Add
   every new job to `CI Result`, the one required check.
 - `scripts/spice/` — circuit simulations, run by CI. Rerun them after changing a value they copy from
   `board.kdl`.
@@ -39,6 +39,7 @@ via `git log --oneline` or `gh pr view <branch> --json state`, then `git branch 
 The electrical design is Stackup KDL — `PCB/stackup/board.kdl` and `PCB/stackup/parts.kdl` — not
 KiCad schematics (there are none). Hardware work follows the `pcb-design` skill.
 
+- **Jessica routes the board.** Never run an autorouter, and never add tracks or vias yourself.
 - Check the design with `stackup check PCB/stackup/board.kdl --locked` (CLI 0.3.0; the Cargo-locked
   copy in `ci/stackup/` is the reference version).
 - After any change to the KDL, sync `PCB/MaestroCAN.kicad_pcb` from it with the Stackup KiCad plugin
