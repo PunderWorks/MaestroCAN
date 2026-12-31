@@ -20,8 +20,21 @@ Maestro's serial commands over CAN.
   sequences find it by that name
 
 Status: the V1.0 board is designed and ready to order (35.4 x 42.1 mm, four layers). No boards made yet.
-The firmware carries the Maestro's serial commands and updates itself over CAN, but hasn't run on a board. The web installer isn't written yet. Gerbers, drills, BOM and placement are in [`PCB/production/`](PCB/production/). The requirements, open questions and
+The firmware and its web installer are written, but haven't run on a board, and nothing has been released. Gerbers, drills, BOM and placement are in [`PCB/production/`](PCB/production/). The requirements, open questions and
 design decisions are in [PCB/README.md](PCB/README.md).
+
+## Installing the firmware
+
+Open the [web installer](https://punderworks.github.io/MaestroCAN/) in Chrome or Edge on a desktop computer:
+
+1. Plug a USB-C cable into the MaestroCAN, not into the Maestro's own USB port. USB powers the MaestroCAN.
+2. Click **Connect** and pick the port. There is no button to hold.
+3. Choose which Maestro it is on, give it a label if you like, and install.
+
+A label is the board's name in Amidala. Leave it empty and the board makes one, such as `maestro24-7F3A`. The node
+ID is automatic, and you can fix one (100–119) if you need to. To change either later, connect and save the settings.
+
+The page has no firmware to install until the first release.
 
 ## Repository layout
 
@@ -29,7 +42,8 @@ design decisions are in [PCB/README.md](PCB/README.md).
 |---|---|
 | [`PCB/`](PCB/) | Hardware: requirements, the Stackup design (the electrical source of truth), the KiCad board, datasheets and production files |
 | [`src/`](src/), `test/` | Firmware and its tests: see [src/README.md](src/README.md) |
-| `scripts/` | Circuit simulations, firmware build scripts and the changelog check |
+| [`installer/`](installer/) | The web installer: the page, and its tests against a simulated board |
+| `scripts/` | Circuit simulations, firmware build and packaging scripts, and the changelog check |
 | `ci/` | The pinned Stackup CLI and the PCB sync check that CI runs |
 | `manifest.kdl` | Pins the Stackup parts library by commit |
 
@@ -43,6 +57,22 @@ stackup check PCB/stackup/board.kdl --locked
 ```
 
 See [AGENTS.md](AGENTS.md) for the full workflow.
+
+## Working on the web installer
+
+[`installer/`](installer/) talks to the STM32's ROM bootloader (ST AN3155) at 57600 8E1 with Web Serial. The USB
+port's RTS and DTR lines work the reset and boot pins ("USB programming port" in [PCB/README.md](PCB/README.md)).
+It writes the merged bootloader and application, then the settings page, and never writes option bytes. An
+interrupted install still leaves the board reachable over USB: `installer/js/installer.js` explains how.
+
+```sh
+cd installer && node --test           # against a simulated STM32 bootloader
+cd installer && npm ci && npx playwright install chromium && npx playwright test   # the page in Chromium
+python3 -m http.server -d installer   # try the page locally (Web Serial works on localhost)
+```
+
+`.github/workflows/installer.yml` publishes the page to GitHub Pages with the latest release's firmware beside it.
+To flash by hand, use a release's `maestrocan-<size>-<version>-full.bin` at `0x08000000` with STM32CubeProgrammer.
 
 ## License
 

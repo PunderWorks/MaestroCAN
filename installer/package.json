@@ -1,0 +1,16 @@
+{
+  "name": "maestrocan-installer",
+  "private": true,
+  "type": "module",
+  "description": "Web Serial installer for MaestroCAN: firmware and settings over USB",
+  "scripts": {
+    "test": "node --test",
+    "e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

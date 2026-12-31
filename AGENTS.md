@@ -24,6 +24,9 @@ rather than assume.
   `board.kdl`.
 - `src/`, `test/`, `boards/`, `platformio.ini` — firmware (PlatformIO, C++), one build for each Maestro
   size. [src/README.md](src/README.md) has the layout.
+- `installer/` — the web installer (plain JavaScript, no build step). `js/` has the logic, tested by
+  `node --test`; `e2e/` tests the page in Chromium. `js/settings.js` must match `src/core/settings.*`, byte
+  for byte: both test the same golden record. `scripts/installer_manifest.py` packages a release for it.
 - `scripts/firmware/` — build scripts, coverage, and the check that each image carries its Maestro's
   node name.
 - `manifest.kdl` — pins the Stackup parts library by commit.
@@ -80,5 +83,14 @@ Every release has an entry in `CHANGELOG.md`, and that entry is its release note
 runs `python3 scripts/changelog.py check` on every PR and fails if `src/version.h` names a version with
 no dated entry, so a version bump brings its entry in the same PR. There is no "Unreleased" section.
 
-Version 0.0.0 means nothing has been released, and needs no entry. Nothing builds or attaches release
-binaries yet: add that workflow (DroidCANBridge's `installer.yml` is the model) before the first release.
+Version 0.0.0 means nothing has been released, and needs no entry.
+
+To cut a release:
+1. Open a PR that bumps `FIRMWARE_MAJOR`/`MINOR`/`PATCH` in `src/version.h` and adds the entry, newest first, as
+   `## [X.Y.Z](https://github.com/PunderWorks/MaestroCAN/releases/tag/vX.Y.Z) - YYYY-MM-DD`.
+2. Once it lands and CI on `main` passes, publish the release:
+   ```
+   gh release create vX.Y.Z --target main --title vX.Y.Z --notes-file <(python3 scripts/changelog.py notes X.Y.Z --release)
+   ```
+   Publishing starts `installer.yml`. It builds all four sizes from the tag, attaches each one's `-full.bin` and
+   `-app.bin`, and moves the web installer to them.

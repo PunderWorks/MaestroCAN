@@ -230,7 +230,11 @@ doesn't have this problem. Below 14 V, reconnecting the ground is enough.
 | Both, or neither | Nothing: the firmware runs |
 
 **To enter the bootloader:** RTS only for at least 40 ms, then DTR only, then wait 250 ms. **To restart:** RTS only for 40 ms, then neither.
-DroidCANBridge's web installer pulses DTR alone, so it needs this sequence added for MaestroCAN.
+The web installer does this (`installer/js/webserial.js`).
+
+**To start newly written firmware**, release both lines, then send the bootloader's GO command. A reset isn't enough on
+a new chip: it re-reads whether its flash is empty only at power-up or an option-byte reload (RM0490 §3.1.4). BOOT0
+must be low first, because the firmware's first run resets the chip itself.
 
 ### Numbers
 
@@ -297,8 +301,8 @@ There are no test points, by choice.
 
 ## Firmware plan
 
-Decided 2026-12-30. The firmware is written ([src/](../src/README.md)) but hasn't run on a board. Still to come: the web
-installer.
+Decided 2026-12-30. The firmware is written ([src/](../src/README.md)) but hasn't run on a board. The web installer
+([installer/](../README.md#installing-the-firmware)) hasn't been used on one either.
 
 **Four builds**, one each for the Micro 6, Mini 12, Mini 18 and Mini 24. The build fixes the channel count, so nothing
 is detected or configured. Each has its own node name, because updates over CAN match images on it: a Mini 24 update then can't go onto a Mini 12 board. Nothing stops the wrong
