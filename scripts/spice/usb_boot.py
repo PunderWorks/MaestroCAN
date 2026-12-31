@@ -64,7 +64,7 @@ Cb boot 0 20p
 def power(vbus, lead, cable="0.2u", runs=True):
     """A USB port through its cable, D_USB and the buck's input. The buck draws 0.42 W once it starts."""
     return f"""* Start from USB
-.model DSCH D(IS=2e-6 N=1.05 RS=0.19 BV=40)
+.model DSCH D(IS=2e-6 N=1.05 RS=0.37 BV=40)
 .model SWL SW(RON=1 ROFF=1G VT={(BUCK_START + BUCK_STOP) / 2} VH={(BUCK_START - BUCK_STOP) / 2})
 Vb s 0 PWL(0 0 100u {vbus})
 Lc s a {cable}

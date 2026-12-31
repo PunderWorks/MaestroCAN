@@ -18,23 +18,11 @@
     "sha256": "bdfd0b20d59368343f4b8eb19d1a152721650f0ac1f5f4bf37e2da952a7ffd1a",
     "url": "https://www.onsemi.com/download/data-sheet/pdf/bss84lt1-d.pdf"
   },
-  "BZT52": {
-    "fetched": "2026-12-30",
-    "file": "BZT52.pdf",
-    "sha256": "0fbd7d137524820f0160594065cbceb8c6b3188757c328416d08fceb7418202f",
-    "url": "https://www.diodes.com/assets/Datasheets/ds18004.pdf"
-  },
   "CH340": {
     "fetched": "2026-12-30",
     "file": "CH340.pdf",
     "sha256": "4d7b150edfda88e44eb8f499c22693318666968125ff17f652ca9983d9929e5e",
     "url": "https://www.wch-ic.com/download/file?id=79"
-  },
-  "DMP4015SK3": {
-    "fetched": "2026-12-30",
-    "file": "DMP4015SK3.pdf",
-    "sha256": "f496c08b44c5239f1590c98add08c6bfdb129249c56497d1424cb747a9325914",
-    "url": "https://www.diodes.com/assets/Datasheets/DMP4015SK3.pdf"
   },
   "ECS-200-12-33": {
     "fetched": "2026-12-23",
@@ -48,11 +36,11 @@
     "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90",
     "url": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
   },
-  "MF-LSMF": {
+  "MBR0540": {
     "fetched": "2026-12-30",
-    "file": "MF-LSMF.pdf",
-    "sha256": "686aff9f0aed9632e2a167f37cbe9736df0580e83d48f6e2981e595dd0f55ce4",
-    "url": "https://www.bourns.com/docs/product-datasheets/mf-lsmf.pdf"
+    "file": "MBR0540.pdf",
+    "sha256": "8e515da3f8f0784cd729bf3c1638315054f7a7731e72840a5c06c9d7933ac09f",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mbr0540t1-d.pdf"
   },
   "MF-NSMF": {
     "fetched": "2026-11-18",
@@ -90,24 +78,17 @@
     "sha256": "5182bfd968d50d45a94d29eaeacbc89999764772cc303d0049f21a40a9897a91",
     "url": "https://www.pololu.com/file/0J1175/mini-maestro-24-channel-usb-servo-controller-dimensions.pdf"
   },
-  "SMBJ18CA": {
+  "SMF18A": {
     "fetched": "2026-12-30",
-    "file": "SMBJ18CA.pdf",
-    "sha256": "752945fa3acaf46947c4f9ffdca98027af4ffb4845c5250713f0b608a547d97f",
-    "url": "https://www.diodes.com/assets/Datasheets/ds19002.pdf"
+    "file": "SMF18A.pdf",
+    "sha256": "4dcce5361b9c6c3a30e7b670755a1c9066bac6f6d7da71549e4263dd84f8317f",
+    "url": "https://www.vishay.com/docs/85881/smf5v0atosmf58a.pdf"
   },
   "SRN4018": {
     "fetched": "2026-12-30",
     "file": "SRN4018.pdf",
     "sha256": "8cffe3853192642919e7ffb5e6b09039e2daab067ca60c0084657ef103b7e3b5",
     "url": "https://www.bourns.com/docs/product-datasheets/SRN4018.pdf"
-  },
-  "SS14": {
-    "fetched": "2026-11-05",
-    "file": "SS14.pdf",
-    "note": "downloaded by hand in a browser (site blocks automated fetches)",
-    "sha256": "1c2e8ca38c0a1afef95e4e329afc215094264244d161999f40765f5ef79d5720",
-    "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
   },
   "SSW": {
     "fetched": "2026-12-30",

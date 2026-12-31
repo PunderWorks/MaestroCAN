@@ -21,7 +21,7 @@ VIH, VIL = 0.7, 0.3              # STM32C092.pdf (DS14720): fraction of VDD
 PIN_OFF_MAX = 4.0                # DS14720 Table 21: VDD + 4.0 V with VDD = 0
 RX_HIGH, RX_LOW = 4.0, 0.8       # Pololu 0J40, 1.b: RX over 4 V. Low: TTL, assumed
 V3 = ("3.2", "3.4")              # +3V3, wider than the buck's tolerance
-V5 = ("4.5", "5.1")              # +5V_REF: a sagging 5 V input to +2 %
+V5 = ("4.2", "5.1")              # +5V_REF: a 5 V input at worst case, to +2 %
 CLOAD = ("50p", "100p")
 
 
