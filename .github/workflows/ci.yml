@@ -149,6 +149,7 @@ jobs:
         run: |
           python3 ngspice_harness.py --selftest
           python3 power_input.py
+          python3 maestro_serial.py
 
   # ── Single required check ─────────────────────────────────────────────────
   # The one status check to require on main. Jobs above may be skipped when a
