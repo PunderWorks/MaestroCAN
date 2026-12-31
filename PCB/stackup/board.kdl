@@ -82,8 +82,8 @@ design maestrocan {
     // ── Input and reverse polarity ───────────────────────────────────────────────────────
     // 5-16 V, the Maestro's own VIN range. The front end is the lifter board's: a bidirectional TVS on the
     // input side, then a high-side P-MOSFET with its drain to the input and its gate pulled to GND.
-    // Reversed, its body diode blocks and nothing past it sees the input. It costs under 30 mV at the
-    // fuse's 1.85 A, where a Schottky would push a 5 V supply below the Maestro's 5 V minimum.
+    // Reversed, its body diode blocks and nothing past it sees the input. It costs under 50 mV at the
+    // fuse's 3 A, where a Schottky would push a 5 V supply below the Maestro's 5 V minimum.
     // The zener limits VGS in a surge. scripts/spice/power_input.py checks it.
     place wago-2601-1102 J_PWR hand=#true value="WAGO 2601-1102" digikey="2946-2601-1102-ND" lcsc=C7509568 \
         note="5-16 V in: 1 = V+, 2 = GND"
@@ -100,9 +100,10 @@ design maestrocan {
 
     // ── Power to the Maestro and its servos ──────────────────────────────────────────────
     // With the Maestro's VSRV=VIN jumper fitted, the servos' current goes this way too, through one VIN
-    // and one GND contact. The fuse trips at 3.7 A, under the socket's 4.7 A per contact. This
-    // board's own supply is taken before the fuse, so CAN stays up when it trips.
-    place ptc-mf-lsmf185-33x F_MAESTRO note="limits the current through the Maestro's header"
+    // and one GND contact. The fuse holds 3 A and trips at 5.2 A, slightly over the socket's
+    // 4.7 A per contact: accepted, see ../README.md. This board's own supply is taken before the
+    // fuse, so CAN stays up when it trips.
+    place ptc-mf-lsmf300-24x F_MAESTRO note="limits the current through the Maestro's header"
     // The socket is on the back of the board, facing down onto the Maestro. Pin 1 is GND, nearest the
     // USB end. Pins 3-7 (RX, TX, RST, ERR, TXIN) are joined with the MCU.
     place conn-1x7 J_MAESTRO footprint="Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical" \

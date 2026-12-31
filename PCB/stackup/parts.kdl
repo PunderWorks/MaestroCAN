@@ -112,18 +112,18 @@ part ss14 {
 
 // ── This board's own ─────────────────────────────────────────────────────────────────────────
 
-// Bourns MF-LSMF185/33X-2: 33 V, 40 A maximum fault, hold 1.85 A and trip 3.7 A at 23 °C, 0.045 Ω
-// minimum and 0.15 Ω maximum after a trip (MF-LSMF.pdf p. 1; hold against temperature on p. 3).
+// Bourns MF-LSMF300/24X-2: 24 V, 40 A maximum fault, hold 3.0 A and trip 5.2 A at 23 °C, 0.015 Ω
+// minimum and 0.075 Ω maximum after a trip (MF-LSMF.pdf p. 2; hold against temperature on p. 3).
 // The recommended pads are 2.0 x 5.3 mm with a 4.6 mm gap; KiCad's 2920 land is 1.9 x 5.45 mm with a
-// 4.85 mm gap. Second source: Littelfuse 2920L185DR.
-part ptc-mf-lsmf185-33x {
+// 4.85 mm gap. The whole MF-LSMF series shares it, so a different rating is only a BOM change.
+part ptc-mf-lsmf300-24x {
     symbol "Device:Polyfuse"
     reference F
-    value "1.85A 33V PTC"
-    description "PTC resettable fuse, 33 V, 40 A max fault, 1.85 A hold, 3.7 A trip, 2920"
+    value "3A 24V PTC"
+    description "PTC resettable fuse, 24 V, 40 A max fault, 3 A hold, 5.2 A trip, 2920"
     datasheet "https://www.bourns.com/docs/product-datasheets/mf-lsmf.pdf"
     manufacturer "Bourns"
-    order mpn="MF-LSMF185/33X-2" lcsc=C780180
+    order mpn="MF-LSMF300/24X-2" lcsc=C719172
 
     pin 1 passive
     pin 2 passive
