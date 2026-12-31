@@ -2,8 +2,9 @@
 
 ## Design principles
 
-MaestroCAN is a small shield that sits underneath a Pololu Maestro servo controller and puts it on a
-CAN bus. It should support as many Maestro models as possible.
+MaestroCAN is a small shield that plugs onto an assembled Pololu Maestro servo controller from above and
+puts it on a CAN bus: a specialized DroidCANBridge. It supports the Mini Maestro 12, 18 and 24 first, and the Micro
+Maestro 6 too. Everything the Maestro does over serial must work over CAN.
 
 Requirements, open questions and the decisions behind the design are recorded in
 [PCB/README.md](PCB/README.md). Read it before changing the hardware, and add to it rather than
