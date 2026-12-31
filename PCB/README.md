@@ -1,24 +1,13 @@
 # MaestroCAN hardware
 
 The electrical design is Stackup KDL in [`stackup/`](stackup/) (`board.kdl`, plus local parts in
-`parts.kdl`). The KiCad project (`MaestroCAN.*`) is synced from it. The board is routed. No fab files yet.
+`parts.kdl`). The KiCad project (`MaestroCAN.*`) is synced from it. The board is routed. The files to order it are
+under [Fab files](#fab-files).
 Manufacturer datasheets and Pololu's dimension drawings are in [`datasheets/`](datasheets/), with their source URLs in `datasheets/manifest.json`.
 
 ```sh
 stackup check PCB/stackup/board.kdl --locked     # check the design
 ```
-
-Export the BOM like this. The filter drops the mounting holes and fiducials, which aren't parts. Without it they
-appear as lines with no part number, and `stackup bom` always prints an error for each.
-
-```sh
-stackup bom PCB/stackup/board.kdl --locked | grep -v 'MountingHole:\|"Fiducial:' > MaestroCAN-bom.csv
-```
-
-Fab limits used on the board, from [PCBWay's capabilities page](https://www.pcbway.com/capabilities.html) (read
-2026-12-30): silkscreen text at least 0.8 mm tall with 0.15 mm lines, and a 0.15 mm copper ring around each via
-(0.5 mm via, 0.2 mm hole; PCBWay charges extra below 0.2 mm). Three 1 mm fiducials on the top side align the assembly machine.
-There are no test points, by choice.
 
 ## Requirements
 
@@ -274,6 +263,42 @@ The 2.2 µF on NRST also delays every start by up to about 0.2 s.
 4. Plug and unplug USB with the Maestro's supply on: the MCU never stays in reset or ends up in the bootloader.
 5. Supply at 16 V, USB unplugged, board warm: VBUS stays under 5 V.
 6. Unplug USB halfway through flashing: the board can be flashed again.
+
+## Fab files
+
+[`production/`](production/) holds the Gerbers and job file (4 layers, 1.6 mm), the PTH/NPTH drills with maps, the
+purchasing BOM and the placement file. The placement file lists the 48 parts PCBWay places, all on the top, and the
+three fiducials. J1–J4 and the jumper shunt SH1 are hand-soldered or loose: the BOM marks them Hand and DNP.
+Check PCBWay's placement preview for rotation and pin 1 on U1–U7, Q1–Q5, D1–D3 and J5.
+
+Regenerate everything after any board change. Refill and save the pours first, because the exporters plot the
+fills stored in the board file:
+
+```sh
+K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli; B=PCB/MaestroCAN.kicad_pcb
+$K pcb drc --refill-zones --save-board --severity-all -o /tmp/drc.rpt $B   # refill, save, and check
+$K pcb export gerbers --board-plot-params -o PCB/production/gerbers/ $B
+$K pcb export drill --excellon-separate-th --generate-map --map-format gerberx2 -o PCB/production/gerbers/ $B
+$K pcb export pos --format csv --units mm --side both --exclude-dnp -o PCB/production/bom/MaestroCAN-pos.csv $B
+stackup bom PCB/stackup/board.kdl --locked | grep -v 'MountingHole:\|"Fiducial:' > PCB/production/bom/MaestroCAN-bom.csv
+$K pcb render --side top --quality high --perspective --background opaque --zoom 0.9 -w 1400 --height 1500 -o PCB/assets/MaestroCAN-v1-front.png $B
+$K pcb render --side bottom --quality high --background opaque --zoom 0.95 -w 1400 --height 1500 -o PCB/assets/MaestroCAN-v1-rear.png $B
+```
+
+`stackup bom` prints an error for each mounting hole and fiducial, because they have no part number. The filter
+drops those lines.
+
+[`MaestroCAN.kicad_pcb.zip`](MaestroCAN.kicad_pcb.zip) is the package for PCBWay: what their KiCad plugin (*PCBWay
+Plug-in for KiCad*) uploads, namely its own Gerbers and drills, an IPC-D-356 netlist, `PCBWay_bom.csv` and
+`PCBWay_positions.csv`. The plugin writes it beside the board as it uploads. Regenerate it with the files above.
+
+Ask PCBWay not to substitute parts (other makers sell AP2112K, BSS138 and USBLC6 under the same numbers), and to
+watch the CH340X (U7) for solder bridges: its pads are 0.15 mm apart, too close for solder mask between them.
+
+Fab limits used on the board, from [PCBWay's capabilities page](https://www.pcbway.com/capabilities.html) (read
+2026-12-30): silkscreen text at least 0.8 mm tall with 0.15 mm lines, and a 0.15 mm copper ring around each via
+(0.5 mm via, 0.2 mm hole; PCBWay charges extra below 0.2 mm). Three 1 mm fiducials on the top side align the assembly machine.
+There are no test points, by choice.
 
 ## Decisions
 
