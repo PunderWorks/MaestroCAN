@@ -1,0 +1,6 @@
+// MaestroCAN project parts: only what the pinned @stackup library doesn't have. Check every pin and
+// pad against the manufacturer's datasheet in ../datasheets/, and cite it with the part. A part that
+// isn't specific to this board belongs in the Stackup library instead.
+
+use "@stackup/passives"
+use "@stackup/types"

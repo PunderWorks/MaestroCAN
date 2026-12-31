@@ -1,0 +1,11 @@
+// MaestroCAN electrical design: a CAN bus shield that sits under a Pololu Maestro servo controller.
+//
+// Nothing is placed yet. Requirements, open questions and decisions are in ../README.md: settle the
+// ones a circuit depends on before adding it here.
+use "@stackup/passives"
+use "./parts.kdl"
+
+// Don't rename the design: Stackup derives every footprint's UUID from this name, so a rename makes
+// the KiCad sync delete and re-place every part.
+design maestrocan {
+}
