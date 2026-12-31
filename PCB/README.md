@@ -1,7 +1,7 @@
 # MaestroCAN hardware
 
 The electrical design is Stackup KDL in [`stackup/`](stackup/) (`board.kdl`, plus local parts in
-`parts.kdl`). The whole circuit is designed; the board isn't laid out yet. The KiCad project (`MaestroCAN.*`) will be laid out from it.
+`parts.kdl`). The KiCad project (`MaestroCAN.*`) is synced from it: the parts are placed, and nothing is routed yet.
 Manufacturer datasheets and Pololu's dimension drawings are in [`datasheets/`](datasheets/), with their source URLs in `datasheets/manifest.json`.
 
 ```sh
@@ -80,13 +80,16 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
 
 | | |
 |---|---|
-| Outline | About 41 mm tall. It sticks out 14.5 mm past the Maestro's header edge, so 42 mm wide with a Mini and 36 mm with a Micro. |
+| Outline | 42 mm tall. It sticks out 17 mm past the Maestro's header edge, so 45 mm wide with a Mini and 39 mm with a Micro. |
+| Layers | Four: signal, GND, +3V3, signal. |
 | Over the Maestro | Up to 0.72 in from the header edge and 0.85 in from the USB end. That clears every servo pin on all four models. |
 | Mounting | Two M3 holes (H1, H2) in the outer corners, top and bottom, past the Maestro's edge. The socket holds the other side. |
 | Parts | All machine-placed parts on top. Only the hand-soldered socket is on the back. |
 
-The size comes from packing the real part outlines 0.3 mm apart, without any wiring. Expect about 3 mm more width after
-routing.
+The parts would fit in 14.5 mm. The rest is room for tracks: every small part has at least 0.5 mm around its outline.
+
+In the KiCad file, the Maestro's top-left corner, seen from above with its USB end up, is at (100, 100) mm.
+Copper is kept 3.2 mm away from the centre of each M3 hole, clear of screw heads and standoffs.
 
 - **M3 standoff length** is the Maestro's own standoff height + 1.6 mm (its board) + about 11 mm (header and socket). With 5 mm
   under the Maestro that is about 17.6 mm. Measure it on the first board: 11 mm is from Pololu's drawings and a standard socket.
@@ -288,6 +291,7 @@ The 2.2 µF on NRST also delays every start by up to about 0.2 s.
   standoffs once planned over the Maestro are gone: their holes would take space from parts and differ between Minis and Micro.
 - **Parts on one side, mostly 0402 (2026-12-30).** Assembling both sides costs too much, so size comes from smaller parts and
   the space over the Maestro. Capacitors that need a 50 V rating or a high value stay larger.
+- **Four layers (2026-12-30).** An unbroken ground layer under the regulator, CAN and USB, on a board too dense for one on two layers.
 - **No bulk capacitor (2026-12-30).** It would put more than USB's 10 µF behind the port, and hot-plug
   ringing stays under 22 V without one.
 - **Serial pass-through over CAN (2026-12-30).** The board is a specialized DroidCANBridge: Maestro serial

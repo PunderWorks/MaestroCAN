@@ -1,0 +1,6 @@
+(version 1)
+
+# The GCT USB4105 footprint puts its GND pads 0.194 mm from its own locating-peg holes.
+(rule "USB connector pegs"
+	(condition "A.memberOfFootprint('J5') && B.memberOfFootprint('J5')")
+	(constraint hole_clearance (min 0.19mm)))
