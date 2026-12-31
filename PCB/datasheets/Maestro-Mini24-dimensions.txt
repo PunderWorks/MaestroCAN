@@ -1,0 +1,59 @@
+                       3.0          12.7                                        18.16
+                       120          500                                          715
+             2.2        7.9                                       1.52         1.52     2.54   1.52
+             86        310                                         60           60      100     60        10.67
+                                                                                                           420
+                                                                   1.02
+                                                          105×
+           9.2                                                      40
+           360                                                    2.54                            11.94
+                                                                  100                              470
+                                                                                                          2.54
+                                                                                                          100
+59.2                                          58.4
+2330                                          2300                    2.54                                9.40
+             2.5
+             100                                                      100                                 370
+
+             2.18                                          1.52       1.52
+     2×                                              2×
+              86                                            60         60                                    2.54
+                                                                                                             100
+                                                                                                                             Isometric view
+                                                                                                                        3
+                                                                                                                                                      Scale 5:4
+                           17.3                           3.68          2.03                   2.54       1.52
+                           680                            145            80                    100         60
+                            27.9                                        3.50                   3.81
+                            1100                                        138                    150
+            Board dimensions (top view)                               Connector callouts (bottom view)
+      1                                                           2
+                                   Scale 5:4                                                  Scale 5:4
+                                                                                  8.5
+                                                             9.0                         6.0    8.4
+                                                                                  335
+                                                             354                         236    331
+     4.2
+     165
+
+                                                          1.4                                    1.9
+                                             1.57
+                                                          56                                     76                          Actual size
+                                              62                                                                         6
+                                                                                                                                                        Scale 1:1
+      Profile                                               Profile (with through-hole connectors)
+4                                                         5                                                           https://www.pololu.com/product/1356
+                                       Scale 5:4                                         Scale 5:4 Name:                                        Item number:
+                                                                                                           Mini Maestro 24-Channel USB Servo           1356, 1357
+                                                                                                           Controller
+1.
+2.
+           To get the specified scale, select 100% in print settings.
+           Drill location tolerance: ±0.1 [±5].
+                                                                                                          Drawing date:
+                                                                                                              10 July 2017
+                                                                                                                               Dev code:
+                                                                                                                                       usc03c   R
+3.         Board edge tolerance: ±0.3 [±10].                                                              Units: mm        Material:
+                                                                                                                  [mil]              mixed      © 2017 Pololu Corporation
+

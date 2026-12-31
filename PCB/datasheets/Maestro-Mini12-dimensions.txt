@@ -1,0 +1,55 @@
+          2.2         7.9             12.7
+          86          310             500
+                                      3.0                               1.52                1.02      1.52
+                                                                                      52×
+                                      120                                60                  40        60
+                                                             1.52
+                                                              60
+          9.2
+          360
+                                                                                                           11.94
+                                                                                                            470
+36.8                                              36.1                                                          2.54
+1450                                              1420                                                           100
+                                                            2.54
+          2.5                                               100
+          100                                                                                              10.16
+                                                               2.54                                         400
+
+     2.18                   2.5                                100
+2×
+      86                    100                                                2.54                17.91
+                              27.9                                             100                  705
+                              1100
+       Board dimensions (top view)                                                                                            Isometric view
+     1                                                             Connector callouts (bottom view)                       3
+                              Scale 5:3                          2                                                                                      Scale 5:3
+                                                                                           Scale 5:3
+                                                                 9.0
+                                                    4.2          354
+                                                    165                                                       6.0
+                                                                                                                      8.5
+                                                                                                              236
+                                                                                                                      335
+                                                                 1.4
+     1.57                                                        56
+      62
+
+            Profile                                                 Profile (with through-hole connectors)                    Actual size
+      4                                                      5                                                           6
+                                        Scale 5:3                                                Scale 5:3                                               Scale 1:1
+                                                                                                                         https://www.pololu.com/product/1352
+                                                                                                             Name:                                 Item number:
+                                                                                                              Mini Maestro 12-Channel USB Servo           1352,1353
+                                                                                                              Controller
+1.
+2.
+       To get the specified scale, select 100% in print settings.
+       Drill location tolerance: ±0.1 [±5].
+                                                                                                             Drawing date:
+                                                                                                                 10 July 2017
+                                                                                                                                  Dev code:
+                                                                                                                                          usc03a   R
+3.     Board edge tolerance: ±0.3 [±10].                                                                     Units: mm        Material:
+                                                                                                                     [mil]              mixed      © 2017 Pololu Corporation
+

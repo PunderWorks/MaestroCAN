@@ -1,0 +1,26 @@
+{
+  "Maestro-Micro6-dimensions": {
+    "fetched": "2026-12-30",
+    "file": "Maestro-Micro6-dimensions.pdf",
+    "sha256": "9a8d45a075a0d070904e43c1380cf590133fdd976cfa8be9e13905014ca0cb32",
+    "url": "https://www.pololu.com/file/0J1172/micro-maestro-6-channel-usb-servo-controller-dimensions.pdf"
+  },
+  "Maestro-Mini12-dimensions": {
+    "fetched": "2026-12-30",
+    "file": "Maestro-Mini12-dimensions.pdf",
+    "sha256": "6233b3251048ffcffb579dad2daf1b09ba23b1626c8c118396b85156670e8510",
+    "url": "https://www.pololu.com/file/0J1173/mini-maestro-12-channel-usb-servo-controller-dimensions.pdf"
+  },
+  "Maestro-Mini18-dimensions": {
+    "fetched": "2026-12-30",
+    "file": "Maestro-Mini18-dimensions.pdf",
+    "sha256": "b861882ff6eb9c0020daa430a8952d6e4b69d04ce53cab58089acede9a9ee7b9",
+    "url": "https://www.pololu.com/file/0J1174/mini-maestro-18-channel-usb-servo-controller-dimensions.pdf"
+  },
+  "Maestro-Mini24-dimensions": {
+    "fetched": "2026-12-30",
+    "file": "Maestro-Mini24-dimensions.pdf",
+    "sha256": "5182bfd968d50d45a94d29eaeacbc89999764772cc303d0049f21a40a9897a91",
+    "url": "https://www.pololu.com/file/0J1175/mini-maestro-24-channel-usb-servo-controller-dimensions.pdf"
+  }
+}
