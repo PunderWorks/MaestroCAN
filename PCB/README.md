@@ -68,9 +68,7 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
 
 1. **Finding the model.** The guide documents no serial command that reports the model or channel
    count. Candidates, all to be tried on real boards:
-   - *Mini or Micro:* on a Mini, TXIN is passed through to TX, so a pulse on TXIN should appear on TX.
-     A Micro has no TXIN.
-   - *12, 18 or 24:* ask for the position of channels 12 and 18, then read the error flags. A channel
+   - *Any model:* ask for the position of channels 6, 12 and 18, then read the error flags. A channel
      that doesn't exist may raise the serial protocol error, but the guide doesn't say so. Reading the
      flags also clears them, which would hide a real error.
    - *Setting:* a solder jumper, a small switch, or a value stored over CAN. Worth having as an
@@ -148,7 +146,7 @@ generic models and 0.12 A for this board, more than it is expected to draw.
 | CAN | can_xcvr (TCAN334GDR), J_CAN1, J_CAN2, F_CAN_GND, R_TERM, J_TERM | PunderWorks CAN standard. CAN_GND joins board GND through a resettable fuse. |
 | Maestro RX | Q_MRX, R_MRX_MCU, R_MRX | 3.3 V to 5 V. |
 | Maestro TX | Q_MTX, R_MTX_MCU | 5 V to 3.3 V. |
-| Maestro RST, TXIN | Q_RST, Q_TXIN, with 100 kΩ gate pull-downs | High on the MCU pin pulls the line low. |
+| Maestro RST | Q_RST, with a 100 kΩ gate pull-down | High on the MCU pin pulls the line low. |
 | Maestro ERR | R_ERR_TOP, R_ERR_BOT | 56 kΩ over 100 kΩ. |
 
 ### MCU pins
@@ -159,7 +157,7 @@ generic models and 0.12 A for this board, more than it is expected to draw.
 | 2, 3 | PC14, PC15 | Crystal | |
 | 6 | NRST | Reset from the USB port, 2.2 µF | |
 | 7 | PA0 | RST switch | Untouched; pull-down keeps the Maestro running |
-| 8 | PA1 | TXIN switch | Untouched; pull-down keeps it off |
+| 8 | PA1 | Spare | Untouched |
 | 9, 10 | PA2, PA3 | USB serial (USART2 TX, RX) | The bootloader's USART2 |
 | 11 | PA4 | ERR | Input with pull-down: safe |
 | 12–15 | PA5, PA6, PA7, PA8 | Spare | The bootloader drives PA6 |
@@ -170,7 +168,7 @@ generic models and 0.12 A for this board, more than it is expected to draw.
 | 20 | PB6 | Maestro RX out (USART1 TX), **open-drain** | Open-drain: line idles high |
 
 Bootloader states are from ST's [AN2606](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf)
-Rev 71, Table 19. It pulls down PA4–PA7, so the switches are not on those.
+Rev 71, Table 19. It pulls down PA4–PA7, so the RST switch is not on those.
 
 ### Numbers
 
@@ -183,7 +181,7 @@ uses generic models. Pololu publishes no electrical data for the Maestro's pins,
 | Maestro RX low | 0.06 V simulated | 0.8 V (TTL, assumed) |
 | MCU RX | 0.08 V low, 3.2 V high simulated | 0.96 V, 2.24 V (DS14720, 0.3 and 0.7 × VDD) |
 | ERR at the MCU, Maestro at 4.5–5.25 V | 2.88–3.37 V | 2.35 V high at VDD 3.35 V |
-| RST and TXIN pulled low against 10 kΩ | 6 mV simulated | 0.8 V (assumed) |
+| RST pulled low against 10 kΩ | 6 mV simulated | 0.8 V (assumed) |
 | MCU pins with only the Maestro on (its USB) | 3.36 V simulated, on ERR | 4.0 V unpowered (DS14720 Table 21) |
 | The same without the BSS138s | 5.1 V simulated | **over 4.0 V**, which is why they are there |
 | Current into a Maestro that is off | 1.3 mA simulated, both lines | |
@@ -207,14 +205,13 @@ doesn't have this problem. Below 14 V, reconnecting the ground is enough.
 ### Bench checklist
 
 1. The Maestro answers at 115.2 kbit/s with baud detection and at 200 kbit/s fixed. Scope RX: over 4 V high.
-2. TXIN idles high with Q_TXIN off. The guide doesn't state a pull-up. If it floats, it needs a resistor to 5 V.
-3. A pulse on TXIN appears on TX on a Mini, and not on a Micro.
-4. ERR reads low normally, and high with the red LED on.
-5. The Maestro on USB with the shield unpowered: it still works in the Maestro Control Center, and the red LED stays
+2. With TXIN unconnected, the Maestro's TX is clean on every Mini.
+3. ERR reads low normally, and high with the red LED on.
+4. The Maestro on USB with the shield unpowered: it still works in the Maestro Control Center, and the red LED stays
    off. +5V_REF is off then, so RX may float or read low and raise a serial error.
-6. Shield on USB only, Maestro unpowered: +5V_REF is on, so check that the Maestro stays off and draws only about 1 mA through RX.
-7. Reset the MCU, and enter the bootloader: the Maestro keeps running through both.
-8. Measure the crystal frequency error over CAN against another node, cold and warm.
+5. Shield on USB only, Maestro unpowered: +5V_REF is on, so check that the Maestro stays off and draws only about 1 mA through RX.
+6. Reset the MCU, and enter the bootloader: the Maestro keeps running through both.
+7. Measure the crystal frequency error over CAN against another node, cold and warm.
 
 ## USB programming port
 
@@ -296,8 +293,9 @@ The 2.2 µF on NRST also delays every start by up to about 0.2 s.
 - **Serial pass-through over CAN (2026-12-30).** The board is a specialized DroidCANBridge: Maestro serial
   bytes travel over CAN both ways, so every serial command works without the firmware knowing it.
   Amidala already supports a Maestro behind a bridge. Settings that the Maestro only takes over USB stay on USB.
-- **All seven control pins connected (2026-12-30).** RX and TX carry the commands. RST lets the firmware
-  restart the Maestro, ERR reports errors without polling, and TXIN helps tell a Mini from a Micro.
+- **RST and ERR connected, TXIN not (2026-12-30).** RX and TX carry the commands. RST lets the firmware restart the
+  Maestro, and ERR reports errors without polling. TXIN is for chaining several Maestros on one serial line, which CAN replaces.
+  It would also have helped tell a Mini from a Micro, so detection now relies on serial commands or a setting.
 - **Buck for 3.3 V (2026-12-30).** From 16 V a linear regulator would turn about 13 V × 0.1 A into over a watt of
   heat. TPS560430X3F is in the Stackup library and in stock at all four distributors, though thin at Mouser (328) and
   DigiKey (146). AP63203WU-7 was the first choice, and was out of stock everywhere.

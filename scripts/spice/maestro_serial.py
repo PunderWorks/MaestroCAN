@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""SPICE checks for the Maestro's signal pins: Q_MRX, Q_MTX, Q_RST, Q_TXIN and their resistors in board.kdl.
+"""SPICE checks for the Maestro's signal pins: Q_MRX, Q_MTX, Q_RST and their resistors in board.kdl.
 
     python3 scripts/spice/maestro_serial.py             # exit 1 on any failure
     python3 scripts/spice/maestro_serial.py --direct    # show why the BSS138s are there
 
 The BSS138 is a generic Level-1 model at its datasheet threshold corners, 6 Ω at VGS 4.5 V, with its body
 diode and capacitances. Pololu publishes no electrical data for the Maestro's pins, so its side is assumed:
-a 100 Ω TX driver, a 10-50 kΩ pull-up on RST and TXIN, 50-100 pF on each line, and clamp diodes to its
+a 100 Ω TX driver, a 10-50 kΩ pull-up on RST, 50-100 pF on each line, and clamp diodes to its
 supply. An unpowered board is a rail held at 0 V, the worst case for back-feed.
 """
 import argparse
@@ -108,8 +108,8 @@ Rg g 0 100k
 
 
 def switch_low(vth, pull):
-    """RST or TXIN pulled low from a 3.2 V GPIO against the Maestro's pull-up."""
-    return f"""* RST and TXIN
+    """RST pulled low from a 3.2 V GPIO against the Maestro's pull-up."""
+    return f"""* RST
 {models(vth)}
 Vg g 0 PWL(0 0 10u 0 10.1u 3.1)
 Rg g 0 100k
@@ -160,7 +160,7 @@ def main():
 
     def pulled(tr, c):
         return tr["rst"][-1] < RX_LOW, f"line at {tr['rst'][-1] * 1e3:.0f} mV"
-    rows += run_matrix(sim, "RST/TXIN low", switch_low, corners(vth=VTH, pull=("10k", "50k")), ["rst"], pulled)
+    rows += run_matrix(sim, "RST low", switch_low, corners(vth=VTH, pull=("10k", "50k")), ["rst"], pulled)
     return report(rows)
 
 
