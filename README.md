@@ -1,5 +1,10 @@
 # MaestroCAN
 
+<p align="center">
+  <img src="PCB/assets/MaestroCAN-v1-front.png" alt="MaestroCAN V1.0, front (render): USB-C and two JST-XH CAN connectors along the left side, the STM32 and CAN transceiver in the middle, and the power supply at the upper right" width="49%">
+  <img src="PCB/assets/MaestroCAN-v1-rear.png" alt="MaestroCAN V1.0, back (render): the seven-pin socket for the Maestro with its pins labelled, the PunderWorks logo, the board name and a QR code linking to this repository" width="49%">
+</p>
+
 A small shield that puts a [Pololu Maestro](https://www.pololu.com/category/102/maestro-usb-servo-controllers)
 servo controller on a CAN bus. It plugs onto the pins of an assembled Maestro from above, and carries the
 Maestro's serial commands over CAN.
@@ -13,14 +18,15 @@ Maestro's serial commands over CAN.
 - **Model selection:** the firmware needs to know how many servo channels are fitted, by detecting the
   Maestro, by a setting, or both
 
-Status: circuit in progress. The whole circuit is designed and simulated, and the board is routed. No boards made and no firmware yet. The requirements, open questions and
+Status: the V1.0 board is designed and ready to order (35.4 x 42.1 mm, four layers). No boards made and no
+firmware yet. Gerbers, drills, BOM and placement are in [`PCB/production/`](PCB/production/). The requirements, open questions and
 design decisions are in [PCB/README.md](PCB/README.md).
 
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
-| [`PCB/`](PCB/) | Hardware: requirements, and the Stackup design (the electrical source of truth). The KiCad board, datasheets and production files will join it |
+| [`PCB/`](PCB/) | Hardware: requirements, the Stackup design (the electrical source of truth), the KiCad board, datasheets and production files |
 | [`src/`](src/) | Firmware (not started yet) |
 | `ci/` | The pinned Stackup CLI and the PCB sync check that CI runs |
 | `manifest.kdl` | Pins the Stackup parts library by commit |
