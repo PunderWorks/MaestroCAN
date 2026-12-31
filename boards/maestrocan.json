@@ -1,0 +1,32 @@
+{
+  "build": {
+    "core": "stm32",
+    "cpu": "cortex-m0plus",
+    "extra_flags": "-DSTM32C0 -DSTM32C092xx -DARDUINO_GENERIC_C092FBPX",
+    "f_cpu": "48000000L",
+    "framework_extra_flags": {
+      "arduino": "-D__CORTEX_SC=0"
+    },
+    "mcu": "stm32c092fbp6",
+    "product_line": "STM32C092xx",
+    "variant": "STM32C0xx/C092ECY_C092F(B-C)P",
+    "arduino": {
+      "variant_h": "variant_generic.h"
+    },
+    "ldscript": "boards/stm32c092xb.ld"
+  },
+  "frameworks": [
+    "arduino"
+  ],
+  "name": "MaestroCAN (STM32C092FBP6)",
+  "upload": {
+    "maximum_ram_size": 30720,
+    "maximum_size": 126976,
+    "protocol": "serial",
+    "protocols": [
+      "serial"
+    ]
+  },
+  "url": "https://github.com/PunderWorks/MaestroCAN",
+  "vendor": "PunderWorks"
+}

@@ -190,7 +190,8 @@ uses generic models. Pololu publishes no electrical data for the Maestro's pins,
 
 - PB6 must be open-drain. Push-pull would drive a Maestro that is off.
 - When the Maestro is off, its TX reads low. A long low on MCU RX means "no Maestro", not data.
-- 128 KB of flash ends at 0x0801FFFF. DroidCANBridge's settings page is laid out for 256 KB and has to move.
+- 128 KB of flash ends at 0x0801FFFF. The node ID and settings take the last two 2 KB pages
+  (`src/core/memory_map.h`).
 
 ### Known limit: a loose ground above 14 V
 
@@ -294,12 +295,14 @@ There are no test points, by choice.
 
 ## Firmware plan
 
-Decided 2026-12-30. No firmware exists yet.
+Decided 2026-12-30. The builds, node IDs and default labels are written ([src/](../src/README.md)). Still to come: carrying
+the serial commands, updates over CAN, and the installer.
 
 **Four builds**, one each for the Micro 6, Mini 12, Mini 18 and Mini 24. The build fixes the channel count, so nothing
-is detected or configured. Each has its own node name (such as `com.punderworks.maestrocan.mini12`), because updates over
-CAN match images on that name: a Mini 24 update then can't go onto a Mini 12 board. Nothing stops the wrong
+is detected or configured. Each has its own node name, because updates over CAN match images on it: a Mini 24 update then can't go onto a Mini 12 board. Nothing stops the wrong
 build going on over USB, so the installer asks which Maestro it is.
+The names are final, because Amidala will look for them: `com.punderworks.maestrocan.micro6`, `.mini12`, `.mini18` and
+`.mini24`.
 
 **Node IDs: 100–119**, a block of their own in PunderCAN. DroidCANBridge's 70–99 are set by hand, so a board
 choosing for itself could take the ID of a bridge that is switched off.
@@ -310,7 +313,10 @@ choosing for itself could take the ID of a bridge that is switched off.
   so a board that is already running keeps its ID and the newcomer moves.
 - It waits a random time before joining. Two boards powered on together have almost the same uptime, which
   PunderCAN's conflict check needs to be over 1 s apart, so without the wait they could share an ID unnoticed.
-- The installer can set a fixed ID.
+  A board with no saved ID waits longer, so it can't take one that another board has saved.
+- Each board also sends a number made from its chip's unique ID in its status message (`vendor_specific_status_code`).
+  Two boards that still end up on one ID see different numbers there, and both move.
+- The installer can set a fixed ID. That board never moves: if the ID is in use, it stays off the bus and keeps trying.
 
 **Labels** are how people and Amidala name a board, because an ID can change. The default is unique, made from the
 size and the chip's unique ID (such as `maestro24-7F3A`), and the builder can rename it. Amidala refuses to send to a label

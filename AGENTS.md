@@ -22,7 +22,10 @@ rather than assume.
   every new job to `CI Result`, the one required check.
 - `scripts/spice/` — circuit simulations, run by CI. Rerun them after changing a value they copy from
   `board.kdl`.
-- `src/`, `test/`, `platformio.ini` — firmware (PlatformIO, C++). Not started yet.
+- `src/`, `test/`, `boards/`, `platformio.ini` — firmware (PlatformIO, C++), one build for each Maestro
+  size. [src/README.md](src/README.md) has the layout.
+- `scripts/firmware/` — build scripts, coverage, and the check that each image carries its Maestro's
+  node name.
 - `manifest.kdl` — pins the Stackup parts library by commit.
 
 ## Git workflow
@@ -50,7 +53,11 @@ KiCad schematics (there are none). Hardware work follows the `pcb-design` skill.
 - Give every hand-soldered part `hand=#true` in `board.kdl`: the sync then sets its *Exclude from
   position files* and *Exclude from BOM* attributes. Don't set those attributes by hand.
 
-## Firmware (once it exists)
+## Firmware
+
+The four node names in `src/core/maestro_model.h` are final: Amidala will look for them. Don't change them.
+The flash layout is in `src/core/memory_map.h`. Boards in use will have a saved node ID and settings, so
+don't move those pages or change their formats without handling the old ones.
 
 **Test coverage**
 - All new logic gets unit tests in `test/`, running on the native PlatformIO environment
@@ -65,5 +72,13 @@ KiCad schematics (there are none). Hardware work follows the `pcb-design` skill.
 **Build verification**
 - Verify the real firmware build locally (`pio run`) before pushing. Fix a broken build before
   opening or merging a PR.
-- Add the firmware's CI job, and the changelog setup from DroidCANBridge (`scripts/changelog.py`), with
-  the first firmware.
+- `pio run` builds all four versions. Then run `python3 scripts/firmware/check_images.py`.
+
+## Releases
+
+Every release has an entry in `CHANGELOG.md`, and that entry is its release notes. CI's `changelog` job
+runs `python3 scripts/changelog.py check` on every PR and fails if `src/version.h` names a version with
+no dated entry, so a version bump brings its entry in the same PR. There is no "Unreleased" section.
+
+Version 0.0.0 means nothing has been released, and needs no entry. Nothing builds or attaches release
+binaries yet: add that workflow (DroidCANBridge's `installer.yml` is the model) before the first release.

@@ -19,8 +19,8 @@ Maestro's serial commands over CAN.
 - **Several Maestros:** each board picks its own node ID on the bus and keeps it. Name each one with a label, and
   sequences find it by that name
 
-Status: the V1.0 board is designed and ready to order (35.4 x 42.1 mm, four layers). No boards made and no
-firmware yet. Gerbers, drills, BOM and placement are in [`PCB/production/`](PCB/production/). The requirements, open questions and
+Status: the V1.0 board is designed and ready to order (35.4 x 42.1 mm, four layers). No boards made yet.
+The firmware is started: it joins the CAN bus, but doesn't control the Maestro yet. Gerbers, drills, BOM and placement are in [`PCB/production/`](PCB/production/). The requirements, open questions and
 design decisions are in [PCB/README.md](PCB/README.md).
 
 ## Repository layout
@@ -28,7 +28,8 @@ design decisions are in [PCB/README.md](PCB/README.md).
 | Folder | Contents |
 |---|---|
 | [`PCB/`](PCB/) | Hardware: requirements, the Stackup design (the electrical source of truth), the KiCad board, datasheets and production files |
-| [`src/`](src/) | Firmware (not started yet) |
+| [`src/`](src/), `test/` | Firmware and its tests: see [src/README.md](src/README.md) |
+| `scripts/` | Circuit simulations, firmware build scripts and the changelog check |
 | `ci/` | The pinned Stackup CLI and the PCB sync check that CI runs |
 | `manifest.kdl` | Pins the Stackup parts library by commit |
 
