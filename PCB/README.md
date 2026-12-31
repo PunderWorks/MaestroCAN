@@ -16,7 +16,7 @@ stackup check PCB/stackup/board.kdl --locked     # check the design
 | Function | Puts a Pololu Maestro on a CAN bus. |
 | Mounting | A small shield that plugs onto the Maestro's control header from above, with two M3 holes for support. As small as practical, using the free space over the Maestro. It must clear the headers, plugs and USB connector of every supported model. |
 | Maestro support | Fully assembled boards, unmodified. The Mini 12, 18 and 24 come first; the Micro 6 is supported too, with its own holes if it needs them. |
-| Model selection | The firmware must know how many servo channels the fitted Maestro has: detected, set, or both. Method open. |
+| Model selection | One firmware build for each Maestro size. The builder installs the one that matches. |
 | Power | 5–16 V from the Maestro's VIN pin, through the control header. No power connector. Servos are powered at the Maestro. |
 | Control | Everything the Maestro does over serial must work over CAN, on every channel. The firmware passes the serial commands through, as a specialized DroidCANBridge. |
 | CAN | PunderWorks CAN standard: two 3-pin JST-XH connectors (`1 CAN_GND, 2 CANL, 3 CANH`) for daisy-chaining, and a TERM jumper for the 120 Ω termination. |
@@ -67,15 +67,7 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
 
 ## Open questions
 
-1. **Finding the model.** The guide documents no serial command that reports the model or channel
-   count. Candidates, all to be tried on real boards:
-   - *Any model:* ask for the position of channels 6, 12 and 18, then read the error flags. A channel
-     that doesn't exist may raise the serial protocol error, but the guide doesn't say so. Reading the
-     flags also clears them, which would hide a real error.
-   - *Setting:* a solder jumper, a small switch, or a value stored over CAN. Worth having as an
-     override whichever detection works.
-2. **CAN identity.** This board's node IDs, and any new message types, are assigned in PunderCAN.
-   DroidCANBridge's bridges use 70–99.
+None for the hardware. The model and CAN identity questions are settled under [Firmware plan](#firmware-plan).
 
 ## Size and mounting
 
@@ -300,8 +292,38 @@ Fab limits used on the board, from [PCBWay's capabilities page](https://www.pcbw
 (0.5 mm via, 0.2 mm hole; PCBWay charges extra below 0.2 mm). Three 1 mm fiducials on the top side align the assembly machine.
 There are no test points, by choice.
 
+## Firmware plan
+
+Decided 2026-12-30. No firmware exists yet.
+
+**Four builds**, one each for the Micro 6, Mini 12, Mini 18 and Mini 24. The build fixes the channel count, so nothing
+is detected or configured. Each has its own node name (such as `com.punderworks.maestrocan.mini12`), because updates over
+CAN match images on that name: a Mini 24 update then can't go onto a Mini 12 board. Nothing stops the wrong
+build going on over USB, so the installer asks which Maestro it is.
+
+**Node IDs: 100–119**, a block of their own in PunderCAN. DroidCANBridge's 70–99 are set by hand, so a board
+choosing for itself could take the ID of a bridge that is switched off.
+
+- On first boot the board starts from a number made from the STM32's unique ID, skips IDs it hears in use, and saves
+  the one it joins with. It keeps that ID through restarts and firmware updates.
+- If another board has its ID, it picks another free one and saves that. PunderCAN listens for 1.5 s before joining,
+  so a board that is already running keeps its ID and the newcomer moves.
+- It waits a random time before joining. Two boards powered on together have almost the same uptime, which
+  PunderCAN's conflict check needs to be over 1 s apart, so without the wait they could share an ID unnoticed.
+- The installer can set a fixed ID.
+
+**Labels** are how people and Amidala name a board, because an ID can change. The default is unique, made from the
+size and the chip's unique ID (such as `maestro24-7F3A`), and the builder can rename it. Amidala refuses to send to a label
+that two boards share, and says so.
+
+**Amidala has to change** before it can use these boards: it only looks for bridges in 70–99 (and the
+vocalizer at 50) that have the DroidCANBridge node name.
+
 ## Decisions
 
+- **One firmware build per Maestro size, not detection or a setting (2026-12-30).** See [Firmware plan](#firmware-plan).
+- **Boards pick their own node ID (2026-12-30).** Setting IDs by hand would start every board on the same one. Having
+  Amidala hand them out would keep boards off the bus without it.
 - **USB-C with a CH340X, not an FTDI header (2026-12-30).** No adapter needed, for about $1.50 in main parts. PCBWay must be able to order
   it from LCSC, the only one of the four distributors that stocks it (62,140).
 - **CP2102N as the fallback, not a drop-in (2026-12-30).** Its pins don't match: the CH340X is a 10-pin MSOP, and the CP2102N comes in 20,
@@ -337,7 +359,7 @@ There are no test points, by choice.
   Amidala already supports a Maestro behind a bridge. Settings that the Maestro only takes over USB stay on USB.
 - **RST and ERR connected, TXIN not (2026-12-30).** RX and TX carry the commands. RST lets the firmware restart the
   Maestro, and ERR reports errors without polling. TXIN is for chaining several Maestros on one serial line, which CAN replaces.
-  It would also have helped tell a Mini from a Micro, so detection now relies on serial commands or a setting.
+  It would also have helped tell a Mini from a Micro, but the firmware build now says which Maestro it is.
 - **Buck for 3.3 V (2026-12-30).** From 16 V a linear regulator would turn about 13 V × 0.1 A into over a watt of
   heat. TPS560430X3F is in the Stackup library and in stock at all four distributors, though thin at Mouser (328) and
   DigiKey (146). AP63203WU-7 was the first choice, and was out of stock everywhere.
