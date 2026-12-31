@@ -13,7 +13,7 @@ Maestro's serial commands over CAN.
 - **Model selection:** the firmware needs to know how many servo channels are fitted, by detecting the
   Maestro, by a setting, or both
 
-Status: circuit in progress. The whole circuit is designed and simulated, and the board's parts are placed. No routing or firmware yet. The requirements, open questions and
+Status: circuit in progress. The whole circuit is designed and simulated, and the board is routed. No boards made and no firmware yet. The requirements, open questions and
 design decisions are in [PCB/README.md](PCB/README.md).
 
 ## Repository layout

@@ -1,7 +1,7 @@
 # MaestroCAN hardware
 
 The electrical design is Stackup KDL in [`stackup/`](stackup/) (`board.kdl`, plus local parts in
-`parts.kdl`). The KiCad project (`MaestroCAN.*`) is synced from it: the parts are placed, and nothing is routed yet.
+`parts.kdl`). The KiCad project (`MaestroCAN.*`) is synced from it. The board is routed. No fab files yet.
 Manufacturer datasheets and Pololu's dimension drawings are in [`datasheets/`](datasheets/), with their source URLs in `datasheets/manifest.json`.
 
 ```sh
@@ -81,12 +81,13 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
 | | |
 |---|---|
 | Outline | 42 mm tall. It sticks out 17 mm past the Maestro's header edge, so 45 mm wide with a Mini and 39 mm with a Micro. |
-| Layers | Four: signal, GND, +3V3, signal. |
+| Layers | Four: signal, GND, +3V3, signal. GND also fills the outer layers. |
+| Finish | Green solder mask, like the Maestro. Connector labels, logo and QR code are on the bottom, as Pololu does. |
 | Over the Maestro | Up to 0.72 in from the header edge and 0.85 in from the USB end. That clears every servo pin on all four models. |
 | Mounting | Two M3 holes (H1, H2) in the outer corners, top and bottom, past the Maestro's edge. The socket holds the other side. |
 | Parts | All machine-placed parts on top. Only the hand-soldered socket is on the back. |
 
-The parts would fit in 14.5 mm. The rest is room for tracks: every small part has at least 0.5 mm around its outline.
+The parts would fit in 14.5 mm. The rest is room for tracks.
 
 In the KiCad file, the Maestro's top-left corner, seen from above with its USB end up, is at (100, 100) mm.
 Copper is kept 3.2 mm away from the centre of each M3 hole, clear of screw heads and standoffs.
