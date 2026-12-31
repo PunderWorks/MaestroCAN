@@ -157,7 +157,7 @@ design maestrocan {
     // is the only reverse polarity protection: the Maestro sees the supply first and has none known.
     // D_TVS clamps surges. scripts/spice/power_input.py checks this section.
     place mbr0540 D_VSYS note="Maestro VIN to VSYS; also blocks a reversed supply"
-    place tvs-smf18a D_TVS note="surge clamp: 18 V standoff, 29.2 V clamp"
+    place tvs-smf18a D_TVS bom_value="SMF18A | SMF18A-E3-08 | Vishay | SMF (DO-219AB)" note="surge clamp: 18 V standoff, 29.2 V clamp"
     circuit V3V3.in.rail D_TVS.k
     // No bulk capacitor: USB allows about 10 µF at plug-in, and hot-plug ringing stays under 22 V without one.
     place tps560430x3f-buck V3V3
@@ -324,6 +324,11 @@ design maestrocan {
     // M3 legs hold up the side away from the Maestro. The other side rests on the socket.
     place mounting-hole H1 package=m3 footprint="MountingHole:MountingHole_3.2mm_M3"
     place mounting-hole H2 package=m3 footprint="MountingHole:MountingHole_3.2mm_M3"
+
+    // Alignment marks for the assembly machine, on the top side with the parts.
+    place fiducial FID1
+    place fiducial FID2
+    place fiducial FID3
 
     // ── Ground ───────────────────────────────────────────────────────────────────────────
     circuit V3V3.in.gnd J_MAESTRO.1 D_TVS.a U_5V.in.gnd U_5V.out.gnd \

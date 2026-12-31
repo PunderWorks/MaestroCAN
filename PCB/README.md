@@ -8,6 +8,18 @@ Manufacturer datasheets and Pololu's dimension drawings are in [`datasheets/`](d
 stackup check PCB/stackup/board.kdl --locked     # check the design
 ```
 
+Export the BOM like this. The filter drops the mounting holes and fiducials, which aren't parts. Without it they
+appear as lines with no part number, and `stackup bom` always prints an error for each.
+
+```sh
+stackup bom PCB/stackup/board.kdl --locked | grep -v 'MountingHole:\|"Fiducial:' > MaestroCAN-bom.csv
+```
+
+Fab limits used on the board, from [PCBWay's capabilities page](https://www.pcbway.com/capabilities.html) (read
+2026-12-30): silkscreen text at least 0.8 mm tall with 0.15 mm lines, and a 0.15 mm copper ring around each via
+(0.5 mm via, 0.2 mm hole; PCBWay charges extra below 0.2 mm). Three 1 mm fiducials on the top side align the assembly machine.
+There are no test points, by choice.
+
 ## Requirements
 
 | Area | Requirement |

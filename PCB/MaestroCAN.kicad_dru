@@ -9,3 +9,8 @@
 (rule "QR code margin"
 	(condition "A.Type == 'Barcode'")
 	(constraint physical_clearance (min 0.3mm)))
+
+# FID1's outer margin overlaps D3's by 0.25 mm. Its bare ring still clears D3's pads and body.
+(rule "Corner fiducial"
+	(condition "A.Reference == 'FID1' && B.Reference == 'D3'")
+	(constraint courtyard_clearance (min -0.3mm)))
