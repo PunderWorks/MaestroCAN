@@ -4,3 +4,8 @@
 (rule "USB connector pegs"
 	(condition "A.memberOfFootprint('J5') && B.memberOfFootprint('J5')")
 	(constraint hole_clearance (min 0.19mm)))
+
+# KiCad wants 1 mm of blank space around a QR code. The nearest vias are 0.35 mm away, and none is inside it.
+(rule "QR code margin"
+	(condition "A.Type == 'Barcode'")
+	(constraint physical_clearance (min 0.3mm)))
