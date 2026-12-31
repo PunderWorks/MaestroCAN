@@ -1,12 +1,12 @@
 # MaestroCAN
 
 A small shield that puts a [Pololu Maestro](https://www.pololu.com/category/102/maestro-usb-servo-controllers)
-servo controller on a CAN bus. It mounts underneath the Maestro and connects to its power and serial
-pins.
+servo controller on a CAN bus. It plugs onto the pins of an assembled Maestro from above, and carries the
+Maestro's serial commands over CAN.
 
-- **Maestros:** as many of the family as possible: Mini Maestro 12, 18 and 24, and the Micro Maestro 6
-  if its different pinout can be made to fit
-- **Power:** 5–16 V in on a WAGO lever terminal, the same range as the Maestro's own VIN
+- **Maestros:** Mini Maestro 12, 18 and 24, and the Micro Maestro 6
+- **Power:** 5–16 V in on a WAGO lever terminal, the same range as the Maestro's own VIN.
+  It can power the servos too
 - **CAN:** two 3-pin JST-XH connectors (1 GND, 2 CANL, 3 CANH, the PunderWorks CAN standard) for
   daisy-chaining, and a TERM jumper for the 120 Ω termination resistor
 - **Model selection:** the firmware needs to know how many servo channels are fitted, by detecting the

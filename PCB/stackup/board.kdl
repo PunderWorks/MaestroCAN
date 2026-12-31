@@ -1,4 +1,4 @@
-// MaestroCAN electrical design: a CAN bus shield that sits under a Pololu Maestro servo controller.
+// MaestroCAN electrical design: a CAN bus shield that plugs onto a Pololu Maestro servo controller.
 //
 // Nothing is placed yet. Requirements, open questions and decisions are in ../README.md: settle the
 // ones a circuit depends on before adding it here.
