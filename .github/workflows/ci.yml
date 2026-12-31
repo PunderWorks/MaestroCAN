@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pcb: ${{ github.event_name != 'pull_request' || steps.filter.outputs.pcb == 'true' }}
+      firmware: ${{ github.event_name != 'pull_request' || steps.filter.outputs.firmware == 'true' }}
       spice: ${{ github.event_name != 'pull_request' || steps.filter.outputs.spice == 'true' }}
     steps:
       - uses: actions/checkout@v7
@@ -31,6 +32,13 @@ jobs:
             spice:
               - 'scripts/spice/**'
               - 'PCB/stackup/**'
+              - '.github/workflows/ci.yml'
+            firmware:
+              - 'src/**'
+              - 'test/**'
+              - 'boards/**'
+              - 'platformio.ini'
+              - 'scripts/firmware/**'
               - '.github/workflows/ci.yml'
 
   # ── Stackup hardware design ───────────────────────────────────────────────
@@ -152,6 +160,84 @@ jobs:
           python3 maestro_serial.py
           python3 usb_boot.py
 
+  # ── Firmware ──────────────────────────────────────────────────────────────
+  # Native unit tests of the hardware-agnostic core (src/core) with a line
+  # coverage floor, then the real STM32C092 builds, one for each Maestro size.
+  # src/hw and main.cpp are covered only by the build: keep them thin.
+  firmware:
+    name: Firmware Tests + Build
+    needs: changes
+    if: needs.changes.outputs.firmware == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.platformio/.cache
+            ~/.platformio/packages
+            ~/.platformio/platforms
+          key: ${{ runner.os }}-pio-${{ hashFiles('platformio.ini', 'boards/**') }}
+          restore-keys: ${{ runner.os }}-pio-
+
+      - name: Install PlatformIO Core and gcovr
+        run: pip install --upgrade platformio gcovr
+
+      - name: Native unit tests with coverage
+        run: scripts/firmware/coverage.sh --fail-under 90
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-coverage
+          path: coverage/
+          retention-days: 30
+
+      - name: Firmware script tests
+        run: python3 -m unittest discover -s scripts/firmware -p 'test_*.py'
+
+      - name: Build the four versions
+        run: pio run
+
+      - name: Check each image is labelled for its Maestro
+        run: python3 scripts/firmware/check_images.py
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestrocan-firmware
+          path: |
+            .pio/build/*/firmware.bin
+            .pio/build/*/firmware.elf
+          retention-days: 30
+
+  # ── Changelog ─────────────────────────────────────────────────────────────
+  # Runs on every PR, whatever it touches (it takes seconds): CHANGELOG.md must
+  # have a dated entry for the version in src/version.h, so a version bump
+  # can't land without its release notes. See "Releases" in AGENTS.md.
+  changelog:
+    name: Changelog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Test the changelog script
+        run: python3 -m unittest scripts/test_changelog.py -v
+      - name: Check CHANGELOG.md has an entry for this version
+        run: python3 scripts/changelog.py check
+
   # ── Single required check ─────────────────────────────────────────────────
   # The one status check to require on main. Jobs above may be skipped when a
   # PR doesn't touch their area; this job always runs and fails if any job
@@ -160,7 +246,7 @@ jobs:
   ci-result:
     name: CI Result
     if: always()
-    needs: [changes, stackup, spice]
+    needs: [changes, stackup, spice, firmware, changelog]
     runs-on: ubuntu-latest
 
     steps:
