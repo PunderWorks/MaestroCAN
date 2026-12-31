@@ -1,7 +1,7 @@
 # MaestroCAN hardware
 
 The electrical design is Stackup KDL in [`stackup/`](stackup/) (`board.kdl`, plus local parts in
-`parts.kdl`). Only the power section is designed so far. The KiCad project (`MaestroCAN.*`) will be laid out from it.
+`parts.kdl`). Everything is designed except the programming port. The KiCad project (`MaestroCAN.*`) will be laid out from it.
 Manufacturer datasheets and Pololu's dimension drawings are in [`datasheets/`](datasheets/), with their source URLs in `datasheets/manifest.json`.
 
 ```sh
@@ -19,9 +19,9 @@ stackup check PCB/stackup/board.kdl --locked     # check the design
 | Power | 5–16 V in, the same as the Maestro's VIN, on a WAGO lever terminal like the other boards. It can also power the servos through the control header, so builders don't need the Maestro's screw terminals. No power output. |
 | Control | Everything the Maestro does over serial must work over CAN, on every channel. The firmware passes the serial commands through, as a specialized DroidCANBridge. |
 | CAN | PunderWorks CAN standard: two 3-pin JST-XH connectors (`1 CAN_GND, 2 CANL, 3 CANH`) for daisy-chaining, and a TERM jumper for the 120 Ω termination. |
-| MCU | Probably DroidCANBridge's setup: STM32C092FCP6 (TSSOP-20). Not final. |
-| Programming | Open. DroidCANBridge uses a 6-pin FTDI header with DTR auto-reset and a boot button. |
-| Assembly | Open. DroidCANBridge has SMD parts assembled by JLCPCB, and through-hole connectors soldered by hand. |
+| MCU | STM32C092FBP6 (TSSOP-20, 128 KB flash): DroidCANBridge's chip with half the flash. |
+| Programming | Open, see question 4. DroidCANBridge uses a 6-pin FTDI header with DTR auto-reset and a boot button. |
+| Assembly | SMD parts assembled by PCBWay. Through-hole connectors are soldered by hand, as on DroidCANBridge. |
 
 ## The Maestro family
 
@@ -81,6 +81,9 @@ dimension drawings, seen from the top with the USB end up. They match Pololu's d
      override whichever detection works.
 3. **CAN identity.** This board's node IDs, and any new message types, are assigned in PunderCAN.
    DroidCANBridge's bridges use 70–99.
+4. **Programming port.** A USB-C connector with a USB-to-serial chip would replace the FTDI adapter and still use the ROM
+   serial bootloader on PA2 and PA3. The alternative is DroidCANBridge's FTDI header. PA2, PA3 and PA13 are kept free for it. NRST and BOOT0
+   have no button or reset circuit until this is settled.
 
 ## Power input
 
@@ -142,18 +145,91 @@ at 60 °C. It trips at 5.2 A at 23 °C, and within 15 s at 8 A, so servo peaks p
 5. Load it at 8 A: the fuse trips within 15 s, +3V3 stays up, and it recovers once the load is removed.
 6. With a Maestro and servos on 5 V and 6 V: neither board resets when all the servos start together.
 
-## Starting points from the other boards
+## MCU, CAN and the Maestro's signals
 
-Not decisions yet. These are already worked out, so consider them first.
+| Block | Parts | Notes |
+|---|---|---|
+| MCU | mcu (STM32C092FBP6), Y_HSE (20 MHz), R_BOOT | As DroidCANBridge V1.1. The crystal clocks CAN. |
+| CAN | can_xcvr (TCAN334GDR), J_CAN1, J_CAN2, F_CAN_GND, R_TERM, J_TERM | PunderWorks CAN standard. CAN_GND joins board GND through a resettable fuse. |
+| Maestro RX | Q_MRX, R_MRX_MCU, R_MRX | 3.3 V to 5 V. |
+| Maestro TX | Q_MTX, R_MTX_MCU | 5 V to 3.3 V. |
+| Maestro RST, TXIN | Q_RST, Q_TXIN, with 100 kΩ gate pull-downs | High on the MCU pin pulls the line low. |
+| Maestro ERR | R_ERR_TOP, R_ERR_BOT | 56 kΩ over 100 kΩ. |
 
-- **CAN:** DroidCANBridge's TCAN334GDR transceiver, and its resettable fuse between CAN_GND and board GND
-  (its 30 V rating also covers a 16 V input).
-- **CAN clock:** DroidCANBridge V1.1's 20 MHz crystal. The chip's internal oscillator can drift too far
-  for CAN in a warm dome.
-- **Serial levels:** DroidCANBridge's open-drain TX with a pull-up to 5 V, and its BSS138 on RX. Here the
-  pull-up goes to +5V_REF, not the raw input.
+### MCU pins
+
+| Pad | Pin | Use | While resetting or in the ROM bootloader |
+|---|---|---|---|
+| 1 | PB7 | Maestro TX in (USART1 RX) | Input or open-drain: safe |
+| 2, 3 | PC14, PC15 | Crystal | |
+| 6 | NRST | 100 nF filter | |
+| 7 | PA0 | RST switch | Untouched; pull-down keeps the Maestro running |
+| 8 | PA1 | TXIN switch | Untouched; pull-down keeps it off |
+| 9, 10 | PA2, PA3 | Kept for programming | The bootloader's USART2 |
+| 11 | PA4 | ERR | Input with pull-down: safe |
+| 12–15 | PA5, PA6, PA7, PA8 | Spare | The bootloader drives PA6 |
+| 16 | PA11 | CAN RX | Untouched, because the bootloader never sees 0x7F on PA12 |
+| 17 | PA12 | CAN TX | Input with pull-up: bus idle |
+| 18 | PA13 | Kept for programming (SWDIO) | |
+| 19 | PA14 | BOOT0, 10 kΩ to GND | |
+| 20 | PB6 | Maestro RX out (USART1 TX), **open-drain** | Open-drain: line idles high |
+
+Bootloader states are from ST's [AN2606](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf)
+Rev 71, Table 19. It pulls down PA4–PA7, so the switches are not on those.
+
+### Numbers
+
+Worst case over part and supply tolerance. Simulated rows are from `scripts/spice/maestro_serial.py`, which
+uses generic models. Pololu publishes no electrical data for the Maestro's pins, so its side is assumed there.
+
+| Check | Result | Limit (source) |
+|---|---|---|
+| Maestro RX high, 200 kbit/s, 100 pF | 4.46 V simulated with +5V_REF at 4.5 V | 4 V (Pololu guide 1.b) |
+| Maestro RX low | 0.06 V simulated | 0.8 V (TTL, assumed) |
+| MCU RX | 0.08 V low, 3.2 V high simulated | 0.96 V, 2.24 V (DS14720, 0.3 and 0.7 × VDD) |
+| ERR at the MCU, Maestro at 4.5–5.25 V | 2.88–3.37 V | 2.35 V high at VDD 3.35 V |
+| RST and TXIN pulled low against 10 kΩ | 6 mV simulated | 0.8 V (assumed) |
+| MCU pins with only the Maestro on (its USB) | 3.36 V simulated, on ERR | 4.0 V unpowered (DS14720 Table 21) |
+| The same without the BSS138s | 5.1 V simulated | **over 4.0 V**, which is why they are there |
+| Current into a Maestro that is off | 1.3 mA simulated, both lines | |
+| Load on +5V_REF | 1.1 mA | 150 mA (TPS709) |
+| 3.3 V load | 15 mA MCU + 70 mA CAN + 3 mA | 600 mA (TPS560430) |
+| Crystal gm_crit | 0.69 mA/V, worst-case crystal | 1.5 mA/V (DS14720 Table 39) |
+
+### For the firmware
+
+- PB6 must be open-drain. Push-pull would drive a Maestro that is off.
+- When the Maestro is off, its TX reads low. A long low on MCU RX means "no Maestro", not data.
+- 128 KB of flash ends at 0x0801FFFF. DroidCANBridge's settings page is laid out for 256 KB and has to move.
+
+### Known limit: a loose ground above 14 V
+
+If the WAGO's ground comes off while V+ and a CAN cable stay connected, F_CAN_GND trips and this board's
+GND rises towards the supply. The CAN pins then sit below GND by up to the supply voltage. The TCAN334's
+absolute maximum is ±14 V, so on a 14–16 V supply that fault can destroy it. DroidCANBridge runs on 5 V and
+doesn't have this problem. Below 14 V, reconnecting the ground is enough.
+
+### Bench checklist
+
+1. The Maestro answers at 115.2 kbit/s with baud detection and at 200 kbit/s fixed. Scope RX: over 4 V high.
+2. TXIN idles high with Q_TXIN off. The guide doesn't state a pull-up. If it floats, it needs a resistor to 5 V.
+3. A pulse on TXIN appears on TX on a Mini, and not on a Micro.
+4. ERR reads low normally, and high with the red LED on.
+5. The Maestro on USB with the shield unpowered: it still works in the Maestro Control Center, and the red LED stays
+   off. +5V_REF is off then, so RX may float or read low and raise a serial error.
+6. Trip F_MAESTRO: CAN stays up, and the Maestro turns fully off.
+7. Reset the MCU, and enter the bootloader: the Maestro keeps running through both.
+8. Measure the crystal frequency error over CAN against another node, cold and warm.
 
 ## Decisions
+
+- **MCU: STM32C092FBP6 (2026-12-30).** DroidCANBridge's chip with 128 KB of flash instead of 256 KB, so its firmware,
+  bootloader and pin plan carry over. DroidCANBridge's app is about 40 KB and its bootloader 27 KB. Mouser had 2,743 and DigiKey
+  8,735; LCSC had none. The FCP6 is a drop-in replacement. The STM32F072 has USB built in and far more stock,
+  but its price was hard to justify.
+- **PCBWay assembles the boards (2026-12-30).** JLCPCB's stock and part tiers don't decide part choices here.
+- **BSS138 on both serial lines (2026-12-30).** DroidCANBridge drives its 5 V line straight from an open-drain pin. Here the
+  Maestro can be powered over USB while this board is off, which would put 5 V on an unpowered pin.
 
 - **Minis first, Micro supported (2026-12-30).** One 7-pin socket takes all four, so the separate set of holes
   first planned for the Micro isn't needed.

@@ -1,11 +1,16 @@
 // MaestroCAN electrical design: a CAN bus shield that plugs onto a Pololu Maestro servo controller.
 //
-// Only the power section is here so far: the WAGO input, the path to the Maestro and the board's own
-// supplies. Requirements, open questions, decisions and the DC numbers are in ../README.md.
+// WAGO input, the path to the Maestro and the board's own supplies; an STM32C092 with a TCAN334G on two
+// JST-XH CAN connectors; and the Maestro's five signal pins. The programming port isn't designed yet.
+// Requirements, open questions, decisions and the DC numbers are in ../README.md.
 use "@stackup/passives"
 use "@stackup/connector/header"
 use "@stackup/connector/terminal-block"
+use "@stackup/connector/jumper"
 use "@stackup/power/buck/tps560430"
+use "@stackup/bus/can/tcan334g"
+use "@stackup/discrete/fet/bss138"
+use "@stackup/clock/crystal"
 use "./parts.kdl"
 
 // Purchasing: one part number per value (stock checked 2026-12-30).
@@ -32,6 +37,22 @@ mpn "TPS560430X3FDBVR" manufacturer="Texas Instruments" value="TPS560430X3F" {
 }
 mpn "0603WAF1003T5E" manufacturer="UNI-ROYAL" kind=resistor value="100kΩ" {
     catalog lcsc="C25803"
+}
+mpn "0603WAF1002T5E" manufacturer="UNI-ROYAL" kind=resistor value="10kΩ" {
+    catalog lcsc="C25804"
+}
+mpn "0603WAF4701T5E" manufacturer="UNI-ROYAL" kind=resistor value="4.7kΩ" {
+    catalog lcsc="C23162"
+}
+mpn "0603WAF5602T5E" manufacturer="UNI-ROYAL" kind=resistor value="56kΩ" {
+    catalog lcsc="C23206"
+}
+mpn "0805W8F1200T5E" manufacturer="UNI-ROYAL" kind=resistor value="120Ω" {
+    catalog lcsc="C17437"
+}
+// C0G/NP0 ±5 %: the crystal's load capacitors need a stable dielectric, not X7R.
+mpn "CL10C100JB8NNNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="10pF" rated_voltage="50V" {
+    catalog lcsc="C1634"
 }
 
 // Don't rename the design: Stackup derives every footprint's UUID from this name, so a rename makes
@@ -78,6 +99,31 @@ design maestrocan {
         when value="100kΩ"
         set mpn="0603WAF1003T5E"
     }
+    match placement {
+        when kind=resistor
+        when value="10kΩ"
+        set mpn="0603WAF1002T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="4.7kΩ"
+        set mpn="0603WAF4701T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="56kΩ"
+        set mpn="0603WAF5602T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="120Ω"
+        set mpn="0805W8F1200T5E"
+    }
+    match placement {
+        when kind=capacitor
+        when value="10pF"
+        set mpn="CL10C100JB8NNNC"
+    }
 
     // ── Input and reverse polarity ───────────────────────────────────────────────────────
     // 5-16 V, the Maestro's own VIN range. The front end is the lifter board's: a bidirectional TVS on the
@@ -105,7 +151,7 @@ design maestrocan {
     // fuse, so CAN stays up when it trips.
     place ptc-mf-lsmf300-24x F_MAESTRO note="limits the current through the Maestro's header"
     // The socket is on the back of the board, facing down onto the Maestro. Pin 1 is GND, nearest the
-    // USB end. Pins 3-7 (RX, TX, RST, ERR, TXIN) are joined with the MCU.
+    // USB end. Pins 3-7 (RX, TX, RST, ERR, TXIN) are joined in the Maestro section.
     place conn-1x7 J_MAESTRO footprint="Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical" \
         manufacturer="Samtec" mpn="SSW-107-01-T-S" lcsc=C6236298 hand=#true value="MAESTRO" \
         note="1 GND, 2 VIN, 3 RX, 4 TX, 5 RST, 6 ERR, 7 TXIN (6 and 7 are empty on a Micro)"
@@ -131,7 +177,107 @@ design maestrocan {
     place bypass C_5V_OUT node=U_5V.OUT rail=U_5V.out value="4.7µF" note="2.2 µF or more for stability"
     circuit J_MAESTRO.2 U_5V.in.rail
     set U_5V.out.rail net.name "+5V_REF"
+    add U_5V.out.rail net.draw "2mA"   // R_MRX with RX low: 5.1 V / 4.7 kΩ = 1.1 mA
+
+    // ── MCU ──────────────────────────────────────────────────────────────────────────────
+    place stm32c092f mcu vdd=V3V3.out value="STM32C092FBP6"
+    // BOOT0, held low. The pin is only read once nBOOT_SEL is cleared; a blank chip enters the
+    // bootloader by itself.
+    place pull-down R_BOOT node=mcu.PA14 rail=V3V3.out value="10kΩ"
+    set mcu.PA14 net.name "BOOT0"
+
+    // 20 MHz crystal for the CAN clock, as on DroidCANBridge V1.1: the internal oscillator can drift too
+    // far for CAN in a warm dome. 20 MHz gives 1 Mbit/s exactly. Its worst-case gm_crit with these
+    // capacitors is 0.69 mA/V, under the oscillator's 1.5 mA/V (DS14720 Table 39). Keep all three parts
+    // beside pads 2 and 3, with GND under them and no other signal between.
+    place crystal-3225 Y_HSE value="20MHz 12pF" footprint="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm" \
+        manufacturer="ECS Inc." mpn="ECS-200-12-33-AGN-TR" lcsc=C312386 \
+        mouser="520-200-12-33-AGNT" digikey="XC2461CT-ND" \
+        note="20 MHz, CL 12 pF, ±25 ppm, ±30 ppm -40-85 °C, ESR ≤ 60 Ω (ECS ECX-32 data sheet)"
+    place capacitor C_OSC_IN value="10pF" intent=timing note="crystal load capacitor, beside pad 2"
+    place capacitor C_OSC_OUT value="10pF" intent=timing note="crystal load capacitor, beside pad 3"
+    circuit mcu.PC14 Y_HSE.xtal1 name="OSC_IN"
+    circuit mcu.PC15 Y_HSE.xtal2 name="OSC_OUT"
+    circuit mcu.PC14 C_OSC_IN V3V3.out.gnd
+    circuit mcu.PC15 C_OSC_OUT V3V3.out.gnd
+    circuit Y_HSE.ground V3V3.out.gnd
+
+    // ── CAN ──────────────────────────────────────────────────────────────────────────────
+    place tcan334g can_xcvr footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" lcsc=C189939 vcc=V3V3.out
+    nc can_xcvr.STB can_xcvr.SHDN note="internal pull-downs hold normal mode (TCAN334 Table 4-1)"
+    circuit mcu.PA12 can_xcvr.TXD name="CAN_TX"
+    circuit can_xcvr.RXD mcu.PA11 name="CAN_RX"
+
+    // PunderWorks CAN standard: 1 CAN_GND, 2 CANL, 3 CANH. CAN_GND runs straight from one connector to
+    // the other and reaches this board's GND only through F_CAN_GND, so if the WAGO's ground comes
+    // loose the servos' return current trips it instead of running through a CAN cable.
+    place jst-xh-3 J_CAN1 hand=#true note="CAN in: 1 CAN_GND, 2 CANL, 3 CANH"
+    place jst-xh-3 J_CAN2 hand=#true note="CAN out (daisy chain): 1 CAN_GND, 2 CANL, 3 CANH"
+    circuit can_xcvr.CANH J_CAN1.3 J_CAN2.3 name="CANH"
+    circuit can_xcvr.CANL J_CAN1.2 J_CAN2.2 name="CANL"
+    place ptc-mf-nsmf020x F_CAN_GND note="CAN bus ground reference to board GND (PTC limits fault current)"
+    circuit J_CAN1.1 J_CAN2.1 F_CAN_GND.1 name="CAN_GND"
+
+    // Termination: fit the shunt on J_TERM when this board is at an end of the bus.
+    place resistor R_TERM value="120Ω" footprint="Resistor_SMD:R_0805_2012Metric" \
+        note="bus terminator; 0805 for dissipation margin"
+    place jumper J_TERM footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-02P" lcsc=C492401 hand=#true value="TERM"
+    circuit can_xcvr.CANH R_TERM J_TERM can_xcvr.CANL
+    place jumper-shunt SH_TERM hand=#true note="For J_TERM: fit on the bus-end boards only"
+
+    // ── Maestro serial and control ───────────────────────────────────────────────────────
+    // The Maestro can be on while this board is off (powered over its own USB), and an unpowered MCU
+    // pin takes at most 4.0 V (DS14720 Table 21). So no 5 V line reaches a pin directly.
+    // scripts/spice/maestro_serial.py checks levels, timing and the half-powered cases.
+    //
+    // Each serial line has a BSS138 with its gate on +3V3, source on the MCU side and drain on the
+    // Maestro side. PB6 runs open-drain. 4.7 kΩ settles in under 1 µs of the 5 µs bit at 200 kbit/s.
+    place bss138 Q_MRX footprint="Package_TO_SOT_SMD:SOT-23" manufacturer=onsemi mpn=BSS138 lcsc=C52895 \
+        note="MCU TX to the Maestro's RX, 3.3 V to 5 V"
+    place pull-up R_MRX_MCU node=mcu.PB6 rail=V3V3.out value="4.7kΩ"
+    place pull-up R_MRX node=J_MAESTRO.3 rail=U_5V.out value="4.7kΩ" note="the Maestro wants over 4 V on RX"
+    circuit V3V3.out.rail Q_MRX.GATE
+    circuit mcu.PB6 Q_MRX.SOURCE name="MCU_TX"
+    circuit Q_MRX.DRAIN J_MAESTRO.3 name="MAESTRO_RX"
+
+    place bss138 Q_MTX footprint="Package_TO_SOT_SMD:SOT-23" manufacturer=onsemi mpn=BSS138 lcsc=C52895 \
+        note="Maestro's TX to the MCU's RX, 5 V to 3.3 V"
+    place pull-up R_MTX_MCU node=mcu.PB7 rail=V3V3.out value="4.7kΩ"
+    circuit V3V3.out.rail Q_MTX.GATE
+    circuit mcu.PB7 Q_MTX.SOURCE name="MCU_RX"
+    circuit Q_MTX.DRAIN J_MAESTRO.4 name="MAESTRO_TX"
+
+    // RST and TXIN are pulled low by a switch; the Maestro holds them high itself. The gates are on
+    // PA0 and PA1 because the ROM bootloader leaves those alone (AN2606 Table 19), so updating the
+    // firmware never holds the Maestro in reset. The pull-downs keep both off while the MCU is off,
+    // blank or in reset.
+    place bss138 Q_RST footprint="Package_TO_SOT_SMD:SOT-23" manufacturer=onsemi mpn=BSS138 lcsc=C52895 \
+        note="high on PA0 resets the Maestro"
+    place pull-down R_RST node=mcu.PA0 rail=V3V3.out value="100kΩ"
+    circuit mcu.PA0 Q_RST.GATE name="RST_DRIVE"
+    circuit Q_RST.DRAIN J_MAESTRO.5 name="MAESTRO_RST"
+    place bss138 Q_TXIN footprint="Package_TO_SOT_SMD:SOT-23" manufacturer=onsemi mpn=BSS138 lcsc=C52895 \
+        note="high on PA1 pulls TXIN low: a Mini repeats it on TX, a Micro doesn't"
+    place pull-down R_TXIN node=mcu.PA1 rail=V3V3.out value="100kΩ"
+    circuit mcu.PA1 Q_TXIN.GATE name="TXIN_DRIVE"
+    circuit Q_TXIN.DRAIN J_MAESTRO.7 name="MAESTRO_TXIN"
+
+    // ERR is driven to 5 V on an error, and otherwise only pulled low through the Maestro's red LED, so
+    // it gets a divider to GND and never a pull-up. On a Micro the pin is empty and reads "no error".
+    place resistor R_ERR_TOP value="56kΩ" note="ERR divider, top"
+    place resistor R_ERR_BOT value="100kΩ" note="ERR divider, bottom"
+    circuit J_MAESTRO.6 R_ERR_TOP mcu.PA4
+    circuit mcu.PA4 R_ERR_BOT V3V3.out.gnd
+    set J_MAESTRO.6 net.name "MAESTRO_ERR"
+    set mcu.PA4 net.name "ERR_SENSE"
+
+    // ── Unused MCU pins ──────────────────────────────────────────────────────────────────
+    nc mcu.PA2 mcu.PA3 note="kept for the programming port (the ROM bootloader's USART2), not designed yet"
+    nc mcu.PA13 note="SWDIO, kept for the programming port, not designed yet"
+    nc mcu.PA5 mcu.PA6 mcu.PA7 mcu.PA8 note="spare; firmware leaves them in the reset (analog) state"
 
     // ── Ground ───────────────────────────────────────────────────────────────────────────
-    circuit V3V3.in.gnd J_PWR.2 D_IN.b R_REV.b C_BULK.b J_MAESTRO.1 U_5V.in.gnd U_5V.out.gnd name="GND"
+    circuit V3V3.in.gnd J_PWR.2 D_IN.b R_REV.b C_BULK.b J_MAESTRO.1 U_5V.in.gnd U_5V.out.gnd \
+        F_CAN_GND.2 Q_RST.SOURCE Q_TXIN.SOURCE name="GND"
 }
