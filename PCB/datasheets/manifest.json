@@ -1,4 +1,10 @@
 {
+  "AP2112": {
+    "fetched": "2026-11-05",
+    "file": "AP2112.pdf",
+    "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+    "url": "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+  },
   "BSS138": {
     "fetched": "2026-11-05",
     "file": "BSS138.pdf",
@@ -6,11 +12,23 @@
     "sha256": "49616ccb1c7db6415391f12a707d3b26f51e096be3b84a789f4289e9075eb82f",
     "url": "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF"
   },
+  "BSS84": {
+    "fetched": "2026-12-30",
+    "file": "BSS84.pdf",
+    "sha256": "bdfd0b20d59368343f4b8eb19d1a152721650f0ac1f5f4bf37e2da952a7ffd1a",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/bss84lt1-d.pdf"
+  },
   "BZT52": {
     "fetched": "2026-12-30",
     "file": "BZT52.pdf",
     "sha256": "0fbd7d137524820f0160594065cbceb8c6b3188757c328416d08fceb7418202f",
     "url": "https://www.diodes.com/assets/Datasheets/ds18004.pdf"
+  },
+  "CH340": {
+    "fetched": "2026-12-30",
+    "file": "CH340.pdf",
+    "sha256": "4d7b150edfda88e44eb8f499c22693318666968125ff17f652ca9983d9929e5e",
+    "url": "https://www.wch-ic.com/download/file?id=79"
   },
   "DMP4015SK3": {
     "fetched": "2026-12-30",
@@ -29,6 +47,24 @@
     "file": "JST-XH.pdf",
     "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90",
     "url": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+  },
+  "MF-LSMF": {
+    "fetched": "2026-12-30",
+    "file": "MF-LSMF.pdf",
+    "sha256": "686aff9f0aed9632e2a167f37cbe9736df0580e83d48f6e2981e595dd0f55ce4",
+    "url": "https://www.bourns.com/docs/product-datasheets/mf-lsmf.pdf"
+  },
+  "MF-NSMF": {
+    "fetched": "2026-11-18",
+    "file": "MF-NSMF.pdf",
+    "sha256": "1e98bb9b863b43db0264681e6fd7683c0ecd033b63683fd8e3d7cab3e9c69bcb",
+    "url": "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
+  },
+  "MMBT3904": {
+    "fetched": "2026-12-30",
+    "file": "MMBT3904.pdf",
+    "sha256": "7a04408c99034d37417357f994a52ded15c7757f86c8af5e69dfb2a2cfb59518",
+    "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf"
   },
   "Maestro-Micro6-dimensions": {
     "fetched": "2026-12-30",
@@ -53,18 +89,6 @@
     "file": "Maestro-Mini24-dimensions.pdf",
     "sha256": "5182bfd968d50d45a94d29eaeacbc89999764772cc303d0049f21a40a9897a91",
     "url": "https://www.pololu.com/file/0J1175/mini-maestro-24-channel-usb-servo-controller-dimensions.pdf"
-  },
-  "MF-LSMF": {
-    "fetched": "2026-12-30",
-    "file": "MF-LSMF.pdf",
-    "sha256": "686aff9f0aed9632e2a167f37cbe9736df0580e83d48f6e2981e595dd0f55ce4",
-    "url": "https://www.bourns.com/docs/product-datasheets/mf-lsmf.pdf"
-  },
-  "MF-NSMF": {
-    "fetched": "2026-11-18",
-    "file": "MF-NSMF.pdf",
-    "sha256": "1e98bb9b863b43db0264681e6fd7683c0ecd033b63683fd8e3d7cab3e9c69bcb",
-    "url": "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
   },
   "SMBJ18CA": {
     "fetched": "2026-12-30",
@@ -114,5 +138,17 @@
     "file": "TPS709.pdf",
     "sha256": "79ca23bb0ca882fe1b126f13b7e416ff3e200b0108520e01554da85c473a3d67",
     "url": "https://www.ti.com/lit/ds/symlink/tps709.pdf"
+  },
+  "USB4105": {
+    "fetched": "2026-12-30",
+    "file": "USB4105.pdf",
+    "sha256": "fb331fbabee8392ed2937ed757c1610cb0f174b84625147c0b580a18eea8c0e5",
+    "url": "https://gct.co/files/drawings/usb4105.pdf"
+  },
+  "USBLC6": {
+    "fetched": "2026-12-30",
+    "file": "USBLC6.pdf",
+    "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+    "url": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
   }
 }

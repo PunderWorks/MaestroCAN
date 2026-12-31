@@ -13,7 +13,7 @@ rather than assume.
 
 ## Repository layout
 
-- `PCB/` — hardware. `PCB/stackup/` holds the Stackup design (everything but the programming port). `PCB/datasheets/` holds
+- `PCB/` — hardware. `PCB/stackup/` holds the Stackup design. `PCB/datasheets/` holds
   the manufacturer datasheets (fetched with the `pcb-design` skill's `datasheet.py`), and the KiCad
   project (`MaestroCAN.*`) will sit beside them.
 - `ci/` — the Cargo-locked Stackup CLI (`ci/stackup/`), the PCB sync check (`check_pcb_sync.py`) and

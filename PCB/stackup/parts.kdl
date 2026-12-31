@@ -258,14 +258,15 @@ part stm32c092f {
     }
 
     // Same application circuit as the library part: VDD bypass at pad 4, bulk, and the NRST
-    // glitch filter.
+    // filter, which is 2.2 µF here, not the usual 100 nF: see the USB section of board.kdl.
     block supply {
         default
         place decouple Cvdd node=VDD@4 rail=vdd value="100nF"
         place bulk Cbulk node=VDD rail=vdd value="4.7µF" \
             footprint="Capacitor_SMD:C_0603_1608Metric" note="VDD bulk capacitance"
-        place filter Cnrst node=NRST rail=vdd value="100nF" \
-            note="NRST glitch filter; the pull-up is internal"
+        place filter Cnrst node=NRST rail=vdd value="2.2µF" \
+            footprint="Capacitor_SMD:C_0805_2012Metric" \
+            note="NRST delay: BOOT0 must be set before NRST rises; the pull-up is internal"
     }
 
     // Peripheral rows from the library part, limited to pins this package bonds (Table 12).
@@ -346,5 +347,79 @@ part jumper-shunt {
     order mpn="60900213421" lcsc=C6823945 mouser="710-60900213421" digikey="732-2678-ND"
 
     package shunt footprint="MaestroCAN:BOM_Only_JumperShunt" {
+    }
+}
+
+// ── USB programming port ─────────────────────────────────────────────────────────────────────
+
+part ch340x {
+    symbol "Interface_USB:CH340X"
+    reference U
+    value "CH340X"
+    description "USB to serial converter, built-in clock, 5 V tolerant I/O, MSOP-10"
+    datasheet "https://www.wch-ic.com/download/file?id=79"
+    manufacturer "WCH"
+    order mpn="CH340X" lcsc=C3035748
+
+    // Pin numbers: CH340.pdf V3D p. 2. V3 is tied to VCC for a 3.3 V supply (p. 5).
+    pin UD+ bidirectional
+    pin UD- bidirectional
+    pin GND power_in
+    pin RTS output symbol="~{RTS}"
+    pin CTS input symbol="~{CTS}"
+    pin TNOW output symbol="TNOW/~{DTR}"
+    pin VCC power_in
+    pin TXD output
+    pin RXD input
+    pin V3 passive
+
+    port vcc type=power {
+        require net.voltage min="3.1V" max="3.6V"
+        add net.draw "12mA"
+        line rail pin=VCC
+        line gnd pin=GND
+    }
+    port usb type=usb {
+        line dp pin=UD+
+        line dm pin=UD-
+    }
+
+    package msop10 footprint="Package_SO:MSOP-10_3x3mm_P0.5mm" {
+        pad UD+ 1
+        pad UD- 2
+        pad GND 3
+        pad RTS 4
+        pad CTS 5
+        pad TNOW 6
+        pad VCC 7
+        pad TXD 8
+        pad RXD 9
+        pad V3 10
+    }
+
+    block supply {
+        default
+        place decouple Cvcc node=VCC@7 rail=vcc value="100nF"
+        circuit V3 VCC
+    }
+}
+
+part bss84 {
+    symbol "Transistor_FET:BSS84"
+    reference Q
+    value "BSS84"
+    description "P-channel MOSFET, -50 V, 0.13 A, SOT-23"
+    datasheet "https://www.onsemi.com/download/data-sheet/pdf/bss84lt1-d.pdf"
+    manufacturer "onsemi"
+    order mpn="BSS84LT1G" lcsc=C82079
+
+    pin GATE input symbol=G
+    pin SOURCE passive symbol=S
+    pin DRAIN passive symbol=D
+
+    package sot23 footprint="Package_TO_SOT_SMD:SOT-23" {
+        pad GATE 1
+        pad SOURCE 2
+        pad DRAIN 3
     }
 }
